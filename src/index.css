@@ -99,3 +99,51 @@ h1, h2, h3, h4, h5, h6, .font-display {
   outline: 3px solid #2d3440;
   outline-offset: 2px;
 }
+
+/* Accessible copy-button feedback tip (opacity only, stays in accessibility tree) */
+.copy-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.copy-tip {
+  position: absolute;
+  inset-block-end: calc(100% + 6px);
+  inset-inline-end: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  background-color: #2d3440;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+.copy-btn[data-copied] + .copy-tip,
+.copy-btn[data-failed] + .copy-tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+.copy-btn[data-failed] + .copy-tip {
+  background-color: #991b1b;
+}
+.copy-btn .copy-icon-success {
+  display: none;
+}
+.copy-btn[data-copied] .copy-icon-default {
+  display: none;
+}
+.copy-btn[data-copied] .copy-icon-success {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-tip {
+    transform: none;
+    transition: opacity 0.15s ease;
+  }
+}

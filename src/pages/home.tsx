@@ -4,6 +4,7 @@ import Hero from '../components/sections/hero';
 import Features from '../components/sections/features';
 import HowToUse from '../components/sections/howtouse';
 import BusinessCustomerCards from '../components/sections/businesscustomercards';
+import ProtocolTrust from '../components/sections/protocol-trust';
 import MarketplaceSpotlight from '../components/sections/marketplace-spotlight';
 
 type Platform = 'ios' | 'android' | 'telegram' | 'farcaster' | 'browser';
@@ -45,6 +46,7 @@ const Home: React.FC<HomeProps> = ({ platform, onPlatformChange }) => {
       />
       <Hero platform={platform} onPlatformChange={onPlatformChange} />
       <BusinessCustomerCards />
+      <ProtocolTrust />
       <MarketplaceSpotlight />
       <Features />
       <HowToUse />

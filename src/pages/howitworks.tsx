@@ -2,10 +2,11 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
+  ArrowLeftRight,
   ArrowRight,
-  Coins,
   Landmark,
   Lock,
+  Scale,
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
@@ -100,7 +101,7 @@ const HowItWorks: React.FC = () => {
     }
   };
 
-  const protectionIcons = [Lock, ShieldCheck, Coins];
+  const protectionIcons = [Lock, ShieldCheck, Scale, ArrowLeftRight];
   const roleImages = [
     '/images/borrower-verified-assets.jpg',
     '/images/lender-tradable-debt-note.jpg',
@@ -384,7 +385,7 @@ const HowItWorks: React.FC = () => {
               {debtNotes.protectionsHeading}
             </h2>
 
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               {debtNotes.protections.map((item: { title: string; description: string }, idx: number) => {
                 const Icon = protectionIcons[idx] || ShieldCheck;
                 return (
@@ -402,6 +403,14 @@ const HowItWorks: React.FC = () => {
                   </article>
                 );
               })}
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link to="/#verified-contracts" className="inline-block">
+                <Button variant="outline" size="md">
+                  {debtNotes.verifiedContractsCta}
+                </Button>
+              </Link>
             </div>
           </div>
         </Section>

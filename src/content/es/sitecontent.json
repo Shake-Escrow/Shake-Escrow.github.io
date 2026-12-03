@@ -58,9 +58,50 @@
       "ctaLabel": "Descarga Gratuita",
       "browserLabel": "Navegador",
       "browserCtaLabel": "Abrir App Web",
+      "telegramCtaLabel": "Abrir App de TG",
+      "farcasterCtaLabel": "Abrir Farcaster",
       "marketplaceCtaLabel": "Explorar Mercado",
+      "debtNotesPlatformNote": "Incluye Pagarés de Deuda Negociables, NFTs de Propiedad y Escrow Inteligente.",
+      "limitedPlatformNote": "Solo Escrow y NFTs de Propiedad — los Pagarés de Deuda están disponibles en la App Web y Telegram Mini App.",
       "partnerLabel": "Nuestro socio de entrada/salida de criptomonedas:",
       "partnerLinkText": "socio de entrada/salida de criptomonedas"
+    },
+    "protocolTrust": {
+      "badge": "Desplegado en Mainnet y Verificable",
+      "headline": "Contratos Inteligentes Verificados y Ejecución Estatutaria",
+      "subhead": "Cada bloqueo de garantía, calendario de cuotas fijas, aviso de incumplimiento, plazo de subsanación y transferencia secundaria de pagarés se rige por contratos no actualizables en Base y TON, sin custodia de Shake.",
+      "pillars": [
+        {
+          "title": "Bóvedas Mainnet Verificadas No Actualizables",
+          "description": "ShakeCollateralLoans en Base Mainnet (verificado en Sourcify) y la Bóveda de Préstamos en TON Mainnet custodian los NFTs de Propiedad y enrutan los pagos directamente al titular actual del pagaré, sin retiros administrativos."
+        },
+        {
+          "title": "Ejecución y Subsanación UCC Artículo 9 y Artículo 12",
+          "description": "Estructurado según el control de registros electrónicos del Artículo 12 de la UCC y las garantías del Artículo 9: avisos de incumplimiento registrados, plazos de subsanación ≥21 días, hasta 2 subsanaciones automáticas por 365 días, gastos limitados con timelock de 48 horas, redención hasta la finalización y ventanas de objeción de 5/20 días."
+        },
+        {
+          "title": "Intercambio Atómico DvP con Protección Anti-Front-Running",
+          "description": "DebtNoteDirectExchange en Base y TON liquida pagaré contra pago de forma atómica (comisión 0.1%) verificando en ejecución el capital pendiente, la cuota y la liquidación total en vivo—revirtiendo órdenes obsoletas si el prestatario reduce capital."
+        }
+      ],
+      "contractsHeading": "Contratos Desplegados en Mainnet",
+      "contractsSubhead": "Inspecciona las direcciones en vivo en Base Mainnet (Chain ID 8453) y TON Mainnet directamente en BaseScan, Sourcify y Tonviewer.",
+      "baseVerifiedBadge": "Verificado en Sourcify",
+      "tonVerifiedBadge": "Mainnet Activo • Getters Verificados",
+      "baseScanLabel": "Ver en BaseScan",
+      "sourcifyLabel": "Verificar en Sourcify",
+      "tonviewerLabel": "Ver en Tonviewer",
+      "copyAddressLabel": "Copiar dirección del contrato",
+      "copiedLabel": "Copiado",
+      "copyFailedLabel": "Error al copiar",
+      "baseSupportingToggle": "Bibliotecas auxiliares en Base verificadas en Sourcify (LoanEnforcementLib y NoteMetadataRenderer)",
+      "contractRoles": {
+        "loanVault": "Bóveda de Préstamos y Pagarés de Deuda",
+        "dvpExchange": "Intercambio Secundario Atómico DvP (0.1%)",
+        "assetCollection": "Colección de NFTs de Propiedad",
+        "enforcementLib": "Biblioteca de Ejecución y Amortización",
+        "metadataRenderer": "Renderizador SVG/Metadatos de Pagarés en Cadena"
+      }
     },
     "features": {
       "headline": "Préstamos Cripto con Colateral\ny Notas de Deuda Negociables",
@@ -170,17 +211,17 @@
           "description": "Financia deuda respaldada por NFT —ya sea financiando una nueva solicitud o comprando un pagaré existente— y cobra pagos de capital e intereses en cadena respaldados por NFTs de garantía verificados.",
           "highlights": [
             "Revisa PDFs verificados del NFT de Propiedad, saldo pendiente, TAE y calendario de pagos desde el inicio",
-            "Compra al precio solicitado o envía una oferta directamente desde tu billetera",
-            "Liquidación sin custodia en cadena en Base y TON"
+            "Las compras atómicas DvP verifican capital y liquidación en vivo para evitar front-running",
+            "Liquidación sin custodia en cadena en Base y TON bajo reglas del Artículo 9/12 de la UCC"
           ]
         },
         {
           "title": "Para Prestatarios y Titulares de Pagarés",
           "description": "Obtén liquidez sin vender tu artículo —pide prestado contra tu NFT de Propiedad verificado, o vende un pagaré que ya posees cuando necesites liquidez antes del vencimiento.",
           "highlights": [
-            "Conserva la propiedad de tu artículo en garantía mientras pagas a tiempo",
+            "Conserva tu artículo con plazos de subsanación ≥21 días y derechos de redención",
             "Los términos del prestatario permanecen fijos en cadena aunque el pagaré cambie de titular",
-            "Publica un pagaré activo en venta en cualquier momento mientras el préstamo esté al día"
+            "Publica un pagaré activo en venta atómica DvP en cualquier momento mientras esté al día"
           ]
         }
       ],
@@ -192,8 +233,8 @@
           "description": "Revisa la documentación pública del NFT de Propiedad, el saldo pendiente, la tasa de interés (TAE) y el calendario de pagos antes de comprometer fondos."
         },
         {
-          "title": "Compra o haz una oferta",
-          "description": "Compra un pagaré abierto al precio solicitado o envía una oferta de préstamo con tu billetera Web o de Telegram (USDC, ETH, TON o USDT)."
+          "title": "Compra atómicamente o haz una oferta",
+          "description": "Adquiere un pagaré abierto mediante DvP atómico (que verifica el capital en vivo en ejecución) o envía una oferta en USDC, ETH, TON o USDT."
         },
         {
           "title": "Cobra cuotas o vende cuando quieras",
@@ -205,6 +246,11 @@
         "title": "Pagarés y Solicitudes Abiertos (JSON de Instantánea del Mercado)",
         "description": "Descarga un único JSON público de instantánea del mercado sin autenticación con todas las oportunidades abiertas de Pagarés de Deuda NFT.",
         "downloadLabel": "Descargar JSON de Instantánea"
+      },
+      "verifiedContracts": {
+        "badge": "Liquidación Verificada en Mainnet",
+        "summary": "Todas las originaciones, pagos, plazos de subsanación y operaciones secundarias DvP se ejecutan en Base Mainnet (verificado en Sourcify) y TON Mainnet.",
+        "viewAllLabel": "Todos los Contratos Verificados"
       },
       "trust": {
         "title": "¿Listo para explorar los Pagarés de Deuda NFT?",
@@ -352,18 +398,23 @@
       "protectionsHeading": "Protecciones integradas en cadena",
       "protections": [
         {
-          "title": "Contratos Inteligentes sin Custodia",
-          "description": "Shake DeFi nunca retiene fondos de prestatarios ni NFTs de garantía. Los contratos inteligentes en Ethereum Base y TON custodian el NFT de garantía y enrutan los pagos automáticamente."
+          "title": "Contratos Mainnet Verificados No Actualizables",
+          "description": "Shake DeFi nunca retiene fondos de prestatarios ni NFTs de garantía. Contratos no actualizables en Base Mainnet (verificados en Sourcify) y TON Mainnet custodian la garantía y enrutan pagos automáticamente."
         },
         {
           "title": "Sin Oráculos ni Llamadas de Margen",
           "description": "Los pagos siguen un calendario mensual de cuota fija sin liquidaciones repentinas por precios de mercado. Los prestatarios pueden pagar por adelantado para reducir capital e intereses totales."
         },
         {
-          "title": "Términos del Prestatario Bloqueados",
-          "description": "Un Pagaré de Deuda se puede vender o transferir en cualquier momento, y los pagos futuros siguen automáticamente al nuevo titular, mientras que la tasa, el saldo y el calendario del prestatario nunca cambian."
+          "title": "Ejecución y Subsanación UCC Artículo 9 y Artículo 12",
+          "description": "El incumplimiento requiere aviso registrado y plazo de subsanación ≥21 días (hasta 2 subsanaciones automáticas por 365 días), gastos limitados con timelock de 48 horas, redención hasta la finalización y avisos posteriores de 5/20 días."
+        },
+        {
+          "title": "DvP Atómico con Protección Anti-Front-Running",
+          "description": "DebtNoteDirectExchange intercambia pagaré y pago de forma atómica (0.1%) verificando capital, cuota y liquidación total en vivo al ejecutar, evitando el front-running por abonos a capital."
         }
       ],
+      "verifiedContractsCta": "Inspeccionar Contratos Verificados en Mainnet",
       "cta": {
         "header": "¿Listo para explorar los Pagarés Negociables?",
         "subhead": "Revisa oportunidades abiertas, documentos verificados de NFT de Propiedad y calendarios de pagos en la aplicación web de Shake o en Telegram Mini App. No disponible en apps nativas de iOS o Android.",
@@ -455,8 +506,8 @@
         "description": "Escrow con plazo: Paga con una app que mantiene los pagos privados, documentados y fáciles de resolver. Tu pago queda bloqueado en un escrow de contrato inteligente en la red Ethereum Base por un período fijo acordado por el comprador y el comerciante. Durante este tiempo, los fondos no pueden ser accedidos fuera de las reglas del contrato, y se pueden presentar disputas si no se cumplen los términos acordados. Shake y Persona verifican la identidad, reputación y calificaciones de cada negocio. Cada transacción incluye un acuerdo firmado y prueba de pago verificable en la cadena, para que puedas confiar en tus compras y evitar disputas."
       },
       {
-        "headline": "Sé un Consumidor\nInteligente",
-        "description": "Shake te muestra el costo real de cada transacción, te ayuda a construir una reputación sólida y mantiene tus gastos bajo control usando solo lo que tienes. Es el complemento perfecto para el arsenal de un comprador consciente. A largo plazo, evitas la carga que conlleva la deuda, los intereses y el gasto excesivo."
+        "headline": "Gasto Directo y Transparente",
+        "description": "Shake te muestra el costo exacto de cada compra en escrow desde el principio, construye un historial verificable de transacciones y te permite pagar directamente desde tu billetera sin recargos de tarjetas ni tarifas ocultas. Cada pago está respaldado por términos claros antes de salir de tu control."
       },
       {
         "headline": "Paga con la cripto que ya tienes",
@@ -575,11 +626,11 @@
       },
       {
         "question": "¿Cómo comienzo?",
-        "answer": "Puedes comenzar en múltiples plataformas:\n- **iOS y Android**: [Descarga la aplicación móvil](https://shakedefi.com) para acceder a todas las funciones, billetera integrada de Coinbase y entrada/salida de dinero fiat.\n- **Telegram**: Chatea con [@ShakeDefiBot](https://t.me/ShakeDefiBot) o abre la [mini-aplicación de Telegram](https://t.me/ShakeDefiBot/app) para crear acuerdos de custodia y conectar tu billetera de Telegram o Tonkeeper.\n- **Farcaster**: Abre la [mini-aplicación de Shake en Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) y opera con tu billetera nativa de ETH en Base."
+        "answer": "Puedes comenzar en múltiples plataformas:\n- **App Web**: Abre la [aplicación web de Shake](https://app.shakedefi.com) en cualquier navegador de escritorio o móvil para acceder a Pagarés de Deuda Negociables, NFTs de Propiedad y Escrow Inteligente.\n- **Telegram**: Chatea con [@ShakeDefiBot](https://t.me/ShakeDefiBot) o abre la [mini-aplicación de Telegram](https://t.me/ShakeDefiBot/app) para Pagarés de Deuda Negociables, acuerdos en custodia y pagos con TON/USDT.\n- **iOS y Android**: [Descarga la aplicación móvil](https://shakedefi.com) para Escrow Inteligente, NFTs de Propiedad, billetera integrada de Coinbase y entrada/salida fiat.\n- **Farcaster**: Abre la [mini-aplicación de Shake en Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) para operar con tu billetera nativa de ETH en Base."
       },
       {
         "question": "¿Qué plataformas y billeteras admite Shake DeFi?",
-        "answer": "Shake DeFi está disponible en iOS, Android, Telegram y Farcaster, admitiendo:\n- **Billetera integrada de Coinbase** (iOS y Android): Acceso completo a funciones, incluyendo entrada/salida de dinero fiat e intercambio de monedas con Rubic.\n- **Billetera de Telegram y Tonkeeper** (Telegram): Opera con TON y USDT, explora el canal del Mercado P2P o chatea con [@ShakeDefiBot](https://t.me/ShakeDefiBot).\n- **Billetera nativa de ETH** (Farcaster): Opera en la red Ethereum Base directamente desde tu cliente de Farcaster."
+        "answer": "Shake DeFi está disponible en App Web, Telegram, iOS, Android y Farcaster, admitiendo:\n- **App Web y Telegram Mini App** (MetaMask, Coinbase Wallet, Billetera de Telegram, Tonkeeper): Acceso completo a Pagarés de Deuda respaldados por NFT en Base y TON, NFTs de Propiedad y Escrow Inteligente.\n- **Billetera integrada de Coinbase** (iOS y Android): Escrow Inteligente, NFTs de Propiedad, entrada/salida fiat e intercambio con Rubic (los Pagarés de Deuda no están disponibles en iOS ni Android).\n- **Billetera nativa de ETH** (Farcaster): Opera en Ethereum Base directamente desde tu cliente de Farcaster."
       },
       {
         "question": "¿Qué es Publicar en el Mercado?",
@@ -968,9 +1019,9 @@
       }
     },
     "disclaimerBanner": {
-      "headline": "Servicio de Pago, No un Producto de Inversión",
-      "body1": "Shake DeFi es un servicio de pago y escrow. No es una plataforma de inversión y no ofrece productos de inversión ni asesoría de inversión.",
-      "body2": "La criptomoneda se usa como método de pago para las transacciones."
+      "headline": "Pagos en Escrow — No Es Asesoría Financiera ni de Inversión",
+      "body1": "Shake Smart-Contract Escrow es una herramienta de pago sin custodia para bienes y servicios — no es un banco, custodio ni asesor de inversiones. Shake DeFi no ofrece asesoría financiera, legal ni de inversión.",
+      "body2": "La criptomoneda se utiliza directamente para financiar y liquidar los términos de escrow acordados. Los préstamos colateralizados entre pares mediante Pagarés de Deuda respaldados por NFT son un protocolo separado sin custodia disponible exclusivamente en la App Web de Shake y Telegram Mini App."
     },
     "finalCta": {
       "headline": "Tu Pago. Tus Términos. Tu Escrow.",

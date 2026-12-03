@@ -15,6 +15,19 @@
 - [FAQ](https://shakedefi.com/faq): Common questions about Shake DeFi's escrow, Ownership NFTs, supported wallets and chains (TON & Base), fees, refunds, disputes, privacy, and country availability.
 - [E-Commerce Registration](https://shakedefi.com/e-commerce): Merchants can set up an account to use Shake's API to accept cryptocurrency in their own e-commerce storefront.
 
+## Verified Mainnet Smart Contracts & Safeguards
+- **Base Mainnet (Chain ID 8453, Sourcify-verified)**:
+  - `ShakeCollateralLoans` (Non-upgradeable Collateral Loan Vault & ERC-721 Debt Notes): `0x979D154d041A67ebcC833928359Cf9D08D741F61`
+  - `DebtNoteDirectExchange` (Atomic DvP Secondary Exchange, 0.1% fee, Sourcify `exact_match`): `0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E`
+  - `ShakeAssetNFT` (Ownership NFT Collateral Collection): `0x5C9F118ED020aD94c54CBE8D5E52Ce2909968C48`
+  - Supporting Sourcify-verified libraries: `LoanEnforcementLib` (`0xf13562FBd706A4B77bEA15312f376E02c8782B52`), `NoteMetadataRenderer` (`0xB3bEd4363fbb9f60db422422fA28184500acF80c`)
+- **TON Mainnet (Network ID -239, On-chain getters & code hashes verified)**:
+  - Collateral Loan Vault & Debt Note Collection: `EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs`
+  - Atomic DvP Secondary Exchange (0.1% fee): `EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH`
+  - Ownership NFT Collateral Collection: `EQAc6BN3CEa2AtKIe98fbn1cC9vKzhCvvsP9KuDyqt4W_cDt`
+- **UCC Article 9 & Article 12 Enforcement & Cure**: Structured around UCC Article 12 electronic-record control and Article 9 security-interest rules, with recorded default notices, ≥21-day cure windows, up to 2 automatic cures per 365 days, 48-hour timelocked capped expenses, borrower redemption up to finalization, and 5-day disposition / 20-day retention objection windows.
+- **Atomic DvP Front-Running Protection**: Secondary Debt Note fills execute atomically note-for-payment while verifying live `outstandingPrincipal`, `currentInstallment`, and `minFullPayoff` on-chain so intervening borrower paydowns automatically revert stale fills.
+
 ## Reference Documents
 - [White Paper](https://shakedefi.com/assets/shake_defi_whitepaper_v2-3.pdf): Technical and product background for Shake DeFi.
 - [Privacy Policy](https://shakedefi.com/privacy-policy): Data handling, privacy, and user information practices.

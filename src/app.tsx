@@ -35,7 +35,7 @@ declare global {
 
 function App() {
   const location = useLocation();
-  const [platform, setPlatform] = useState<'ios' | 'android' | 'telegram' | 'farcaster' | 'browser'>('android');
+  const [platform, setPlatform] = useState<'ios' | 'android' | 'telegram' | 'farcaster' | 'browser'>('browser');
   const isApiDocs = location.pathname === '/api-docs';
 
   // Reset scroll position when navigating between routes

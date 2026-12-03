@@ -58,9 +58,50 @@
       "ctaLabel": "Free Download",
       "browserLabel": "Browser",
       "browserCtaLabel": "Open Web App",
+      "telegramCtaLabel": "Launch TG App",
+      "farcasterCtaLabel": "Launch Farcaster",
       "marketplaceCtaLabel": "Explore Marketplace",
+      "debtNotesPlatformNote": "Includes Tradable Debt Notes, Ownership NFTs & Smart Escrow.",
+      "limitedPlatformNote": "Escrow & Ownership NFTs only — Tradable Debt Notes are available on Web App and Telegram Mini App.",
       "partnerLabel": "Our crypto onramp/offramp partner:",
       "partnerLinkText": "crypto onramp/offramp partner"
+    },
+    "protocolTrust": {
+      "badge": "Deployed on Mainnet & Independently Verifiable",
+      "headline": "Verified Smart Contracts & Statutory Enforcement",
+      "subhead": "Every collateral lock, level-payment schedule, default notice, cure window, and secondary note transfer is governed by non-upgradeable contracts deployed on Base and TON—with zero Shake custody.",
+      "pillars": [
+        {
+          "title": "Verified Non-Upgradeable Mainnet Vaults",
+          "description": "ShakeCollateralLoans on Base Mainnet (Sourcify-verified) and the TON Mainnet Lending Vault hold pledged Ownership NFTs and route borrower repayments directly to the current note holder—with no admin sweep or custody."
+        },
+        {
+          "title": "UCC Article 9 & Article 12 Enforcement & Cure",
+          "description": "Structured around UCC Article 12 electronic-record control and Article 9 security-interest rules: recorded default notices, ≥21-day cure windows, up to 2 automatic cures per 365 days, 48-hour timelocked capped expenses, borrower redemption up to finalization, and 5-day disposition / 20-day retention objection windows."
+        },
+        {
+          "title": "Atomic DvP with Front-Running Protection",
+          "description": "DebtNoteDirectExchange on Base and TON settles note-for-payment atomically (0.1% fee) while checking live outstanding principal, installment amount, and payoff at execution—reverting stale fills if an intervening borrower paydown occurs."
+        }
+      ],
+      "contractsHeading": "Deployed Mainnet Contracts",
+      "contractsSubhead": "Inspect the live Base Mainnet (Chain ID 8453) and TON Mainnet addresses directly on BaseScan, Sourcify, and Tonviewer.",
+      "baseVerifiedBadge": "Sourcify Verified",
+      "tonVerifiedBadge": "Mainnet Live • Getters Verified",
+      "baseScanLabel": "View on BaseScan",
+      "sourcifyLabel": "Verify on Sourcify",
+      "tonviewerLabel": "View on Tonviewer",
+      "copyAddressLabel": "Copy contract address",
+      "copiedLabel": "Copied",
+      "copyFailedLabel": "Copy failed",
+      "baseSupportingToggle": "Supporting Sourcify-verified Base libraries (LoanEnforcementLib & NoteMetadataRenderer)",
+      "contractRoles": {
+        "loanVault": "Collateral Loan Vault & Debt Notes",
+        "dvpExchange": "Atomic DvP Secondary Exchange (0.1% fee)",
+        "assetCollection": "Ownership NFT Collateral Collection",
+        "enforcementLib": "Enforcement & Amortization Library",
+        "metadataRenderer": "On-Chain Debt Note SVG/Metadata Renderer"
+      }
     },
     "features": {
       "headline": "Collateralized Crypto Loans\nwith Tradable Debt Notes",
@@ -170,17 +211,17 @@
           "description": "Fund NFT-backed debt—whether funding a borrower's new request or buying an existing Debt Note—and collect on-chain principal and interest payments backed by verified collateral NFTs.",
           "highlights": [
             "Review verified Ownership NFT PDFs, remaining balance, APR, and payment schedule upfront",
-            "Buy at the asking price or submit an offer/bid directly from your wallet",
-            "Non-custodial on-chain settlement on Base and TON"
+            "Atomic DvP secondary fills verify live principal & payoff to block paydown front-running",
+            "Non-custodial on-chain settlement on Base and TON under UCC Article 9/12 rules"
           ]
         },
         {
           "title": "For Borrowers & Note Holders",
           "description": "Unlock liquidity without selling your item—borrow against your verified Ownership NFT, or sell a Debt Note you already hold whenever you want liquidity before maturity.",
           "highlights": [
-            "Keep ownership of your pledged item while repaying on schedule",
+            "Keep ownership of your pledged item with ≥21-day cure windows and redemption rights",
             "Borrower terms stay locked on-chain even if a Debt Note changes hands",
-            "List an active Debt Note for sale anytime while the loan is current"
+            "List an active Debt Note for atomic DvP sale anytime while the loan is current"
           ]
         }
       ],
@@ -192,8 +233,8 @@
           "description": "Review the public Ownership NFT documentation, remaining balance, interest rate (APR), and repayment schedule before committing funds."
         },
         {
-          "title": "Buy or Make an Offer",
-          "description": "Buy an open Debt Note at the asking price or submit a loan offer/bid using your Web or Telegram wallet (USDC, ETH, TON, or USDT)."
+          "title": "Buy Atomically or Make an Offer",
+          "description": "Fill an open Debt Note via atomic DvP (which checks live principal at execution to block front-running) or submit a loan offer in USDC, ETH, TON, or USDT."
         },
         {
           "title": "Collect Repayments or Sell Anytime",
@@ -205,6 +246,11 @@
         "title": "Open Debt Notes & Loan Requests (Market Snapshot JSON)",
         "description": "Download a single public, unauthenticated market snapshot JSON of all currently open NFT Debt Note opportunities.",
         "downloadLabel": "Download Market Snapshot JSON"
+      },
+      "verifiedContracts": {
+        "badge": "Verified Mainnet Settlement",
+        "summary": "All originations, repayments, cure windows, and secondary DvP fills execute directly on Base Mainnet (Sourcify-verified) and TON Mainnet.",
+        "viewAllLabel": "All Verified Contracts"
       },
       "trust": {
         "title": "Ready to explore NFT Debt Notes?",
@@ -352,18 +398,23 @@
       "protectionsHeading": "Built-in on-chain safeguards",
       "protections": [
         {
-          "title": "Non-Custodial Smart Contracts",
-          "description": "Shake DeFi never holds borrower funds or collateral NFTs. Smart contracts on Ethereum Base and TON hold the collateral NFT and route repayments automatically."
+          "title": "Verified Non-Upgradeable Mainnet Contracts",
+          "description": "Shake DeFi never holds borrower funds or collateral NFTs. Non-upgradeable contracts on Base Mainnet (Sourcify-verified) and TON Mainnet hold collateral and route repayments automatically."
         },
         {
           "title": "No Oracles, No Margin Calls",
           "description": "Repayments follow a fixed level-payment monthly schedule with no sudden price-feed liquidations. Borrowers can pay early to cut principal and total interest."
         },
         {
-          "title": "Locked Borrower Terms",
-          "description": "A Debt Note can be sold or transferred at any time, and future payments automatically follow the new holder—while the borrower's rate, balance, and schedule never change."
+          "title": "UCC Article 9 & Article 12 Enforcement & Cure",
+          "description": "Default requires a recorded notice and ≥21-day cure window (up to 2 automatic cures per 365 days), 48-hour timelocked capped expenses, borrower redemption up to finalization, and 5-day/20-day post-possession notice periods."
+        },
+        {
+          "title": "Atomic DvP with Paydown Protection",
+          "description": "DebtNoteDirectExchange swaps note and payment atomically at a 0.1% fee while checking live principal, installment, and payoff at execution—preventing borrower-paydown front-running."
         }
       ],
+      "verifiedContractsCta": "Inspect Verified Mainnet Contracts",
       "cta": {
         "header": "Ready to explore Tradable Debt Notes?",
         "subhead": "Review open opportunities, verified Ownership NFT documents, and repayment schedules in the Shake Web App or Telegram Mini App. Not available on iOS or Android native apps.",
@@ -455,8 +506,8 @@
         "description": "Timed escrow: Pay with an app that keeps payments private, documented, and easy to resolve. Your payment is locked in a smart-contract escrow on the Ethereum Base network for a fixed period agreed to by both buyer and merchant. During this time, funds cannot be accessed outside the contract's rules, and disputes can be raised if the agreed terms are not met. Shake and Persona verify every business's identity, reputation, and feedback. Each transaction comes with a signed agreement and verifiable on-chain proof of payment – so you can trust your purchases and avoid disputes."
       },
       {
-        "headline": "Level Up as a Sensible Spender",
-        "description": "Shake shows you the true cost of every transaction, helps you build a real reputation, and keeps your spending in check by using only what you have. It's the perfect compliment to a conscious spender's arsenal. In the long run, you avoid the baggage that comes with borrowing debt, interest, and overspending."
+        "headline": "Transparent, Direct Spending",
+        "description": "Shake shows you the exact cost of every escrow purchase upfront, builds a verifiable transaction record, and lets you pay directly from your wallet without credit card processing markups or surprise fees. Every payment is backed by clear terms before funds leave your control."
       },
       {
         "headline": "Pay with the crypto you already own",
@@ -575,11 +626,11 @@
       },
       {
         "question": "How do I get started?",
-        "answer": "You can get started across multiple platforms:\n- **iOS & Android**: [Download the mobile app](https://shakedefi.com) for full features, Coinbase embedded wallet, and fiat onramp/offramp.\n- **Telegram**: Chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot) or open the [Telegram mini-app](https://t.me/ShakeDefiBot/app) to create escrow deals and connect your Telegram wallet or Tonkeeper.\n- **Farcaster**: Open the [Shake mini-app on Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) and transact with your native Base ETH wallet."
+        "answer": "You can get started across multiple platforms:\n- **Web App**: Open the [Shake Web App](https://app.shakedefi.com) in any desktop or mobile browser for Tradable Debt Notes, Ownership NFTs, and Smart-Contract Escrow.\n- **Telegram**: Chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot) or open the [Telegram Mini App](https://t.me/ShakeDefiBot/app) for Tradable Debt Notes, escrow deals, and TON/USDT wallet payments.\n- **iOS & Android**: [Download the mobile app](https://shakedefi.com) for Smart-Contract Escrow, Ownership NFTs, Coinbase Embedded Wallet, and fiat onramp/offramp.\n- **Farcaster**: Open the [Shake mini-app on Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) to transact with your native Base ETH wallet."
       },
       {
         "question": "Which platforms and wallets does Shake DeFi support?",
-        "answer": "Shake DeFi is available on iOS, Android, Telegram, and Farcaster, supporting:\n- **Coinbase Embedded Wallet** (iOS & Android): Full feature access including fiat onramp/offramp and Rubic currency swapping.\n- **Telegram Wallet & Tonkeeper** (Telegram): Transact with TON and USDT, browse the P2P Marketplace channel, or chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot).\n- **Native ETH Wallet** (Farcaster): Transact on the Ethereum Base network directly from your Farcaster client."
+        "answer": "Shake DeFi is available on the Web App, Telegram, iOS, Android, and Farcaster, supporting:\n- **Web App & Telegram Mini App** (MetaMask, Coinbase Wallet, Telegram Wallet, Tonkeeper): Full access to Tradable NFT-Backed Debt Notes on Base and TON, Ownership NFTs, and Smart-Contract Escrow.\n- **Coinbase Embedded Wallet** (iOS & Android): Smart-Contract Escrow, Ownership NFTs, fiat onramp/offramp, and Rubic currency swapping (Debt Notes are not available on iOS or Android).\n- **Native ETH Wallet** (Farcaster): Transact on Ethereum Base directly from your Farcaster client."
       },
       {
         "question": "What is Post to Marketplace?",
@@ -968,9 +1019,9 @@
       }
     },
     "disclaimerBanner": {
-      "headline": "Payment Service, Not an Investment Product",
-      "body1": "Shake DeFi is a payment and escrow service. It is not an investment platform and does not offer investment products or investment advice.",
-      "body2": "Cryptocurrency is used as the payment method for transactions."
+      "headline": "Escrow Payments — Not Financial or Investment Advice",
+      "body1": "Shake Smart-Contract Escrow is a non-custodial payment tool for goods and services—not a bank, custodian, or investment advisor. Shake DeFi does not provide financial, legal, or investment advice.",
+      "body2": "Cryptocurrency is used directly to fund and settle agreed escrow terms. Peer-to-peer collateralized lending via Tradable NFT-Backed Debt Notes is a separate non-custodial protocol available exclusively on the Shake Web App and Telegram Mini App."
     },
     "finalCta": {
       "headline": "Your Payment. Your Terms. Your Escrow.",

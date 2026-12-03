@@ -781,7 +781,7 @@ const SecurePayments: React.FC = () => {
         </Section>
       )}
 
-      {/* Section: Payment Service, Not an Investment Product */}
+      {/* Section: Escrow Payments — Not Financial or Investment Advice */}
       <Section bgColor="bg-white" className="py-10 md:py-16 border-t border-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-6 sm:p-8 text-left">

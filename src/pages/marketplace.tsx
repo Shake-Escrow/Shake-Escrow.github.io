@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
+  ExternalLink,
   FileJson,
   Landmark,
   MapPin,
@@ -19,6 +20,7 @@ import { GoBrowser } from 'react-icons/go';
 import Button from '../components/common/button';
 import Section from '../components/common/section';
 import SEO from '../components/common/seo';
+import { BASE_MAINNET_CONTRACTS, TON_MAINNET_CONTRACTS } from '../config/lendingContracts';
 import { useLocale } from '../context/LocaleContext';
 import { useContent } from '../hooks/useContent';
 
@@ -360,6 +362,57 @@ const Marketplace: React.FC = () => {
                   </span>
                 </Button>
               </a>
+            </div>
+
+            {/* Verified Mainnet Contracts Strip */}
+            <div className="mt-6 rounded-3xl border border-gray-200 bg-[#f7f9fb] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-wider text-secondary-dark">
+                  <ShieldCheck size={15} className="text-emerald-700" aria-hidden="true" />
+                  <span>{debtNotes.verifiedContracts.badge}</span>
+                </div>
+                <p className="font-body text-sm text-secondary">
+                  {debtNotes.verifiedContracts.summary}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-body font-semibold">
+                <a
+                  href={BASE_MAINNET_CONTRACTS.primary[0].explorerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-secondary-dark underline decoration-secondary-dark/30 underline-offset-4 hover:opacity-75"
+                >
+                  <span>Base ({BASE_MAINNET_CONTRACTS.primary[0].address.slice(0, 9)}…)</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+                {BASE_MAINNET_CONTRACTS.primary[0].sourcifyUrl && (
+                  <a
+                    href={BASE_MAINNET_CONTRACTS.primary[0].sourcifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-emerald-800 underline decoration-emerald-700/30 underline-offset-4 hover:opacity-75"
+                  >
+                    <span>Sourcify</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+                <a
+                  href={TON_MAINNET_CONTRACTS.primary[0].explorerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-secondary-dark underline decoration-secondary-dark/30 underline-offset-4 hover:opacity-75"
+                >
+                  <span>TON ({TON_MAINNET_CONTRACTS.primary[0].address.slice(0, 8)}…)</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+                <Link
+                  to="/#verified-contracts"
+                  className="inline-flex items-center gap-1 text-secondary-dark underline decoration-secondary-dark/30 underline-offset-4 hover:opacity-75"
+                >
+                  <span>{debtNotes.verifiedContracts.viewAllLabel}</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </Section>

@@ -13,7 +13,7 @@ interface FooterProps {
   platform?: Platform;
 }
 
-const Footer: React.FC<FooterProps> = ({ platform = 'android' }) => {
+const Footer: React.FC<FooterProps> = ({ platform = 'browser' }) => {
   const siteContent = useContent('sitecontent');
   const appStoreLink = platform === 'android'
     ? 'https://play.google.com/store/apps/details?id=com.shakedefi.app'

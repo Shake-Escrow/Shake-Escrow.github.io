@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Info } from 'lucide-react';
 import QRCode from '../common/qrcode';
 import Button from '../common/button';
 import { useContent } from '../../hooks/useContent';
@@ -19,7 +21,7 @@ interface HeroProps {
 const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformChange }) => {
   const siteContent = useContent('sitecontent');
   const { locale } = useLocale();
-  const [internalPlatform, setInternalPlatform] = useState<Platform>('android');
+  const [internalPlatform, setInternalPlatform] = useState<Platform>('browser');
   const platform = controlledPlatform ?? internalPlatform;
   const webAppUrl = `https://app.shakedefi.com/?lang=${encodeURIComponent(locale)}`;
 
@@ -41,12 +43,13 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
           ? FARCASTER_APP_URL
           : webAppUrl;
   const ctaLabel = platform === 'telegram'
-    ? 'Launch TG app'
+    ? siteContent.home.hero.telegramCtaLabel
     : platform === 'farcaster'
-      ? 'Launch Farcaster'
+      ? siteContent.home.hero.farcasterCtaLabel
       : platform === 'browser'
         ? siteContent.home.hero.browserCtaLabel
         : siteContent.home.hero.ctaLabel;
+  const supportsDebtNotes = platform === 'browser' || platform === 'telegram';
   const partnerLinkText = siteContent.home.hero.partnerLinkText;
   const [partnerLabelPrefix, partnerLabelSuffix = ''] = siteContent.home.hero.partnerLabel.split(partnerLinkText);
   return (
@@ -71,80 +74,103 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
                 {siteContent.home.hero.availableNowHeading}
               </h3>
               
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 sm:gap-x-7">
-                <label className="flex items-center space-x-1 cursor-pointer whitespace-nowrap">
-                  <input
-                    type="radio"
-                    name="platform"
-                    value="android"
-                    checked={platform === 'android'}
-                    onChange={() => setPlatform('android')}
-                    className="w-5 h-5 text-accent border-gray-300 focus:ring-accent cursor-pointer"
-                  />
-                  <FaGoogle className="text-secondary-dark text-base translate-x-[1px]" aria-hidden="true" />
-                  <span className="font-body text-base text-secondary-dark">Android</span>
-                </label>
-                
-                <label className="flex items-center space-x-1 cursor-pointer whitespace-nowrap">
-                  <input
-                    type="radio"
-                    name="platform"
-                    value="ios"
-                    checked={platform === 'ios'}
-                    onChange={() => setPlatform('ios')}
-                    className="w-5 h-5 text-accent border-gray-300 focus:ring-accent cursor-pointer"
-                  />
-                  <FaApple className="text-secondary-dark text-2xl -translate-y-[2px]" aria-hidden="true" />
-                  <span className="font-body text-base text-secondary-dark">iOS</span>
-                </label>
+              <fieldset className="border-0 p-0 m-0">
+                <legend className="sr-only">{siteContent.home.hero.availableNowHeading}</legend>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 sm:gap-x-7">
+                  <label className="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
+                    <input
+                      type="radio"
+                      name="platform"
+                      value="browser"
+                      checked={platform === 'browser'}
+                      onChange={() => setPlatform('browser')}
+                      className="w-5 h-5 accent-[#2d3440] border-gray-300 focus:ring-2 focus:ring-[#2d3440] cursor-pointer"
+                    />
+                    <GoBrowser className="text-secondary-dark text-xl" aria-hidden="true" />
+                    <span className="font-body text-base text-secondary-dark">{siteContent.home.hero.browserLabel}</span>
+                  </label>
 
-                <label className="flex items-center space-x-1 cursor-pointer whitespace-nowrap">
-                  <input
-                    type="radio"
-                    name="platform"
-                    value="telegram"
-                    checked={platform === 'telegram'}
-                    onChange={() => setPlatform('telegram')}
-                    className="w-5 h-5 text-accent border-gray-300 focus:ring-accent cursor-pointer"
-                  />
-                  <FaTelegramPlane className="text-secondary-dark text-xl" aria-hidden="true" />
-                  <span className="font-body text-base text-secondary-dark">Telegram</span>
-                </label>
+                  <label className="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
+                    <input
+                      type="radio"
+                      name="platform"
+                      value="telegram"
+                      checked={platform === 'telegram'}
+                      onChange={() => setPlatform('telegram')}
+                      className="w-5 h-5 accent-[#2d3440] border-gray-300 focus:ring-2 focus:ring-[#2d3440] cursor-pointer"
+                    />
+                    <FaTelegramPlane className="text-secondary-dark text-xl" aria-hidden="true" />
+                    <span className="font-body text-base text-secondary-dark">Telegram</span>
+                  </label>
 
-                <label className="flex items-center space-x-1 cursor-pointer whitespace-nowrap">
-                  <input
-                    type="radio"
-                    name="platform"
-                    value="farcaster"
-                    checked={platform === 'farcaster'}
-                    onChange={() => setPlatform('farcaster')}
-                    className="w-5 h-5 text-accent border-gray-300 focus:ring-accent cursor-pointer"
-                  />
-                  <img
-                    src="/images/farcaster-logo.svg"
-                    alt=""
-                    className="h-5 w-5 object-contain"
-                    aria-hidden="true"
-                  />
-                  <span className="font-body text-base text-secondary-dark">Farcaster</span>
-                </label>
+                  <label className="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
+                    <input
+                      type="radio"
+                      name="platform"
+                      value="ios"
+                      checked={platform === 'ios'}
+                      onChange={() => setPlatform('ios')}
+                      className="w-5 h-5 accent-[#2d3440] border-gray-300 focus:ring-2 focus:ring-[#2d3440] cursor-pointer"
+                    />
+                    <FaApple className="text-secondary-dark text-2xl -translate-y-[2px]" aria-hidden="true" />
+                    <span className="font-body text-base text-secondary-dark">iOS</span>
+                  </label>
 
-                <label className="flex items-center space-x-1 cursor-pointer whitespace-nowrap">
-                  <input
-                    type="radio"
-                    name="platform"
-                    value="browser"
-                    checked={platform === 'browser'}
-                    onChange={() => setPlatform('browser')}
-                    className="w-5 h-5 text-accent border-gray-300 focus:ring-accent cursor-pointer"
-                  />
-                  <GoBrowser className="text-secondary-dark text-xl" aria-hidden="true" />
-                  <span className="font-body text-base text-secondary-dark">{siteContent.home.hero.browserLabel}</span>
-                </label>
-              </div>
+                  <label className="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
+                    <input
+                      type="radio"
+                      name="platform"
+                      value="android"
+                      checked={platform === 'android'}
+                      onChange={() => setPlatform('android')}
+                      className="w-5 h-5 accent-[#2d3440] border-gray-300 focus:ring-2 focus:ring-[#2d3440] cursor-pointer"
+                    />
+                    <FaGoogle className="text-secondary-dark text-base translate-x-[1px]" aria-hidden="true" />
+                    <span className="font-body text-base text-secondary-dark">Android</span>
+                  </label>
+
+                  <label className="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
+                    <input
+                      type="radio"
+                      name="platform"
+                      value="farcaster"
+                      checked={platform === 'farcaster'}
+                      onChange={() => setPlatform('farcaster')}
+                      className="w-5 h-5 accent-[#2d3440] border-gray-300 focus:ring-2 focus:ring-[#2d3440] cursor-pointer"
+                    />
+                    <img
+                      src="/images/farcaster-logo.svg"
+                      alt=""
+                      className="h-5 w-5 object-contain"
+                      aria-hidden="true"
+                    />
+                    <span className="font-body text-base text-secondary-dark">Farcaster</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <p
+                className={`inline-flex items-center justify-center lg:justify-start gap-2 rounded-xl border px-3.5 py-2 font-body text-xs sm:text-sm ${
+                  supportsDebtNotes
+                    ? 'border-emerald-200 bg-emerald-50/80 text-emerald-900'
+                    : 'border-amber-200 bg-amber-50/80 text-amber-950'
+                }`}
+                role="status"
+              >
+                {supportsDebtNotes ? (
+                  <CheckCircle2 size={16} className="shrink-0 text-emerald-700" aria-hidden="true" />
+                ) : (
+                  <Info size={16} className="shrink-0 text-amber-700" aria-hidden="true" />
+                )}
+                <span>
+                  {supportsDebtNotes
+                    ? siteContent.home.hero.debtNotesPlatformNote
+                    : siteContent.home.hero.limitedPlatformNote}
+                </span>
+              </p>
             </div>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <Button
                 size="lg"
                 onClick={() => { window.location.href = appStoreLink; }}
@@ -169,6 +195,11 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
                   )}
                 </span>
               </Button>
+              <Link to="/marketplace">
+                <Button size="lg" variant="outline">
+                  {siteContent.home.hero.marketplaceCtaLabel}
+                </Button>
+              </Link>
             </div>
           </div>
           

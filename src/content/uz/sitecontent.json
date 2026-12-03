@@ -58,9 +58,50 @@
       "ctaLabel": "Bepul yuklab olish",
       "browserLabel": "Brauzer",
       "browserCtaLabel": "Veb-ilovani ochish",
+      "telegramCtaLabel": "TG ilovasini ochish",
+      "farcasterCtaLabel": "Farcaster'ni ochish",
       "marketplaceCtaLabel": "Bozorni koʻrib chiqish",
+      "debtNotesPlatformNote": "Savdosi mumkin Qarz Veksellari, Egalik NFT’lari va Smart Eskrouni o‘z ichiga oladi.",
+      "limitedPlatformNote": "Faqat Eskrou va Egalik NFT’lari — Savdosi mumkin Qarz Veksellari faqat Veb-ilova va Telegram Mini App’da mavjud.",
       "partnerLabel": "Bizning kripto onramp/offramp hamkorimiz:",
       "partnerLinkText": "kripto onramp/offramp hamkori"
+    },
+    "protocolTrust": {
+      "badge": "Mainnet’da joylashtirilgan va mustaqil tekshiriladi",
+      "headline": "Tasdiqlangan Smart-Kontraktlar va Qonuniy Ijro Mexanizmi",
+      "subhead": "Har bir garov blokirovkasi, belgilangan to‘lov jadvali, kechikish xabarnomasi, bartaraf etish muddati va ikkilamchi veksel o‘tkazmasi Base va TON’dagi yangilanmaydigan kontraktlar orqali boshqariladi — Shake saqlashisiz.",
+      "pillars": [
+        {
+          "title": "Tasdiqlangan Yangilanmaydigan Mainnet Omborlari",
+          "description": "Base Mainnet’dagi ShakeCollateralLoans (Sourcify’da tasdiqlangan) va TON Mainnet Kredit Ombori garovga qo‘yilgan Egalik NFT’larini saqlaydi hamda to‘lovlarni to‘g‘ridan-to‘g‘ri amaldagi veksel egasiga yo‘naltiradi — ma’muriy nazoratsiz."
+        },
+        {
+          "title": "UCC 9- va 12-Modda Bo‘yicha Ijro va Bartaraf Etish",
+          "description": "UCC 12-modda elektron yozuv nazorati va 9-modda garov huquqi qoidalariga muvofiq tuzilgan: qayd etilgan kechikish xabarnomasi, ≥21 kunlik bartaraf etish muddati, 365 kun ichida 2 tagacha avtomatik bartaraf etish, 48 soatlik timelock bilan cheklangan xarajatlar, yakunlashgacha qaytarib olish huquqi va 5/20 kunlik e’tiroz muddatlari."
+        },
+        {
+          "title": "Front-Running’dan Himoyalangan Atomik DvP Ayirboshlash",
+          "description": "Base va TON’dagi DebtNoteDirectExchange veksel va to‘lovni atomik tarzda (0.1% komissiya) hisob-kitob qiladi va bajarilish vaqtida joriy asosiy qarz, to‘lov miqdori hamda to‘liq yopish summasini tekshiradi — oraliq to‘lov bo‘lsa eski bitimni bekor qiladi."
+        }
+      ],
+      "contractsHeading": "Mainnet’da Joylashtirilgan Kontraktlar",
+      "contractsSubhead": "Base Mainnet (Chain ID 8453) va TON Mainnet manzillarini bevosita BaseScan, Sourcify va Tonviewer’da tekshiring.",
+      "baseVerifiedBadge": "Sourcify’da Tasdiqlangan",
+      "tonVerifiedBadge": "Mainnet Faol • Getter’lar Tasdiqlangan",
+      "baseScanLabel": "BaseScan’da ko‘rish",
+      "sourcifyLabel": "Sourcify’da tekshirish",
+      "tonviewerLabel": "Tonviewer’da ko‘rish",
+      "copyAddressLabel": "Kontrakt manzilini nusxalash",
+      "copiedLabel": "Nusxalandi",
+      "copyFailedLabel": "Nusxalab bo‘lmadi",
+      "baseSupportingToggle": "Sourcify’da tasdiqlangan yordamchi Base kutubxonalari (LoanEnforcementLib va NoteMetadataRenderer)",
+      "contractRoles": {
+        "loanVault": "Garov Kredit Ombori va Qarz Veksellari",
+        "dvpExchange": "Atomik DvP Ikkilamchi Birja (0.1% komissiya)",
+        "assetCollection": "Egalik NFT Garov Kolleksiyasi",
+        "enforcementLib": "Ijro va Amortizatsiya Kutubxonasi",
+        "metadataRenderer": "Blokcheyn Qarz Vekseli SVG/Metama’lumot Rendereri"
+      }
     },
     "features": {
       "headline": "Garovli kripto kreditlar va\nsavdosi mumkin bo'lgan qarz veksellari",
@@ -170,17 +211,17 @@
           "description": "NFT bilan ta’minlangan qarzni moliyalashtiring — yangi qarz so‘rovini moliyalashtiring yoki mavjud majburiyatnomani sotib oling — va tasdiqlangan garov NFT’lari bilan ta’minlangan asosiy qarz hamda foiz to‘lovlarini blokcheynda oling.",
           "highlights": [
             "Tasdiqlangan Egalik NFT PDF’lari, qolgan qarz qoldig‘i, APR va to‘lov jadvalini oldindan ko‘ring",
-            "So‘ralgan narxda sotib oling yoki bevosita hamyoningizdan taklif yuboring",
-            "Base va TON’da kafil bo‘lmagan blokcheyn hisob-kitobi"
+            "Atomik DvP ikkilamchi bitimlari front-running’ni bloklash uchun jonli qoldiq va yopish summasini tekshiradi",
+            "UCC 9/12-modda qoidalari asosida Base va TON’da saqlashsiz hisob-kitob"
           ]
         },
         {
           "title": "Qarz oluvchilar va majburiyatnoma egalari uchun",
           "description": "Buyumingizni sotmasdan likvidlik oling — tasdiqlangan Egalik NFT’ingiz garovi asosida qarz oling yoki qo‘lingizdagi qarz majburiyatnomasini muddatidan oldin soting.",
           "highlights": [
-            "Jadval bo‘yicha to‘lar ekansiz, garovga qo‘yilgan buyumingizga egalikni saqlab qoling",
+            "≥21 kunlik bartaraf etish muddati va qaytarib olish huquqi bilan buyumingizga egalikni saqlang",
             "Majburiyatnoma qo‘ldan-qo‘lga o‘tsa ham qarz oluvchi shartlari blokcheynda o‘zgarishsiz qoladi",
-            "Qarz joriy holatda ekan, faol majburiyatnomani istalgan vaqtda sotuvga qo‘ying"
+            "Qarz joriy holatda ekan, faol majburiyatnomani istalgan vaqtda atomik DvP sotuviga qo‘ying"
           ]
         }
       ],
@@ -192,8 +233,8 @@
           "description": "Mablag‘ ajratishdan oldin ommaviy Egalik NFT hujjatlarini, qolgan qarz qoldig‘ini, foiz stavkasini (APR) va to‘lov jadvalini ko‘rib chiqing."
         },
         {
-          "title": "Sotib oling yoki taklif bering",
-          "description": "Ochiq qarz majburiyatnomasini so‘ralgan narxda sotib oling yoki Web yoxud Telegram hamyoningiz (USDC, ETH, TON yoki USDT) orqali qarz taklifi yuboring."
+          "title": "Atomik tarzda sotib oling yoki taklif bering",
+          "description": "Ochiq majburiyatnomani atomik DvP orqali sotib oling (bajarilishda jonli asosiy qarzni tekshiradi) yoki USDC, ETH, TON yoxud USDT’da taklif yuboring."
         },
         {
           "title": "To‘lovlarni oling yoki istalgan vaqtda soting",
@@ -205,6 +246,11 @@
         "title": "Ochiq Qarz Majburiyatnomalari va So‘rovlar (Bozor Snapshot JSON)",
         "description": "Barcha hozirda ochiq NFT Qarz Majburiyatnomasi imkoniyatlarini o‘z ichiga olgan yagona ommaviy, autentifikatsiyasiz bozor snapshot JSON faylini yuklab oling.",
         "downloadLabel": "Bozor Snapshot JSON yuklab olish"
+      },
+      "verifiedContracts": {
+        "badge": "Tasdiqlangan Mainnet Hisob-Kitobi",
+        "summary": "Barcha kredit berish, to‘lovlar, bartaraf etish muddatlari va ikkilamchi DvP bitimlari to‘g‘ridan-to‘g‘ri Base Mainnet (Sourcify’da tasdiqlangan) va TON Mainnet’da bajariladi.",
+        "viewAllLabel": "Barcha Tasdiqlangan Kontraktlar"
       },
       "trust": {
         "title": "NFT Qarz Majburiyatnomalarini ko‘rishga tayyormisiz?",
@@ -352,18 +398,23 @@
       "protectionsHeading": "Blokcheyndagi o‘rnatilgan himoya mexanizmlari",
       "protections": [
         {
-          "title": "Kafil Bo‘lmagan Smart-Kontraktlar",
-          "description": "Shake DeFi hech qachon qarz oluvchi mablag‘larini yoki garov NFT’larini saqlamaydi. Ethereum Base va TON’dagi smart-kontraktlar garov NFT’ini saqlaydi va to‘lovlarni avtomatik yo‘naltiradi."
+          "title": "Tasdiqlangan Yangilanmaydigan Mainnet Kontraktlari",
+          "description": "Shake DeFi hech qachon qarz oluvchi mablag‘larini yoki garov NFT’larini saqlamaydi. Base Mainnet (Sourcify’da tasdiqlangan) va TON Mainnet’dagi yangilanmaydigan kontraktlar garovni saqlaydi va to‘lovlarni avtomatik yo‘naltiradi."
         },
         {
           "title": "Orakullarsiz, Marja Chaqiruvlarisiz",
           "description": "To‘lovlar to‘satdan narx bo‘yicha majburiy yopishlarsiz qat’iy teng to‘lovli oylik jadvalga amal qiladi. Qarz oluvchilar asosiy qarz va umumiy foizni kamaytirish uchun muddatidan oldin to‘lashlari mumkin."
         },
         {
-          "title": "O‘zgarmas Qarz Oluvchi Shartlari",
-          "description": "Qarz Vekseli istalgan vaqtda sotilishi yoki o‘tkazilishi mumkin va kelgusi to‘lovlar avtomatik ravishda yangi egaga o‘tadi — qarz oluvchining stavkasi, qoldig‘i va jadvali esa hech qachon o‘zgarmaydi."
+          "title": "UCC 9- va 12-Modda Bo‘yicha Ijro va Bartaraf Etish",
+          "description": "Kechikishda qayd etilgan xabarnoma va ≥21 kunlik bartaraf etish muddati (365 kunda 2 tagacha avtomatik bartaraf etish), 48 soatlik timelock bilan cheklangan xarajatlar, yakunlashgacha qaytarib olish va 5/20 kunlik e’tiroz muddatlari qo‘llanadi."
+        },
+        {
+          "title": "To‘lov Oldi Front-Running’dan Himoyalangan Atomik DvP",
+          "description": "DebtNoteDirectExchange veksel va to‘lovni atomik tarzda (0.1% komissiya) almashtiradi va bajarilishda jonli asosiy qarz, to‘lov va yopish summasini tekshiradi."
         }
       ],
+      "verifiedContractsCta": "Tasdiqlangan Mainnet Kontraktlarini Ko‘rish",
       "cta": {
         "header": "Savdosi Mumkin Qarz Veksellarini ko‘rishga tayyormisiz?",
         "subhead": "Shake Web ilovasida yoki Telegram Mini App’da ochiq imkoniyatlar, tasdiqlangan Egalik NFT hujjatlari va to‘lov jadvallarini ko‘rib chiqing. iOS yoki Android ilovalarida mavjud emas.",
@@ -455,8 +506,8 @@
         "description": "Muddatli eskrou: Toʻlovlarni maxfiy, hujjatlashtirilgan va oson hal qilinadigan holda saqlaydigan ilova bilan toʻlang. Toʻlovingiz xaridor va sotuvchi kelishgan belgilangan muddatga Ethereum Base tarmogʻidagi smart-kontrakt eskrousida bloklanadi. Bu vaqt davomida mablagʻlarga shartnoma qoidalaridan tashqarida kirish mumkin emas va kelishilgan shartlar bajarilmasa, nizo koʻtarilishi mumkin. Shake va Persona har bir biznesning shaxsini, obroʻsini va fikr-mulohazalarini tekshiradi. Har bir tranzaksiya imzolangan kelishuv va tekshiriladigan on-chain toʻlov isboti bilan birga keladi – shunday qilib siz xaridlaringizga ishonishingiz va nizolardan qochishingiz mumkin."
       },
       {
-        "headline": "Oqilona xarajat qiluvchi sifatida rivojlaning",
-        "description": "Shake sizga har bir tranzaksiyaning haqiqiy narxini koʻrsatadi, haqiqiy obroʻ qozonishga yordam beradi va faqat oʻzingizda mavjud mablagʻdan foydalanish orqali xarajatlaringizni nazorat ostida tutadi. Bu ongli xarajat qiluvchi arsenaliga mukammal qoʻshimcha. Uzoq muddatda siz qarz olish, foiz va ortiqcha xarajat bilan bogʻliq yukdan qochasiz."
+        "headline": "Shaffof va Toʻgʻridan-toʻgʻri Xarajat",
+        "description": "Shake har bir eskrou xaridining aniq narxini oldindan koʻrsatadi, tekshiriladigan tranzaksiya tarixini yaratadi va bank kartalari ustamalarisiz hamda kutilmagan toʻlovlarsiz toʻgʻridan-toʻgʻri hamyoningizdan toʻlash imkonini beradi. Har bir toʻlov mablagʻingiz chiqishidan oldin aniq shartlar bilan himoyalanadi."
       },
       {
         "headline": "Sizda allaqachon mavjud boʻlgan kripto bilan toʻlang",
@@ -575,11 +626,11 @@
       },
       {
         "question": "Qanday boshlasam boʻladi?",
-        "answer": "Bir nechta platformalarda ish boshlashingiz mumkin:\n- **iOS va Android**: Toʻliq funksiyalar, Coinbase’ning oʻrnatilgan hamyoni va fiat onramp/offramp xizmatlaridan foydalanish uchun [mobil ilovani yuklab oling](https://shakedefi.com).\n- **Telegram**: Eskrou shartnomalarini tuzish hamda Telegram hamyoningiz yoki Tonkeeper’ni ulash uchun [@ShakeDefiBot](https://t.me/ShakeDefiBot) bilan suhbatlashing yoki [Telegram mini-ilovasini](https://t.me/ShakeDefiBot/app) oching.\n- **Farcaster**: [Farcaster'dagi Shake mini-ilovasini](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) oching va oʻrnatilgan Base ETH hamyoningiz orqali tranzaksiyalarni bajaring."
+        "answer": "Bir nechta platformalarda ish boshlashingiz mumkin:\n- **Veb-ilova**: Savdosi mumkin Qarz Veksellari, Egalik NFT’lari va Smart Eskrou uchun istalgan kompyuter yoki mobil brauzerda [Shake Veb-ilovasini](https://app.shakedefi.com) oching.\n- **Telegram**: Savdosi mumkin Qarz Veksellari, eskrou bitimlari va TON/USDT to‘lovlari uchun [@ShakeDefiBot](https://t.me/ShakeDefiBot) bilan suhbatlashing yoki [Telegram Mini App](https://t.me/ShakeDefiBot/app)’ni oching.\n- **iOS va Android**: Smart Eskrou, Egalik NFT’lari, Coinbase oʻrnatilgan hamyoni va fiat onramp/offramp uchun [mobil ilovani yuklab oling](https://shakedefi.com).\n- **Farcaster**: [Farcaster'dagi Shake mini-ilovasini](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) oching va oʻrnatilgan Base ETH hamyoningiz orqali tranzaksiyalarni bajaring."
       },
       {
         "question": "Shake DeFi qaysi platformalar va hamyonlarni qoʻllab-quvvatlaydi?",
-        "answer": "Shake DeFi iOS, Android, Telegram va Farcaster platformalarida mavjud boʻlib, quyidagilarni qoʻllab-quvvatlaydi:\n- **Coinbase oʻrnatilgan hamyoni** (iOS va Android): Toʻliq funksiyalardan foydalanish, jumladan fiat onramp/offramp va Rubic valyuta almashtirish.\n- **Telegram hamyoni va Tonkeeper** (Telegram): TON va USDT bilan operatsiyalarni amalga oshirish, P2P Bozor kanalini koʻrish yoki [@ShakeDefiBot](https://t.me/ShakeDefiBot) bilan suhbatlashish.\n- **Oʻrnatilgan ETH hamyoni** (Farcaster): Farcaster mijozingiz orqali toʻgʻridan-toʻgʻri Ethereum Base tarmogʻida tranzaksiyalarni bajarish."
+        "answer": "Shake DeFi Veb-ilova, Telegram, iOS, Android va Farcaster’da mavjud boʻlib, quyidagilarni qoʻllab-quvvatlaydi:\n- **Veb-ilova va Telegram Mini App** (MetaMask, Coinbase Wallet, Telegram hamyoni, Tonkeeper): Base va TON’dagi Savdosi mumkin NFT Qarz Veksellari, Egalik NFT’lari va Smart Eskrouga to‘liq kirish.\n- **Coinbase oʻrnatilgan hamyoni** (iOS va Android): Smart Eskrou, Egalik NFT’lari, fiat onramp/offramp va Rubic valyuta almashtirish (Qarz Veksellari iOS va Android’da mavjud emas).\n- **Oʻrnatilgan ETH hamyoni** (Farcaster): Farcaster mijozingiz orqali toʻgʻridan-toʻgʻri Ethereum Base tarmogʻida tranzaksiyalarni bajarish."
       },
       {
         "question": "Post to Marketplace nima?",
@@ -968,9 +1019,9 @@
       }
     },
     "disclaimerBanner": {
-      "headline": "Toʻlov xizmati, investitsiya mahsuloti emas",
-      "body1": "Shake DeFi — bu toʻlov va eskrou xizmati. U investitsiya platformasi emas va investitsiya mahsulotlari yoki investitsiya boʻyicha maslahat taklif qilmaydi.",
-      "body2": "Kriptovalyuta tranzaksiyalar uchun toʻlov usuli sifatida ishlatiladi."
+      "headline": "Eskrou Toʻlovlari — Moliyaviy yoki Investitsiya Maslahati Emas",
+      "body1": "Shake Smart-Contract Escrow tovar va xizmatlar uchun saqlashsiz toʻlov vositasidir — u bank, saqlovchi yoki investitsiya maslahatchisi emas. Shake DeFi moliyaviy, yuridik yoki investitsiya maslahatini bermaydi.",
+      "body2": "Kriptovalyuta kelishilgan eskrou shartlarini moliyalashtirish va hisob-kitob qilish uchun toʻgʻridan-toʻgʻri ishlatiladi. Savdosi mumkin NFT Qarz Veksellari orqali tengdoshlararo garovli kreditlash — bu faqat Shake Veb-ilovasi va Telegram Mini App’da mavjud boʻlgan alohida saqlashsiz protokoldir."
     },
     "finalCta": {
       "headline": "Sizning toʻlovingiz. Sizning shartlaringiz. Sizning eskrouingiz.",
