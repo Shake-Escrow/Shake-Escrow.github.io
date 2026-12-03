@@ -428,7 +428,7 @@
     },
     "section1": {
       "headline": "Eskrou jarayoni",
-      "description": "Shake eskrousi Ethereum Base tarmogʻidagi smart-kontrakt orqali ishlaydi. Toʻlov amalga oshirilgach, mablagʻlar kod tomonidan bloklanadi — Shake, bank yoki uchinchi tomon tomonidan emas. \n\nShake foydalanuvchi mablagʻlarini hech qachon oʻz ixtiyoriga olmaydi. Toʻlovlar smart-kontraktning oʻzida saqlanadi, foydalanuvchilar esa oʻzlari ma'qul koʻrgan hamyon — jumladan mobil ilovada Coinbase’ning oʻrnatilgan hamyoni, Telegram'da Telegram hamyoni va Tonkeeper yoki Farcaster'da oʻrnatilgan ETH hamyonlari orqali operatsiyalarni amalga oshiradilar. Fiat onramp va offramp xizmatlari mobil qurilmalarda Coinbase tomonidan taʼminlanadi. Bu tuzilma yagona nosozlik nuqtasi xavfini bartaraf etadi va mablagʻlar faqat kelishilgan qoidalarga muvofiq harakat qilishini taʼminlaydi."
+      "description": "Shake eskrousi Ethereum Base tarmogʻidagi smart-kontrakt orqali ishlaydi. Toʻlov amalga oshirilgach, mablagʻlar kod tomonidan bloklanadi — Shake, bank yoki uchinchi tomon tomonidan emas. \n\nShake foydalanuvchi mablagʻlarini hech qachon oʻz ixtiyoriga olmaydi. Toʻlovlar smart-kontraktning oʻzida saqlanadi, foydalanuvchilar esa oʻzlari ma'qul koʻrgan hamyon — jumladan Veb va mobil ilovalarda Coinbase’ning oʻrnatilgan hamyoni va brauzer hamyonlari, Telegram'da Telegram hamyoni va Tonkeeper yoki Farcaster'da oʻrnatilgan ETH hamyonlari orqali operatsiyalarni amalga oshiradilar. Base tarmogʻida fiat onramp va offramp xizmatlari Veb-ilova, Telegram Mini App va mobil ilovalarda Coinbase tomonidan taʼminlanadi. Bu tuzilma yagona nosozlik nuqtasi xavfini bartaraf etadi va mablagʻlar faqat kelishilgan qoidalarga muvofiq harakat qilishini taʼminlaydi."
     },
     "section2": {
       "headline": "Qanday ishlaydi",
@@ -626,11 +626,11 @@
       },
       {
         "question": "Qanday boshlasam boʻladi?",
-        "answer": "Bir nechta platformalarda ish boshlashingiz mumkin:\n- **Veb-ilova**: Savdosi mumkin Qarz Veksellari, Egalik NFT’lari va Smart Eskrou uchun istalgan kompyuter yoki mobil brauzerda [Shake Veb-ilovasini](https://app.shakedefi.com) oching.\n- **Telegram**: Savdosi mumkin Qarz Veksellari, eskrou bitimlari va TON/USDT to‘lovlari uchun [@ShakeDefiBot](https://t.me/ShakeDefiBot) bilan suhbatlashing yoki [Telegram Mini App](https://t.me/ShakeDefiBot/app)’ni oching.\n- **iOS va Android**: Smart Eskrou, Egalik NFT’lari, Coinbase oʻrnatilgan hamyoni va fiat onramp/offramp uchun [mobil ilovani yuklab oling](https://shakedefi.com).\n- **Farcaster**: [Farcaster'dagi Shake mini-ilovasini](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) oching va oʻrnatilgan Base ETH hamyoningiz orqali tranzaksiyalarni bajaring."
+        "answer": "Bir nechta platformalarda ish boshlashingiz mumkin:\n- **Veb-ilova**: Savdosi mumkin Qarz Veksellari, Egalik NFT’lari, Smart Eskrou, Coinbase oʻrnatilgan hamyoni va Base’da fiat onramp/offramp uchun istalgan kompyuter yoki mobil brauzerda [Shake Veb-ilovasini](https://app.shakedefi.com) oching.\n- **Telegram**: Savdosi mumkin Qarz Veksellari, eskrou bitimlari, TON/USDT to‘lovlari, shuningdek Coinbase Base hamyoni va fiat onramp/offramp uchun [@ShakeDefiBot](https://t.me/ShakeDefiBot) bilan suhbatlashing yoki [Telegram Mini App](https://t.me/ShakeDefiBot/app)’ni oching.\n- **iOS va Android**: Smart Eskrou, Egalik NFT’lari, Coinbase oʻrnatilgan hamyoni va fiat onramp/offramp uchun [mobil ilovani yuklab oling](https://shakedefi.com).\n- **Farcaster**: [Farcaster'dagi Shake mini-ilovasini](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) oching va oʻrnatilgan Base ETH hamyoningiz orqali tranzaksiyalarni bajaring."
       },
       {
         "question": "Shake DeFi qaysi platformalar va hamyonlarni qoʻllab-quvvatlaydi?",
-        "answer": "Shake DeFi Veb-ilova, Telegram, iOS, Android va Farcaster’da mavjud boʻlib, quyidagilarni qoʻllab-quvvatlaydi:\n- **Veb-ilova va Telegram Mini App** (MetaMask, Coinbase Wallet, Telegram hamyoni, Tonkeeper): Base va TON’dagi Savdosi mumkin NFT Qarz Veksellari, Egalik NFT’lari va Smart Eskrouga to‘liq kirish.\n- **Coinbase oʻrnatilgan hamyoni** (iOS va Android): Smart Eskrou, Egalik NFT’lari, fiat onramp/offramp va Rubic valyuta almashtirish (Qarz Veksellari iOS va Android’da mavjud emas).\n- **Oʻrnatilgan ETH hamyoni** (Farcaster): Farcaster mijozingiz orqali toʻgʻridan-toʻgʻri Ethereum Base tarmogʻida tranzaksiyalarni bajarish."
+        "answer": "Shake DeFi Veb-ilova, Telegram, iOS, Android va Farcaster’da mavjud boʻlib, quyidagilarni qoʻllab-quvvatlaydi:\n- **Veb-ilova va Telegram Mini App** (MetaMask, Coinbase oʻrnatilgan hamyoni, Telegram hamyoni, Tonkeeper): Base va TON’dagi Savdosi mumkin NFT Qarz Veksellari, Egalik NFT’lari, Smart Eskrou va Base’da Coinbase fiat onramp/offramp xizmatlariga to‘liq kirish.\n- **Coinbase oʻrnatilgan hamyoni** (iOS va Android): Smart Eskrou, Egalik NFT’lari, fiat onramp/offramp va Rubic valyuta almashtirish (Qarz Veksellari iOS va Android’da mavjud emas).\n- **Oʻrnatilgan ETH hamyoni** (Farcaster): Farcaster mijozingiz orqali toʻgʻridan-toʻgʻri Ethereum Base tarmogʻida tranzaksiyalarni bajarish."
       },
       {
         "question": "Post to Marketplace nima?",
@@ -666,7 +666,7 @@
       },
       {
         "question": "Shake’dan foydalanish uchun kripto boʻyicha oldingi tajriba yoki sarmoya kiritish talab qilinadimi?",
-        "answer": "Oldindan kriptovalyuta tajribasi talab qilinmaydi. Shake kripto toʻlovlarini kundalik toʻlov ilovalari kabi oddiy va qulay qiladi. Oʻzgaruvchan kripto bozorlarida chayqovchilik qilish yoki murakkab maxfiy iboralarni (seed phrase) boshqarish shart emas — mobil ilovada Coinbase Onramp orqali debet karta yoki bank hisobi yordamida hamyoningizni oson toʻldirishingiz va USDC (AQSh dollariga 1:1 bogʻlangan) kabi narxi barqaror aktivlardan foydalanishingiz mumkin. Toʻlov qabul qilganingizda esa, Coinbase Offramp orqali mablagʻni bank hisobingizga qayta naqd qilishingiz mumkin. Shake fiat pullarini toʻgʻridan-toʻgʻri saqlamaydi va qayta ishlamaydi; barcha eskrou operatsiyalari blokcheynda xavfsiz amalga oshiriladi."
+        "answer": "Oldindan kriptovalyuta tajribasi talab qilinmaydi. Shake kripto toʻlovlarini kundalik toʻlov ilovalari kabi oddiy va qulay qiladi. Oʻzgaruvchan kripto bozorlarida chayqovchilik qilish yoki murakkab maxfiy iboralarni (seed phrase) boshqarish shart emas — Veb-ilovada, Telegram Mini App’da yoki mobil ilovada (Base’da) Coinbase Onramp orqali debet karta yoki bank hisobi yordamida hamyoningizni oson toʻldirishingiz va USDC (AQSh dollariga 1:1 bogʻlangan) kabi narxi barqaror aktivlardan foydalanishingiz mumkin. Toʻlov qabul qilganingizda esa, Coinbase Offramp orqali mablagʻni bank hisobingizga qayta naqd qilishingiz mumkin. Shake fiat pullarini toʻgʻridan-toʻgʻri saqlamaydi va qayta ishlamaydi; barcha eskrou operatsiyalari blokcheynda xavfsiz amalga oshiriladi."
       },
       {
         "question": "Shake ilovasidan kim foydalanishi mumkin?",
@@ -678,7 +678,7 @@
       },
       {
         "question": "Toʻlov sifatida istalgan \"ixtiyoriy\" kriptovalyutani qabul qilishim shartmi?",
-        "answer": "Yoʻq, siz qaysi kriptoni olishni xohlashingizni (masalan, USDC, ETH, TON yoki USDT) belgilaysiz. Xaridorlar Bitcoin yoki Staked ETH kabi boshqa kriptovalyuta bilan toʻlaganda, tranzaksiya yakunlanishidan oldin uni sizning valyutangizga aylantirish uchun oʻrnatilgan svop funksiyasidan foydalanadilar. Siz doimo aynan soʻragan narsangizni olasiz. Mablagʻlarni yechib olishda mobil foydalanuvchilar Coinbase orqali fiat valyutaga oʻtkazishlari mumkin, Telegram, Tonkeeper yoki Farcaster foydalanuvchilari esa yakuniy mablagʻlarni toʻgʻridan-toʻgʻri ulangan hamyonlariga qabul qiladilar."
+        "answer": "Yoʻq, siz qaysi kriptoni olishni xohlashingizni (masalan, USDC, ETH, TON yoki USDT) belgilaysiz. Xaridorlar Bitcoin yoki Staked ETH kabi boshqa kriptovalyuta bilan toʻlaganda, tranzaksiya yakunlanishidan oldin uni sizning valyutangizga aylantirish uchun oʻrnatilgan svop funksiyasidan foydalanadilar. Siz doimo aynan soʻragan narsangizni olasiz. Base tarmogʻida mablagʻlarni yechib olishda Veb, Telegram va mobil foydalanuvchilar Coinbase orqali fiat valyutaga oʻtkazishlari mumkin, TON va tashqi hamyon foydalanuvchilari esa yakuniy mablagʻlarni toʻgʻridan-toʻgʻri ulangan hamyonlariga qabul qiladilar."
       },
       {
         "question": "Toʻlov yuborish yoki qabul qilish qancha vaqt oladi? Tezkor oʻtkazma uchun toʻlov bormi?",
@@ -954,7 +954,7 @@
     "fiatConversion": {
       "headline": "Ixtiyoriy fiat valyutaga aylantirish",
       "poweredBy": "Taʼminlovchi",
-      "body1": "Qoʻllab-quvvatlanadigan mobil platformalarda va mos keladigan hududlarda, Coinbase ixtiyoriy fiat kirish va chiqish xizmatlarini taqdim etadi.",
+      "body1": "Base tarmogʻida Shake Veb-ilovasi, Telegram Mini App va mobil ilovalarida (mos keladigan hududlarda) Coinbase ixtiyoriy fiat kirish va chiqish xizmatlarini taqdim etadi.",
       "body2": "Mavjud toʻlov usullari yordamida qoʻllab-quvvatlanadigan kriptovalyuta sotib olish yoki kriptovalyutani qaytadan fiat valyutaga aylantirish uchun Coinbase'dan foydalanishingiz mumkin.",
       "disclaimer": "Shake sizning fiat pulingizni saqlamaydi va Coinbase konvertatsiya xizmatini boshqarmaydi. Coinbase'ning mavjudligi, qoʻllab-quvvatlanadigan aktivlari, toʻlov usullari va toʻlovlari mamlakatga qarab farq qiladi."
     },

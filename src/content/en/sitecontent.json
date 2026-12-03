@@ -428,7 +428,7 @@
     },
     "section1": {
       "headline": "The Escrow Process",
-      "description": "The Shake escrow is powered by a smart contract on the Ethereum Base network. Once a payment is made, funds are locked by code — not by Shake, not by a bank, and not by a third party. \n\nShake never takes custody of user funds. Payments are held by the smart contract itself, while users transact using their preferred wallet — including Coinbase Embedded Wallet on mobile, Telegram wallet and Tonkeeper on Telegram, or native ETH wallets on Farcaster. Fiat onramp and offramp services are powered by Coinbase on mobile. This design removes single-point-of-failure risk and ensures funds can only move according to the agreed rules."
+      "description": "The Shake escrow is powered by a smart contract on the Ethereum Base network. Once a payment is made, funds are locked by code — not by Shake, not by a bank, and not by a third party. \n\nShake never takes custody of user funds. Payments are held by the smart contract itself, while users transact using their preferred wallet — including Coinbase Embedded Wallet and browser wallets on Web and mobile, Telegram wallet and Tonkeeper on Telegram, or native ETH wallets on Farcaster. Fiat onramp and offramp services on Base are powered by Coinbase across the Web App, Telegram Mini App, and mobile apps. This design removes single-point-of-failure risk and ensures funds can only move according to the agreed rules."
     },
     "section2": {
       "headline": "How it Works",
@@ -626,11 +626,11 @@
       },
       {
         "question": "How do I get started?",
-        "answer": "You can get started across multiple platforms:\n- **Web App**: Open the [Shake Web App](https://app.shakedefi.com) in any desktop or mobile browser for Tradable Debt Notes, Ownership NFTs, and Smart-Contract Escrow.\n- **Telegram**: Chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot) or open the [Telegram Mini App](https://t.me/ShakeDefiBot/app) for Tradable Debt Notes, escrow deals, and TON/USDT wallet payments.\n- **iOS & Android**: [Download the mobile app](https://shakedefi.com) for Smart-Contract Escrow, Ownership NFTs, Coinbase Embedded Wallet, and fiat onramp/offramp.\n- **Farcaster**: Open the [Shake mini-app on Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) to transact with your native Base ETH wallet."
+        "answer": "You can get started across multiple platforms:\n- **Web App**: Open the [Shake Web App](https://app.shakedefi.com) in any desktop or mobile browser for Tradable Debt Notes, Ownership NFTs, Smart-Contract Escrow, Coinbase Embedded Wallet, and fiat onramp/offramp on Base.\n- **Telegram**: Chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot) or open the [Telegram Mini App](https://t.me/ShakeDefiBot/app) for Tradable Debt Notes, escrow deals, TON/USDT wallet payments, plus Coinbase Base wallet and fiat onramp/offramp.\n- **iOS & Android**: [Download the mobile app](https://shakedefi.com) for Smart-Contract Escrow, Ownership NFTs, Coinbase Embedded Wallet, and fiat onramp/offramp.\n- **Farcaster**: Open the [Shake mini-app on Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) to transact with your native Base ETH wallet."
       },
       {
         "question": "Which platforms and wallets does Shake DeFi support?",
-        "answer": "Shake DeFi is available on the Web App, Telegram, iOS, Android, and Farcaster, supporting:\n- **Web App & Telegram Mini App** (MetaMask, Coinbase Wallet, Telegram Wallet, Tonkeeper): Full access to Tradable NFT-Backed Debt Notes on Base and TON, Ownership NFTs, and Smart-Contract Escrow.\n- **Coinbase Embedded Wallet** (iOS & Android): Smart-Contract Escrow, Ownership NFTs, fiat onramp/offramp, and Rubic currency swapping (Debt Notes are not available on iOS or Android).\n- **Native ETH Wallet** (Farcaster): Transact on Ethereum Base directly from your Farcaster client."
+        "answer": "Shake DeFi is available on the Web App, Telegram, iOS, Android, and Farcaster, supporting:\n- **Web App & Telegram Mini App** (MetaMask, Coinbase Embedded Wallet, Telegram Wallet, Tonkeeper): Full access to Tradable NFT-Backed Debt Notes on Base and TON, Ownership NFTs, Smart-Contract Escrow, and Coinbase fiat onramp/offramp on Base.\n- **Coinbase Embedded Wallet** (iOS & Android): Smart-Contract Escrow, Ownership NFTs, fiat onramp/offramp, and Rubic currency swapping (Debt Notes are not available on iOS or Android).\n- **Native ETH Wallet** (Farcaster): Transact on Ethereum Base directly from your Farcaster client."
       },
       {
         "question": "What is Post to Marketplace?",
@@ -666,7 +666,7 @@
       },
       {
         "question": "Do I need prior crypto experience or investment knowledge to use Shake?",
-        "answer": "No prior cryptocurrency experience is required. Shake makes crypto payments as straightforward as everyday payment apps. You don't have to speculate on volatile crypto markets or manage complicated seed phrases — on mobile, you can easily fund your wallet with a debit card or bank account via Coinbase Onramp and transact using price-stable assets like USDC (pegged 1:1 to the US dollar). When you receive funds, you can cash out back to your bank account with Coinbase Offramp. Shake never stores or processes fiat money directly; all escrow transactions settle securely on the blockchain."
+        "answer": "No prior cryptocurrency experience is required. Shake makes crypto payments as straightforward as everyday payment apps. You don't have to speculate on volatile crypto markets or manage complicated seed phrases — on the Web App, Telegram Mini App, or mobile app (on Base), you can easily fund your wallet with a debit card or bank account via Coinbase Onramp and transact using price-stable assets like USDC (pegged 1:1 to the US dollar). When you receive funds, you can cash out back to your bank account with Coinbase Offramp. Shake never stores or processes fiat money directly; all escrow transactions settle securely on the blockchain."
       },
       {
         "question": "Who can use the Shake app?",
@@ -678,7 +678,7 @@
       },
       {
         "question": "Do I have to accept any 'arbitrary' cryptocurrency as payment?",
-        "answer": "No, you specify which crypto you want to receive (such as USDC, ETH, TON, or USDT). When buyers pay with a different cryptocurrency like Bitcoin or Staked ETH, they use the built-in swap feature to convert it to your preferred currency before the transaction completes. You always receive exactly what you requested. When withdrawing funds, mobile users can offramp to fiat via Coinbase, while Telegram, Tonkeeper, and Farcaster users receive settled funds directly to their connected wallets."
+        "answer": "No, you specify which crypto you want to receive (such as USDC, ETH, TON, or USDT). When buyers pay with a different cryptocurrency like Bitcoin or Staked ETH, they use the built-in swap feature to convert it to your preferred currency before the transaction completes. You always receive exactly what you requested. When withdrawing funds on Base, Web, Telegram, and mobile users can offramp to fiat via Coinbase, while TON and external wallet users receive settled funds directly to their connected wallets."
       },
       {
         "question": "How long does it take to send or accept a payment? Is there an instant transfer fee?",
@@ -954,7 +954,7 @@
     "fiatConversion": {
       "headline": "Optional Fiat Conversion",
       "poweredBy": "Powered by",
-      "body1": "On supported mobile platforms and in eligible locations, Coinbase provides optional fiat onramp and offramp services.",
+      "body1": "On Base across the Shake Web App, Telegram Mini App, and mobile apps (in eligible locations), Coinbase provides optional fiat onramp and offramp services.",
       "body2": "You can use Coinbase to purchase supported cryptocurrency using available payment methods or convert cryptocurrency back to fiat.",
       "disclaimer": "Shake does not hold your fiat money or operate the Coinbase conversion service. Coinbase availability, supported assets, payment methods, and fees vary by country."
     },

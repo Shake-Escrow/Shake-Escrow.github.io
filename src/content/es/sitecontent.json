@@ -428,7 +428,7 @@
     },
     "section1": {
       "headline": "El Proceso de Escrow",
-      "description": "El escrow de Shake está impulsado por un contrato inteligente en la red Ethereum Base. Una vez realizado un pago, los fondos son bloqueados por código — no por Shake, no por un banco, ni por un tercero. \n\nShake nunca tiene custodia de los fondos de los usuarios. Los pagos son retenidos por el propio contrato inteligente, mientras que los usuarios operan utilizando su billetera preferida — incluyendo la billetera integrada de Coinbase en dispositivos móviles, la billetera de Telegram y Tonkeeper en Telegram, o billeteras nativas de ETH en Farcaster. Los servicios de entrada y salida fiat están impulsados por Coinbase en dispositivos móviles. Este diseño elimina el riesgo de punto único de fallo y garantiza que los fondos solo se muevan según las reglas acordadas."
+      "description": "El escrow de Shake está impulsado por un contrato inteligente en la red Ethereum Base. Una vez realizado un pago, los fondos son bloqueados por código — no por Shake, no por un banco, ni por un tercero. \n\nShake nunca tiene custodia de los fondos de los usuarios. Los pagos son retenidos por el propio contrato inteligente, mientras que los usuarios operan utilizando su billetera preferida — incluyendo la billetera integrada de Coinbase y billeteras de navegador en Web y dispositivos móviles, la billetera de Telegram y Tonkeeper en Telegram, o billeteras nativas de ETH en Farcaster. Los servicios de entrada y salida fiat en Base están impulsados por Coinbase en la App Web, Telegram Mini App y aplicaciones móviles. Este diseño elimina el riesgo de punto único de fallo y garantiza que los fondos solo se muevan según las reglas acordadas."
     },
     "section2": {
       "headline": "Cómo Funciona",
@@ -626,11 +626,11 @@
       },
       {
         "question": "¿Cómo comienzo?",
-        "answer": "Puedes comenzar en múltiples plataformas:\n- **App Web**: Abre la [aplicación web de Shake](https://app.shakedefi.com) en cualquier navegador de escritorio o móvil para acceder a Pagarés de Deuda Negociables, NFTs de Propiedad y Escrow Inteligente.\n- **Telegram**: Chatea con [@ShakeDefiBot](https://t.me/ShakeDefiBot) o abre la [mini-aplicación de Telegram](https://t.me/ShakeDefiBot/app) para Pagarés de Deuda Negociables, acuerdos en custodia y pagos con TON/USDT.\n- **iOS y Android**: [Descarga la aplicación móvil](https://shakedefi.com) para Escrow Inteligente, NFTs de Propiedad, billetera integrada de Coinbase y entrada/salida fiat.\n- **Farcaster**: Abre la [mini-aplicación de Shake en Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) para operar con tu billetera nativa de ETH en Base."
+        "answer": "Puedes comenzar en múltiples plataformas:\n- **App Web**: Abre la [aplicación web de Shake](https://app.shakedefi.com) en cualquier navegador de escritorio o móvil para acceder a Pagarés de Deuda Negociables, NFTs de Propiedad, Escrow Inteligente, billetera integrada de Coinbase y entrada/salida fiat en Base.\n- **Telegram**: Chatea con [@ShakeDefiBot](https://t.me/ShakeDefiBot) o abre la [mini-aplicación de Telegram](https://t.me/ShakeDefiBot/app) para Pagarés de Deuda Negociables, acuerdos en custodia, pagos con TON/USDT, además de billetera Base de Coinbase y entrada/salida fiat.\n- **iOS y Android**: [Descarga la aplicación móvil](https://shakedefi.com) para Escrow Inteligente, NFTs de Propiedad, billetera integrada de Coinbase y entrada/salida fiat.\n- **Farcaster**: Abre la [mini-aplicación de Shake en Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) para operar con tu billetera nativa de ETH en Base."
       },
       {
         "question": "¿Qué plataformas y billeteras admite Shake DeFi?",
-        "answer": "Shake DeFi está disponible en App Web, Telegram, iOS, Android y Farcaster, admitiendo:\n- **App Web y Telegram Mini App** (MetaMask, Coinbase Wallet, Billetera de Telegram, Tonkeeper): Acceso completo a Pagarés de Deuda respaldados por NFT en Base y TON, NFTs de Propiedad y Escrow Inteligente.\n- **Billetera integrada de Coinbase** (iOS y Android): Escrow Inteligente, NFTs de Propiedad, entrada/salida fiat e intercambio con Rubic (los Pagarés de Deuda no están disponibles en iOS ni Android).\n- **Billetera nativa de ETH** (Farcaster): Opera en Ethereum Base directamente desde tu cliente de Farcaster."
+        "answer": "Shake DeFi está disponible en App Web, Telegram, iOS, Android y Farcaster, admitiendo:\n- **App Web y Telegram Mini App** (MetaMask, billetera integrada de Coinbase, Billetera de Telegram, Tonkeeper): Acceso completo a Pagarés de Deuda respaldados por NFT en Base y TON, NFTs de Propiedad, Escrow Inteligente y entrada/salida fiat de Coinbase en Base.\n- **Billetera integrada de Coinbase** (iOS y Android): Escrow Inteligente, NFTs de Propiedad, entrada/salida fiat e intercambio con Rubic (los Pagarés de Deuda no están disponibles en iOS ni Android).\n- **Billetera nativa de ETH** (Farcaster): Opera en Ethereum Base directamente desde tu cliente de Farcaster."
       },
       {
         "question": "¿Qué es Publicar en el Mercado?",
@@ -666,7 +666,7 @@
       },
       {
         "question": "¿Necesito experiencia previa en cripto o conocimientos de inversión para usar Shake?",
-        "answer": "No se requiere experiencia previa en criptomonedas. Shake hace que los pagos con cripto sean tan sencillos como las aplicaciones de pago cotidianas. No necesitas especular en mercados de criptomonedas volátiles ni gestionar frases semilla complejas: en dispositivos móviles, puedes recargar fácilmente tu billetera con una tarjeta de débito o cuenta bancaria mediante Coinbase Onramp y realizar transacciones con activos de precio estable como USDC (vinculado 1:1 al dólar estadounidense). Cuando recibes fondos, puedes transferirlos de vuelta a tu cuenta bancaria con Coinbase Offramp. Shake nunca almacena ni procesa dinero fiduciario directamente; todas las transacciones de escrow se liquidan de forma segura en la cadena de bloques."
+        "answer": "No se requiere experiencia previa en criptomonedas. Shake hace que los pagos con cripto sean tan sencillos como las aplicaciones de pago cotidianas. No necesitas especular en mercados de criptomonedas volátiles ni gestionar frases semilla complejas: en la App Web, Telegram Mini App o la app móvil (en Base), puedes recargar fácilmente tu billetera con una tarjeta de débito o cuenta bancaria mediante Coinbase Onramp y realizar transacciones con activos de precio estable como USDC (vinculado 1:1 al dólar estadounidense). Cuando recibes fondos, puedes transferirlos de vuelta a tu cuenta bancaria con Coinbase Offramp. Shake nunca almacena ni procesa dinero fiduciario directamente; todas las transacciones de escrow se liquidan de forma segura en la cadena de bloques."
       },
       {
         "question": "¿Quién puede usar la app de Shake?",
@@ -678,7 +678,7 @@
       },
       {
         "question": "¿Debo aceptar cualquier criptomoneda 'arbitraria' como pago?",
-        "answer": "No, tú especificas qué criptomoneda deseas recibir (como USDC, ETH, TON o USDT). Cuando los compradores pagan con una criptomoneda diferente como Bitcoin o ETH en staking, usan la función de intercambio integrada para convertirla a tu moneda preferida antes de que se complete la transacción. Siempre recibes exactamente lo que solicitaste. Al retirar fondos, los usuarios móviles pueden retirar a moneda fiat a través de Coinbase, mientras que los usuarios de Telegram, Tonkeeper o Farcaster reciben los fondos liquidados directamente en sus billeteras conectadas."
+        "answer": "No, tú especificas qué criptomoneda deseas recibir (como USDC, ETH, TON o USDT). Cuando los compradores pagan con una criptomoneda diferente como Bitcoin o ETH en staking, usan la función de intercambio integrada para convertirla a tu moneda preferida antes de que se complete la transacción. Siempre recibes exactamente lo que solicitaste. Al retirar fondos en Base, los usuarios de Web, Telegram y móvil pueden retirar a moneda fiat a través de Coinbase, mientras que los usuarios de TON y billeteras externas reciben los fondos liquidados directamente en sus billeteras conectadas."
       },
       {
         "question": "¿Cuánto tiempo tarda enviar o aceptar un pago? ¿Hay una comisión por transferencia instantánea?",
@@ -954,7 +954,7 @@
     "fiatConversion": {
       "headline": "Conversión Opcional a Moneda Fiat",
       "poweredBy": "Con tecnología de",
-      "body1": "En plataformas móviles compatibles y en ubicaciones elegibles, Coinbase ofrece servicios opcionales de entrada y salida a moneda fiat.",
+      "body1": "En Base a través de la App Web de Shake, Telegram Mini App y aplicaciones móviles (en ubicaciones elegibles), Coinbase ofrece servicios opcionales de entrada y salida a moneda fiat.",
       "body2": "Puedes usar Coinbase para comprar criptomonedas compatibles con los métodos de pago disponibles, o para convertir criptomonedas de nuevo a moneda fiat.",
       "disclaimer": "Shake no retiene tu dinero fiat ni opera el servicio de conversión de Coinbase. La disponibilidad de Coinbase, los activos compatibles, los métodos de pago y las comisiones varían según el país."
     },
