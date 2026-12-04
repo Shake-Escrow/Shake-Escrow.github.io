@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shake NFT Collateral Loan Terms — shake-nft-collateral-loan-v1</title>
+<style>body{max-width:900px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#25292e}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}code{overflow-wrap:anywhere}a{color:#005fcc}</style></head>
+<body><h1>Shake NFT Collateral Loan Terms</h1><p><a href="terms.txt" download>Download exact terms snapshot</a></p>
+<p>SHA-256: <code>29218d0da6e3d279826c66788a30a0f951610d36e43ff3cef91e93534116654b</code></p><pre>SHAKE NFT COLLATERAL LOAN TERMS AND AGREEMENT
+Document: shake-nft-collateral-loan
+Version: shake-nft-collateral-loan-v1
+Language: en
+Effective date: December 3, 2026
+Shake Defi, Inc.
+
+1. Loan Origination, Smart Contract Vault Custody and Parties
+
+1.1 Parties and Peer-to-Peer Structure
+These Shake NFT Collateral Loan Terms govern peer-to-peer secured lending transactions originated through the Shake platform. The party pledging collateral and borrowing funds is the Borrower; the party funding the loan at origination is the Originating Lender; and the lawful holder of the ERC-721 Debt Note from time to time is the Note Holder. Shake Defi, Inc. (&#x27;Company&#x27; or &#x27;Shake&#x27;) provides software protocol infrastructure, smart contracts, and verification services. Shake is not a bank, lender, credit broker, financial advisor, debt collector, or repossession agent, and does not fund loans, underwrite credit, guarantee repayment, or purchase collateral.
+
+1.2 Origination Mechanism and Funding
+A loan is originated when: (a) the Borrower signs an off-chain cryptographic loan offer conforming to EIP-712 (&#x27;LoanIntent&#x27;) specifying collateral, principal amount, payment asset (ETH or USDC), fixed interest rate, level amortization schedule, monthly payment frequency, grace period (at least 15 days), minimum cure period (at least 21 days), and immutable expense cap (maxRedemptionExpenses); (b) the Shake verification service provides an attestorSignature validating regulatory bounds and account compliance; and (c) the Originating Lender calls the payable originate() function on the ShakeCollateralLoans smart contract on Base, supplying the required principal. Upon origination, the smart contract automatically deducts a platform origination fee of 0.5% (50 basis points) from the principal and remits it to the Company&#x27;s business wallet; disburses net principal to the Borrower; transfers the collateral NFT into the Collateral Vault; and mints an ERC-721 Debt Note to the Originating Lender. Repayments, overpayments, and redemptions carry a 0% platform service fee.
+
+1.3 Collateral Vault Custody
+Upon origination, the Borrower&#x27;s Shake Asset NFT representing the collateral is deposited into a non-upgradeable smart contract vault (&#x27;ShakeCollateralLoans&#x27;) deployed on Base. The vault holds the NFT in custody throughout active loan performance and any post-default possession status (InPossession) up until full repayment, capped redemption, or completed post-disposition finalization. Vault custody serves strictly to perfect control and secure performance of the loan obligations. Vault custody does NOT transfer beneficial legal title to the NFT or the underlying collateral to the smart contract, Shake Defi, Inc., the Originating Lender, or the Note Holder. The Borrower retains beneficial ownership of the collateral subject to the security interest until lawful disposition or non-objected retention finalized under Section 5.
+
+1.4 Testnet Transactions — Non-Binding Technology Demonstrations
+Any loan request, loan offer, origination, collateral pledge, Debt Note, repayment, statutory notice (including notices under UCC §§ 9-611, 9-616, or 9-620), or electronic acceptance executed on a blockchain test network (including TON Testnet and Base Sepolia Testnet) is solely a non-binding technology demonstration. Such testnet records and contracts are not legally binding, create no security interest, monetary debt, financial liability, or UCC or statutory enforcement right, and involve demo tokens with zero real-world value. Nothing in this Section 1.4 alters, limits, or affects any provision, obligation, security interest, or legal enforceability governing transactions on TON mainnet or Base mainnet.
+
+2. The Secured Debt Obligation and UCC Perfection
+
+2.1 Grant of Security Interest and Attachment
+To secure the prompt and complete payment of principal, interest, and allowable retaking expenses, and the timely performance of all covenants herein, the Borrower grants the Originating Lender and subsequent Note Holders a continuing first-priority security interest in and lien upon: (a) the pledged NFT; (b) the physical item or digital-image rights represented by the NFT; (c) all attachments, accessions, replacements, and records relating thereto; and (d) all proceeds and insurance proceeds thereof (collectively, the &#x27;Collateral&#x27;), pursuant to Articles 9 and 12 of the Uniform Commercial Code (&#x27;UCC&#x27;).
+
+2.2 Debt Note Representation and Automatic Assignment
+The Borrower&#x27;s secured monetary obligation is evidenced and represented on-chain by a unique ERC-721 Debt Note minted upon origination. The Debt Note entitles its lawful owner to receive all installment payments, overpayments, payoff amounts, redemption funds, and post-disposition accounting proceeds. Under UCC § 9-310(c), assignment or secondary market transfer of the Debt Note automatically assigns and transfers the secured debt claim and the underlying security interest in the Collateral without requiring an amendment to UCC-1 financing statements. Prior to a call to claimPossession(), the Debt Note is freely transferable. Upon calling claimPossession(), note transfers are automatically locked on-chain to the enforcing Holder to preserve stable redemption accounting, notice delivery, and statutory standing.
+
+2.3 Control of CER and UCC-1 Financing Statement Filing
+The parties acknowledge that vault custody of the NFT provides perfection by control over a Controllable Electronic Record (&#x27;CER&#x27;) under UCC Article 12 and § 9-314A. However, the parties expressly agree that vault custody of the NFT does NOT perfect a security interest in tangible goods in the Borrower&#x27;s physical possession. To protect against a bankruptcy trustee (11 U.S.C. § 544) or third-party judgment lien creditors, a UCC-1 financing statement should be filed in the Borrower&#x27;s jurisdiction of residence or organization. The Borrower explicitly authorizes the Note Holder to file UCC-1 financing statements covering the Collateral. Under ToS Section 16 and Privacy Policy Section 5.8, the Borrower consents to the disclosure of their verified legal debtor name and mailing address (and charter details for business entities) to the Lender for that purpose, with acknowledgment that filed financing statements are public government records. Upon complete payoff or valid redemption, the Note Holder is legally obligated under UCC § 9-513 to file a UCC-3 termination statement within statutory deadlines (one month, or 20 days after written demand).
+
+3. Repayment Schedule, Waterfall, Overpayments and Recast
+
+3.1 Installment Schedules and Interest Calculation
+Loans are structured with equal-length monthly payment periods and fixed interest rates calculated on an exact 365-day basis. All loans follow a level amortization schedule (equal monthly periodic payments comprising principal amortization and accrued periodic interest, reducing the principal balance to $0 at final maturity). Installments are payable in the designated loan asset (ETH or USDC) and are due at the end of each monthly payment period at 23:59:59 UTC on the scheduled due date.
+
+3.2 Repayment Waterfall and Zero Platform Servicing Fees
+Every payment received by the smart contract from the Borrower is applied according to the following strict waterfall: (a) first, to accrued and unpaid interest through the payment timestamp; and (b) second, to the outstanding principal balance. The smart contract charges a 0% platform service fee on repayments, overpayments, and redemptions; 100% of received debt service funds are credited to the loan balance and forwarded directly to the current Note Holder.
+
+3.3 Overpayments and Automatic Principal Recast
+The Borrower may tender prepayments or overpayments in any amount at any time without prepayment penalty. Any payment exceeding the accrued periodic interest reduces the outstanding principal balance immediately. An overpayment automatically triggers a smart-contract recast: the remaining periodic installment amounts are recomputed downward across the unchanged remaining payment dates and original maturity date, lowering future periodic debt service and total lifetime interest without altering the agreed fixed interest rate.
+
+3.4 Third-Party Payments
+The smart contract permits payments to be tendered by any blockchain address on behalf of the Borrower. Acceptance of a third-party payment reduces the Borrower&#x27;s secured obligation under the waterfall, but does not make the paying third party a party to this Agreement, an owner of the Debt Note, or a beneficial owner of the Collateral.
+
+4. Default, Grace Period, Uniform Consumer Cure and Annual Renewal
+
+4.1 Payment Default and First Late Status
+A default occurs if the Borrower fails to pay any installment in full on or before its scheduled due date. Upon the first occurrence of an uncured overdue installment, the loan enters Late status, and the smart contract objectively records the timestamp as firstLateAt. As set forth in Section 7, firstLateAt serves as the permanent legal cutoff date for permitted commercial exploitation and merchandise manufacture under digital-image collateral licenses.
+
+4.2 Uniform Consumer Grace Period and Electronic Notice
+To ensure compliance with consumer right-to-cure statutes across all jurisdictions without collecting or branching on state residence, every loan enforces an on-chain gracePeriod of at least 15 days following a missed due date. During this grace period, the loan is in default, but the Note Holder is legally barred from accelerating the debt or claiming possession. Following default, the Note Holder must send an electronic Default and Right-to-Cure Notice to the Borrower via the App&#x27;s messaging system and designated email. The notice must specify the exact amount required to cure, the payment instructions, and the cure deadline. The Note Holder must record the SHA-256 hash of this notice on-chain by calling recordDefaultNotice(loanId, noticeHash). Electronic notice delivery via verified account credentials and email is agreed by the parties as legally sufficient written notice under applicable electronic commerce laws.
+
+4.3 Notice-Anchored Cure Window and 12-Month Renewal
+The Borrower has a statutory right to cure the default by paying all past-due installments and accrued interest (without penalty interest or acceleration) before the expiration of the cure deadline. The on-chain cureDeadline is calculated as the later of: (a) defaultAt plus gracePeriod; and (b) noticeRecordedAt plus minimumCurePeriod (which must be at least 21 days). To protect lenders against perpetual serial defaults while honoring consumer protection principles, the Borrower&#x27;s right to cure is limited to two (2) cures per rolling 365 consecutive clean days of timely performance. If a Borrower defaults after having exhausted two cures within the preceding 365 days, the right to cure by installment tender is extinguished, and cure requires full payoff of the accelerated loan balance.
+
+4.4 Note Holder Extensions and Forbearance
+The Note Holder may at any time, at its sole discretion, grant extensions or forbearance by calling grantCureExtension(loanId, extraSeconds) on-chain or entering into an off-chain forbearance agreement. An extension granted by the Note Holder extends the cureDeadline and postpones the Holder&#x27;s right to claim possession, without waiving any underlying security interest or remedy.
+
+5. Sequential Article 9 Enforcement: Possession, Disposition and Retention
+
+5.1 Option A Sequential Two-Step Enforcement Architecture
+Enforcement of a defaulted loan must proceed through three sequential, distinct legal steps under UCC Article 9: (1) Default Notice sent and recorded on-chain (recordDefaultNotice); (2) Possession Step initiated on-chain (claimPossession) and completed off-chain via physical turnover under UCC § 9-609; and (3) Holder Election of commercial disposition under UCC § 9-610 or proposal of strict retention under UCC § 9-620. The parties explicitly agree that calling claimPossession() is a possession milestone, NOT a strict foreclosure or termination of redemption.
+
+5.2 Possession Claim and 30-Day Turnover Obligation
+If the cureDeadline expires without full cure or payoff, the Note Holder may call claimPossession(loanId). Calling this function: (a) transitions the loan status to InPossession; (b) permanently locks transferability of the Debt Note to the enforcing Holder; (c) snapshots the outstanding secured balance for redemption and accounting; (d) maintains the collateral NFT in the vault; and (e) triggers the Borrower&#x27;s legal obligation under UCC § 9-609 to surrender physical possession of the tangible Collateral to the Holder within thirty (30) days.
+
+5.3 Physical Turnover, Transit Risk and Foreign Taxes
+Physical turnover of tangible Collateral must comply with the following mandatory provisions:
+
+(a) Domestic shipping: The Borrower is responsible for arranging, packing, and paying for secure shipping to the Holder&#x27;s designated domestic address. Risk of loss remains with the Borrower until confirmed physical delivery, matching ToS Section 5.5. If the original loan principal exceeded $500, the Borrower is legally required to purchase carrier transit insurance covering the full fair market value of the item.
+(b) Carrier pickup: If the Note Holder elects to book and dispatch a professional carrier pickup from the Borrower&#x27;s premises, risk of loss shifts to the Note Holder immediately upon the carrier&#x27;s initial physical scan and acceptance of the parcel.
+(c) Foreign taxes and duties: If the Note Holder is located outside the Borrower&#x27;s domestic customs territory, all foreign import duties, tariffs, customs broker fees, and value-added taxes (VAT) are borne strictly and exclusively by the foreign Note Holder. Under no circumstances may foreign import taxes or cross-border duties be added to the on-chain recoverable retaking expenses or demanded from the Borrower upon redemption.
+
+5.4 Commercial Disposition under UCC § 9-610 and Accounting
+Following possession, the Note Holder may elect to sell, lease, license, or otherwise dispose of the Collateral under UCC § 9-610. The Holder must call initiateFinalization(loanId, 0) on-chain, triggering a mandatory timelock of at least five (5) days. Every aspect of the disposition (method, manner, time, place, and terms) must be commercially reasonable under UCC § 9-610(b). Selling on an open online marketplace such as eBay is commercially reasonable for standard commodity goods, but carries no legal presumption of reasonableness for unique, rare, or high-value items. Following disposition, the Holder must provide the Borrower with a standardized written UCC § 9-616 post-sale consumer accounting form detailing: (1) gross sales proceeds; (2) unpaid secured balance at possession; (3) itemized retaking and disposition expenses (subject to Section 6 caps); (4) calculation of surplus or deficiency; and (5) confirmation of deficiency waiver or remitted surplus.
+
+5.5 Retention in Satisfaction under UCC § 9-620
+Where retentionAllowed is true, a Note Holder in physical possession of tangible Collateral may propose to retain the Collateral in full satisfaction of the secured debt under UCC § 9-620 by calling initiateFinalization(loanId, 1), triggering a mandatory timelock of at least twenty (20) days. Retention is subject to strict consumer restrictions: (a) it is strictly invalid if the Borrower still holds physical possession of the goods; (b) it is defeated and cancelled if the Borrower serves a written objection within twenty (20) days of notice; (c) it cannot be accepted in partial satisfaction for consumer transactions; and (d) if the Borrower has paid sixty percent (60%) or more of the cash price or principal on a non-purchase-money consumer loan, retention is prohibited and the Holder must dispose of the Collateral under UCC § 9-610 within ninety (90) days of taking possession.
+
+5.6 Civil-Law Pactum Commissorium Prohibition
+In civil-law jurisdictions (including Spain, Latin America, Uzbekistan, and other civil-law jurisdictions), contractual agreements allowing a creditor to automatically appropriate pledged collateral upon default (*pactum commissorium*) are void as a matter of mandatory public policy. Whenever a Borrower resides in a civil-law jurisdiction that prohibits pactum commissorium, the smart contract loan intent must set retentionAllowed = false. In such cases, retention under Section 5.5 is disabled on-chain, and the Holder&#x27;s sole enforcement remedy is a commercially reasonable disposition sale under Section 5.4. General choice-of-law provisions designating California law do not override non-waivable local consumer or property protections.
+
+5.7 Contractual Deficiency Waiver and Shield Forfeiture
+In consideration of the Borrower&#x27;s cooperative participation in the Shake protocol, the Note Holder contractually waives any post-disposition deficiency. If the net proceeds of a commercially reasonable disposition are less than the outstanding secured balance, the shortfall is waived, and the Borrower owes $0 extra, while any surplus proceeds must be promptly remitted to the Borrower under UCC § 9-615(a)(4). HOWEVER, this deficiency waiver is strictly conditioned upon the Borrower&#x27;s intact, compliant turnover of the Collateral. The Borrower forfeits the $0 deficiency shield and remains personally liable for the full unpaid loan balance, damages, and costs if: (a) the Borrower commits ordinary negligence or causes transit damage to the item while bearing risk of loss under Section 5.3; (b) the Borrower fails or refuses to deliver the Collateral within 30 days of claimPossession(); (c) the Borrower conceals, damages, alters, sells, or converts the item; (d) the Borrower commits a willful breach of digital-image license restrictions under Section 7.2 after firstLateAt; or (e) the Borrower breaches the regime-based collateral warranties in Section 8.
+
+6. Post-Possession Redemption and Hard Expense Ceilings
+
+6.1 Statutory Right of Redemption
+At any time after default and prior to contract finalization (the calling of finalizeEnforcement() following expiration of the finalization timelock), the Borrower has the absolute statutory right under UCC § 9-623 to redeem the Collateral by calling redeem(loanId, maxTotal) on the smart contract. Redemption requires tendering the full unpaid secured balance (payoff) plus the lesser of the Holder&#x27;s declared retaking expenses and the immutable on-chain cap. Upon successful redemption, the smart contract releases the collateral NFT from the vault directly back to the Borrower&#x27;s wallet, cancels the Debt Note, and restores the Borrower&#x27;s unencumbered ownership.
+
+6.2 Immutable On-Chain Expense Caps (maxRedemptionExpenses)
+To prevent predatory inflation of retaking expenses that would block redemption, every loan enforces an immutable maxRedemptionExpenses ceiling established at origination: (a) exactly 0% for digital-image collateral; (b) no more than 5% of original principal for standard parcel-shippable consumer goods; and (c) no more than 10% of original principal for oversized freight or commercial tangible assets. The on-chain cap is a hard contractual ceiling: paying the payoff balance plus the capped declared expenses completely and irrevocably redeems the Collateral. The Holder is barred from asserting any post-redemption deficiency or off-chain claim for expenses exceeding the cap.
+
+6.3 Six-Part Statutory Expense Framework
+Enforcement expenses declared on-chain by the Note Holder must conform to the following six mandatory rules:
+
+1. Hard Cap: Total recoverable redemption expenses cannot exceed maxRedemptionExpenses under any circumstances.
+2. Physical Milestones: Prior to verified physical possession (claimPossession()), recoverable expenses are fixed at zero ($0), as claiming an NFT is not retaking the physical asset. Itemized retaking expenses can be declared only after physical milestones (carrier pickup scan or receipt) are achieved.
+3. 48-Hour Timelock: Any declared expense recorded by the Holder on-chain by declareExpenses(loanId, amount, evidenceHash) is subject to a 48-hour timelock before it matures and can be added to the redemption price. This prevents front-running a Borrower&#x27;s redemption transaction in the mempool.
+4. Dispute Non-Blocking: A dispute regarding the reasonableness of declared expenses cannot block NFT release. If the Borrower tenders the payoff plus capped declared expenses, the NFT is released immediately, and any dispute over excess expenses is relegated to off-chain legal remedies.
+5. Category Exclusions: In consumer-goods transactions, legal fees and attorney&#x27;s fees are strictly excluded from recoverable redemption expenses, regardless of contract terms, in accordance with consumer protection statutes. Foreign import duties and VAT are also strictly excluded.
+6. Itemized Evidence Hashes: The Note Holder must record the SHA-256 hash of itemized receipts, invoices, and carrier waybills on-chain when declaring expenses.
+
+7. Borrower Covenants and Digital Asset Licensing
+
+7.1 Borrower Collateral Preservation Covenants
+While any loan balance remains outstanding, the Borrower covenants and agrees: (a) to exercise reasonable care to maintain, preserve, and protect the Collateral in good condition, reasonable wear and tear excepted; (b) not to sell, assign, lease, pledge, encumber, or transfer possession of the Collateral to any third party; (c) not to remove the Collateral from its registered physical jurisdiction without prior written consent of the Note Holder; and (d) to permit reasonable inspection of the Collateral by prospective buyers or lenders if buyer and lender audit permissions were elected under shake-item-evidence-v2.
+
+7.2 Digital Image Collateral Rules and firstLateAt Cutoff
+Where the Collateral consists of a digital image NFT governed by the Shake Digital Image NFT Terms (shake-nft-digital-image-v2): (a) the Borrower retains the commercial and personal license granted under those terms during active loan performance and vault custody; (b) upon the loan&#x27;s first entry into Late status (firstLateAt), the Borrower&#x27;s privilege to exploit existing works or sell finished merchandise is strictly frozen to works published and finished inventory manufactured prior to firstLateAt; (c) any initiation of new works, new merchandise, or new editions after firstLateAt constitutes a willful breach of license, forfeiting the Section 5.7 deficiency shield; and (d) upon finalizeEnforcement(), all licensed holder rights vest permanently in the Note Holder or disposition purchaser.
+
+8. Regime-Based Collateral Exclusions and Misrepresentation Acceleration
+
+8.1 Excluded Collateral Regimes
+To ensure enforceability and compliance with public safety and registration laws, the following categories of property are strictly EXCLUDED from eligibility as Collateral under this Agreement: (a) real property, fixtures, and cooperative apartment shares (UCC §§ 9-109(d)(11), 9-334); (b) certificate-of-title goods, including motor vehicles, trailers, watercraft, vessels, aircraft, and manufactured homes (UCC § 9-311(a)(2)–(3)); (c) firearms, ammunition, explosive devices, and destructive weapons subject to federal, state, or international weapons transfer laws; and (d) export-controlled, defense, sanctioned, hazardous, toxic, or restricted-transfer goods (including items subject to ITAR, EAR license-required dual-use lists, OFAC sanctions, CITES endangered species restrictions, or cultural patrimony laws).
+
+8.2 Borrower Representation and Warranty of Eligibility
+The Borrower represents and warrants upon origination that the Collateral is lawful personal property or general intangibles owned solely by the Borrower, free of undisclosed liens, and does NOT fall into any excluded regime listed in Section 8.1. The Borrower further represents that the Collateral can be lawfully possessed, shipped, and transferred without government licenses, permits, or registration.
+
+8.3 Misrepresentation Default, Acceleration and Recourse
+A breach of the representations in Section 8.1 or 8.2 constitutes an immediate, incurable event of default. Upon such breach: (a) the entire outstanding loan balance accelerates immediately with full personal recourse against the Borrower; (b) the Section 5.7 deficiency waiver is automatically forfeited; (c) the Borrower must indemnify and hold harmless the Note Holder and Shake from all resulting liabilities, fines, and expenses; and (d) neither party may demand or perform physical transfer of restricted or titled assets in violation of law, converting the Holder&#x27;s remedy to immediate off-chain monetary recovery and judicial enforcement.
+
+9. Bankruptcy, Automatic Stay and Judicial Remedies
+
+9.1 Bankruptcy Automatic Stay Compliance
+The parties acknowledge that deterministic smart-contract execution does not exempt a secured creditor from the automatic stay imposed under 11 U.S.C. § 362 of the United States Bankruptcy Code or equivalent international insolvency moratoria. In the event of a bankruptcy, insolvency, receivership, or restructuring proceeding filed by or against the Borrower, the Note Holder is strictly prohibited from: (a) sending default or demand notices; (b) calling recordDefaultNotice(), claimPossession(), initiateFinalization(), or finalizeEnforcement() on-chain; or (c) demanding physical turnover or repossessing the Collateral, unless and until the bankruptcy court enters an order granting relief from the automatic stay. Any action taken in violation of the stay is void and exposes the Holder to statutory damages and contempt sanctions.
+
+9.2 Borrower Notice Duty
+The Borrower must promptly notify the Note Holder and Shake of any bankruptcy or insolvency filing by delivering written notice via the App and to the Holder&#x27;s designated notice email/address within forty-eight (48) hours of filing. The notice must specify the bankruptcy court, case title, case number, filing date, and debtor&#x27;s counsel.
+
+9.3 On-Chain Stay Disarming (cancelFinalization)
+To enable voluntary compliance with the automatic stay without requiring platform administrative keys or contract backdoors, the smart contract provides the function cancelFinalization(loanId). If a Note Holder receives notice of a bankruptcy filing while a finalization countdown is pending, the Holder can and must call cancelFinalization() to abort the countdown and disarm the finalization timer, returning the loan safely to InPossession status pending bankruptcy court proceedings.
+
+9.4 Cumulative Remedies, Severability and Non-Waivable Rights
+The rights and remedies provided herein are cumulative and in addition to all statutory rights available under UCC Article 9 and general law. If any provision of this Agreement is held to be invalid, illegal, or unenforceable under applicable law, the validity and enforceability of the remaining provisions shall not be affected. Nothing in this Agreement shall be construed to waive or limit any non-waivable rights granted to consumer debtors under applicable state or federal consumer protection statutes.
+</pre></body></html>
