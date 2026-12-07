@@ -61,7 +61,7 @@
       "telegramCtaLabel": "TG ilovasini ochish",
       "farcasterCtaLabel": "Farcaster'ni ochish",
       "marketplaceCtaLabel": "Bozorni koʻrib chiqish",
-      "debtNotesPlatformNote": "Savdosi mumkin Qarz Veksellari, Egalik NFT’lari va Smart Eskrouni o‘z ichiga oladi.",
+      "debtNotesPlatformNote": "Savdosi mumkin Qarz Veksellari (ixtiyoriy 0% foizli Shariat rejimi bilan), Tasdiqlangan Egalik NFT’lari va foizsiz Smart Eskrouni o‘z ichiga oladi.",
       "limitedPlatformNote": "Faqat Eskrou va Egalik NFT’lari — Savdosi mumkin Qarz Veksellari faqat Veb-ilova va Telegram Mini App’da mavjud.",
       "partnerLabel": "Bizning kripto onramp/offramp hamkorimiz:",
       "partnerLinkText": "kripto onramp/offramp hamkori"
@@ -116,7 +116,7 @@
         },
         {
           "title": "Marja chaqiruvlarisiz,\nbelgilangan amortizatsiya",
-          "description": "Kreditlar narx orakullarisiz va marja chaqiruvlarisiz 1 oydan 60 oygacha qat'iy teng to'lovli oylik amortizatsiya jadvalidan foydalanadi. Ortiqcha to'lovlar to'g'ridan-to'g'ri asosiy qarzni kamaytiradi va umumiy foizni qisqartiradi."
+          "description": "Kreditlar kredit yelkasiz (zero leverage), narx orakullarisiz va marja chaqiruvlarisiz 1 oydan 60 oygacha qat'iy teng to'lovli oylik amortizatsiya jadvalidan foydalanadi. Ortiqcha to'lovlar asosiy qarzni kamaytiradi, ixtiyoriy Shariat rejimi esa 0% foiz va 0% kechikish jarimasini tanlash imkonini beradi."
         },
         {
           "title": "Ikki tarmoqda\nteng imkoniyat",
@@ -183,14 +183,14 @@
       "p2p": "P2P Bozor"
     },
     "p2pPlatformNote": {
-      "text": "Eskrou himoyali to‘g‘ridan-to‘g‘ri tovar va xizmatlar Web, Telegram, iOS va Android’da mavjud. NFT Qarz Majburiyatnomalari orqali qarz moliyalashtirmoqchimisiz?",
+      "text": "To‘g‘ridan-to‘g‘ri tovarlar, xizmatlar va tasdiqlangan Egalik NFT’lari uchun 2-of-3 hakamlikka ega foizsiz, saqlashsiz smart-kontrakt eskroui Web, Telegram, iOS va Android’da mavjud. NFT Qarz Majburiyatnomalari orqali moliyalashtirmoqchimisiz?",
       "switchToDebtNotesCta": "NFT Qarz Majburiyatnomalari bozorlarini ko‘rish"
     },
     "debtNotes": {
       "hero": {
         "badge": "NFT Qarz Majburiyatnomalari Bozorlari",
         "headline": "O‘tkaziladigan Qarz Majburiyatnomalarini sotib olib, NFT garovli qarzni moliyalashtiring",
-        "description": "Base va TON tarmoqlaridagi ochiq NFT garovli qarz majburiyatnomalarini ko‘rib chiqing — qarz oluvchining so‘rovini moliyalashtiring yoki mavjud majburiyatnomani sotib oling — va tasdiqlangan garov NFT’lari bilan ta’minlangan to‘lovlarni oling.",
+        "description": "Base va TON tarmoqlaridagi ochiq NFT garovli qarz majburiyatnomalarini — jumladan, ixtiyoriy 0% foizli va 0% kechikish jarimali Shariat rejimi e’lonlarini — ko‘rib chiqing; barchasi tasdiqlangan Egalik NFT’lari va saqlashsiz hisob-kitoblar bilan himoyalangan.",
         "webAppCta": "Qarz Bozorlarini Ochish (Web)",
         "telegramAppCta": "Telegram Mini App’da Ochish"
       },
@@ -315,7 +315,7 @@
     ],
     "trust": {
       "title": "Xavfsizroq tranzaksiya usuli bilan topish",
-      "description": "Marketplace xaridorlar va sotuvchilarga bir-birini topishga yordam beradi. Telegram kanalida takliflarni topish yoki @ShakeDefiBot orqali tashqi eʼlonlarni yuklashdan qatʼi nazar, Shake ikkala tomonga shaffof smart-shartnoma himoyasini beradi."
+      "description": "Marketplace xaridorlar va sotuvchilarga bir-birini topishga yordam beradi. Telegram kanalida takliflarni topish yoki @ShakeDefiBot orqali tashqi eʼlonlarni yuklashdan qatʼi nazar, Shake ikkala tomonga 2-of-3 hakamlikka ega shaffof, foizsiz va saqlashsiz smart-kontrakt eskrou himoyasini beradi."
     },
     "howItWorksLabel": "Shake qanday ishlaydi"
   },

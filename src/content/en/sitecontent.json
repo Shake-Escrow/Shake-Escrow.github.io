@@ -61,7 +61,7 @@
       "telegramCtaLabel": "Launch TG App",
       "farcasterCtaLabel": "Launch Farcaster",
       "marketplaceCtaLabel": "Explore Marketplace",
-      "debtNotesPlatformNote": "Includes Tradable Debt Notes, Ownership NFTs & Smart Escrow.",
+      "debtNotesPlatformNote": "Includes Tradable Debt Notes (with optional 0%-interest Shariah Mode), Verified Ownership NFTs & interest-free Smart Escrow.",
       "limitedPlatformNote": "Escrow & Ownership NFTs only — Tradable Debt Notes are available on Web App and Telegram Mini App.",
       "partnerLabel": "Our crypto onramp/offramp partner:",
       "partnerLinkText": "crypto onramp/offramp partner"
@@ -116,7 +116,7 @@
         },
         {
           "title": "No Margin Calls,\nFixed Amortization",
-          "description": "Loans use strictly level-payment monthly amortizing schedules over 1 to 60 months with zero price oracles and zero margin calls. Overpayments directly lower principal and cut total interest."
+          "description": "Loans use strictly level-payment monthly amortizing schedules over 1 to 60 months with zero leverage, zero price oracles, and zero margin calls. Overpayments directly lower principal, and optional Shariah Mode lets users choose 0% interest and 0% late-penalty terms."
         },
         {
           "title": "Dual-Network\nParity",
@@ -183,14 +183,14 @@
       "p2p": "P2P Marketplace"
     },
     "p2pPlatformNote": {
-      "text": "Direct goods & services with escrow are available on Web, Telegram, iOS, and Android. Looking to fund debt via NFT Debt Notes instead?",
+      "text": "Interest-free, non-custodial smart-contract escrow with 2-of-3 arbitration for direct goods, services, and verified Ownership NFTs is available on Web, Telegram, iOS, and Android. Looking to fund debt via NFT Debt Notes instead?",
       "switchToDebtNotesCta": "View NFT Debt Note Markets"
     },
     "debtNotes": {
       "hero": {
         "badge": "NFT Debt Note Markets",
         "headline": "Fund NFT-backed debt by acquiring transferable Debt Notes",
-        "description": "Browse open NFT-backed Debt Notes on Base and TON—whether funding a borrower's request or purchasing an existing note—and earn repayments backed by verified collateral NFTs.",
+        "description": "Browse open NFT-backed Debt Notes on Base and TON—including optional 0%-interest, 0%-late-penalty Shariah Mode listings—backed by verified Ownership NFTs and non-custodial settlements.",
         "webAppCta": "Open Debt Note Markets (Web)",
         "telegramAppCta": "Open in Telegram Mini App"
       },
@@ -315,7 +315,7 @@
     ],
     "trust": {
       "title": "Discovery with a safer way to transact",
-      "description": "Marketplace helps buyers and sellers find each other. Whether discovering deals in the Telegram channel or importing external listings via @ShakeDefiBot, Shake gives both sides transparent smart-contract protection."
+      "description": "Marketplace helps buyers and sellers find each other. Whether discovering deals in the Telegram channel or importing external listings via @ShakeDefiBot, Shake gives both sides transparent, interest-free non-custodial smart-contract escrow protection with 2-of-3 arbitration."
     },
     "howItWorksLabel": "How Shake works"
   },
