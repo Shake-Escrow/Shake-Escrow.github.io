@@ -1,0 +1,66 @@
+SHAKE NFT QARD HASAN AND RAHN BENEVOLENT LOAN TERMS AND AGREEMENT
+Document: shake-nft-qard-hasan
+Version: shake-nft-qard-hasan-v1
+Language: en
+Effective date: December 13, 2026
+Shake Defi, Inc.
+
+1. Benevolent Loan (Qard Hasan), Smart Contract Vault Custody and Parties
+
+1.1 Parties and Peer-to-Peer Qard Hasan Structure
+These Shake NFT Qard Hasan and Rahn Benevolent Loan Terms govern peer-to-peer zero-interest benevolent loans (Qard Hasan) secured by pledged asset collateral (Rahn) originated through the Shake platform. The party pledging collateral and receiving the benevolent loan principal is the Borrower; the party providing principal at origination is the Originating Lender; and the lawful holder of the ERC-721 or TEP-62 Debt Note from time to time is the Note Holder. Shake Defi, Inc. ('Company' or 'Shake') provides software protocol infrastructure, smart contracts, and verification services. Shake is not a bank, lender, credit broker, financial advisor, debt collector, or repossession agent, and does not fund loans, underwrite credit, guarantee repayment, or purchase collateral.
+
+1.2 Origination Mechanism and Actual-Cost Flat Administrative Fee (Zero Percentage Fee)
+A Qard Hasan loan is originated when: (a) the Borrower signs an off-chain cryptographic loan intent ('LoanIntent' on Base or TON) with isQardHasan = true, periodicRateBps = 0, originationFeeBps = 0, retentionAllowed = false, and the fixed flat administrative cost-recovery fee ('flatAdminFee'); (b) the Shake verification service issues an attestor signature confirming compliant parameters; and (c) the Originating Lender funds the principal on-chain. Unlike conventional percentage fees, NO percentage origination fee is charged (originationFeeBps = 0). Instead, under AAOIFI Shariah Standard No. 19 (Qard), the smart contract deducts a single fixed actual-cost flat administrative fee (2 TON for TON loans, 2 USDT for TON USDT loans, 2 USDC for Base USDC loans, or the $2.00 USD equivalent in ETH at offer attestation for Base ETH loans) to cover platform verification and operational infrastructure costs regardless of loan size or term, remits it to the Company's business wallet, and disburses the remaining principal to the Borrower. Installment payments, prepayments, and redemptions carry a 0% platform service fee.
+
+1.3 Rahn Collateral Vault Custody and Beneficial Ownership
+Upon origination, the Borrower's Shake Asset NFT representing the pledged Rahn collateral is deposited into a non-upgradeable smart contract vault ('ShakeCollateralLoans' on Base; 'ShakeLoanCollectionTON' / 'ShakeLoanChildTON' on TON). Vault custody serves strictly to perfect control under UCC Article 12 and § 9-314A and secure par repayment of the Qard principal and permitted actual retaking expenses. Vault custody does NOT transfer beneficial legal title to the NFT or underlying collateral to the smart contract, Shake Defi, Inc., the Originating Lender, or the Note Holder. The Borrower retains beneficial ownership of the collateral until full payoff, capped redemption, or lawful disposition under Section 5.
+
+1.4 Testnet Transactions — Non-Binding Technology Demonstrations
+Any loan request, loan offer, origination, Rahn pledge, Debt Note, repayment, statutory notice (including notices under UCC §§ 9-611 or 9-616), or electronic acceptance executed on a blockchain test network (including TON Testnet and Base Sepolia Testnet) is solely a non-binding technology demonstration. Such testnet records and contracts are not legally binding, create no security interest, monetary debt, financial liability, or enforcement right, and involve demo tokens with zero real-world value. Nothing in this Section 1.4 alters, limits, or affects any provision, obligation, security interest, or legal enforceability governing transactions on TON mainnet or Base mainnet.
+
+2. Par Principal Repayment (0% Riba), Rahn Security Interest and Perfection
+
+2.1 Zero Interest (0% Riba) Covenant
+Under Qard Hasan, the Borrower's core debt obligation is strictly equal to the nominal principal lent (par repayment), with 0% periodic interest (periodicRateBps = 0 enforced on-chain). Under no circumstances may the Originating Lender, Note Holder, or Shake charge contractual interest, profit increment, extension fee, or compounding return on the Qard Hasan principal.
+
+2.2 Grant of Rahn Security Interest and Debt Note Representation
+To secure the par repayment of the Qard principal and allowable capped actual retaking expenses, the Borrower grants the Originating Lender and subsequent Note Holders a continuing first-priority security interest (Rahn) in the pledged NFT, underlying asset, and proceeds thereof pursuant to UCC Articles 9 and 12. The repayment claim is evidenced on-chain by a unique ERC-721 or TEP-62 Debt Note. Under UCC § 9-310(c), transfer of the Debt Note assigns the secured principal claim at par without requiring UCC-1 amendments. Note transfers automatically lock on-chain upon claimPossession().
+
+2.3 Control of CER and UCC-1 / UCC-3 Filings
+Vault custody perfects control over a Controllable Electronic Record ('CER') under UCC Article 12 and § 9-314A, but does NOT perfect a security interest in tangible goods in the Borrower's physical possession. The Borrower authorizes the Note Holder to file UCC-1 financing statements covering the Collateral and consents to disclosure of verified legal debtor identity for that purpose. Upon complete payoff or valid redemption, the Note Holder is legally obligated under UCC § 9-513 to file a UCC-3 termination statement within statutory deadlines (one month, or 20 days after written demand).
+
+2.4 Prohibition of Pactum Commissorium (Collateral Retention Barred)
+Under both Islamic Rahn jurisprudence and civil-law public policy, strict appropriation or forfeiture of pledged Rahn collateral in satisfaction of the debt without valuation and sale (pactum commissorium) is strictly prohibited. Every Qard Hasan loan enforces retentionAllowed = false on-chain. Following lawful possession after uncured default, the Note Holder's sole enforcement remedy is a commercially reasonable disposition sale under Section 5, with all surplus proceeds remitted to the Borrower.
+
+3. Schedule, Early Repayment, Overpayments and Charity-Only Gharamah
+
+3.1 Equal Installments and Zero Servicing Fees
+Qard Hasan loans divide principal into equal-length periodic installments (1 to 60 periods) at 0% interest using ceiling division. The Borrower may prepay any amount at any time without penalty; overpayments immediately reduce outstanding principal and automatically recast remaining installments downward. The platform charges a 0% servicing fee on all repayments, overpayments, and redemptions.
+
+3.2 Default 0% Late Charge and Optional Charity-Only Gharamah Deterrent
+Default Qard Hasan configuration sets penaltyRateBps = 0 (0% late deterrent). Where the parties optionally enable a post-grace late-payment deterrent (penaltyRateBps > 0), they must designate an allowlisted charitable recipient ('charityRecipient') prior to origination. Any late deterrent accrues non-compounding on the unpaid overdue installment only after the grace period expires and is routed 100% directly on-chain to the designated charityRecipient. Under NO circumstances may the Originating Lender, Note Holder, or Shake receive or retain any late-payment deterrent.
+
+3.3 Third-Party Payments
+The smart contract permits payments to be tendered by any blockchain address on behalf of the Borrower. Acceptance of a third-party payment reduces the Borrower's principal obligation, but does not make the paying third party a party to this Agreement, an owner of the Debt Note, or a beneficial owner of the Collateral.
+
+4. Uniform Consumer Grace Period, Default Notice and Cure Windows
+
+4.1 Grace Period, Record Default Notice and Cure Deadline
+Every Qard Hasan loan enforces a uniform pre-notice gracePeriod (at least 15 days for consumer loans) and a notice-anchored minimumCurePeriod (at least 21 days for consumer loans) triggered by recordDefaultNotice(), subject to up to two (2) automatic cures per rolling 365 clean days of timely performance. The Note Holder may grant discretionary cure extensions via grantCure().
+
+5. Sequential Option A Enforcement, Capped Expenses and Redemption
+
+5.1 Sequential Possession, Disposition-Only Sale and Zero Retention
+Following expiration of the cureDeadline without cure, the Note Holder may call claimPossession() (triggering 30-day physical collateral turnover for tangible goods). Because retentionAllowed = false is locked on-chain, the Note Holder may enforce ONLY via commercially reasonable disposition (5-day timelock via initiateFinalization(..., Disposition)) and must provide a written UCC § 9-616 accounting. All surplus belongs to the Borrower; any deficiency after disposition is waived ($0 deficiency) conditioned on intact timely turnover and halal asset eligibility.
+
+5.2 Right of Redemption and Six-Part Actual Expense Ceiling
+At any time before finalizeEnforcement(), the Borrower may redeem collateral by paying remaining unpaid principal, any accrued charity-routed Gharamah (100% to charityRecipient), and matured actual retaking expenses within the immutable on-chain ceiling (0% for digital images; <= 5% of principal for consumer parcel goods; <= 10% for oversized/commercial goods), subject to 48-hour maturation delay, pre-possession caps, excluded consumer attorney fees/foreign customs duties, and receipt hash commitments.
+
+6. Halal Asset Eligibility, Excluded Collateral and Bankruptcy Stay
+
+6.1 Halal Collateral Eligibility and Excluded Regimes
+The Borrower warrants that pledged collateral is lawful, halal property and does NOT consist of or derive primarily from alcohol, pork products, gambling, adult media, interest-bearing debt instruments, or prohibited speculative derivatives. Real property/fixtures, certificate-of-title vehicles/vessels/aircraft, firearms/weapons, and hazardous/sanctioned/cultural-patrimony items are strictly excluded. For digital image NFTs under shake-nft-digital-image-v2, firstLateAt freezes new commercial exploitation or merchandise manufacture until full payoff or disposition.
+
+6.2 Bankruptcy Stay and cancelFinalization()
+Upon notice of a bankruptcy or insolvency filing under 11 U.S.C. § 362 or equivalent law, the Note Holder must halt enforcement and call cancelFinalization() to disarm any pending disposition timelock.
