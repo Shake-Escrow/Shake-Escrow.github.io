@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Zap, DollarSign, Sparkles } from 'lucide-react';
 import Section from '../common/section';
+import { GlossaryText } from '../common/glossary-text';
 import styles from './features.module.css';
 import { useContent } from '../../hooks/useContent';
 
@@ -21,7 +22,7 @@ const Feature: React.FC<FeatureProps> = ({ icon, title, description }) => {
         </div>
         {/* Back Side */}
         <div className={styles.flipBack + ' flex items-center justify-center text-center p-8 rounded-xl shadow-xl'} style={{ background: '#2d3440', color: '#c1e534' }}>
-          <p className="font-body text-base" style={{ color: '#e6e9ed' }}>{description}</p>
+          <p className="font-body text-base" style={{ color: '#e6e9ed' }}><GlossaryText text={description} /></p>
         </div>
       </div>
     </div>

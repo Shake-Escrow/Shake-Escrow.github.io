@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeftRight, CheckCircle2, ExternalLink, Scale, ShieldCheck } from 'lucide-react';
 import Section from '../common/section';
 import CopyAddressButton from '../common/copy-address-button';
+import { GlossaryText } from '../common/glossary-text';
 import {
   BASE_MAINNET_CONTRACTS,
   TON_MAINNET_CONTRACTS,
@@ -22,7 +23,7 @@ const ProtocolTrust: React.FC = () => {
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-body text-sm font-bold text-secondary-dark">
-          {trust.contractRoles[contract.roleKey]}
+          <GlossaryText text={trust.contractRoles[contract.roleKey]} />
         </span>
         <span className="font-mono text-xs text-secondary">{contract.name}</span>
       </div>
@@ -77,7 +78,7 @@ const ProtocolTrust: React.FC = () => {
             {trust.headline}
           </h2>
           <p className="mt-4 font-body text-base sm:text-lg text-secondary leading-relaxed">
-            {trust.subhead}
+            <GlossaryText text={trust.subhead} />
           </p>
         </div>
 
@@ -94,10 +95,10 @@ const ProtocolTrust: React.FC = () => {
                   <Icon size={22} aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-lg sm:text-xl text-secondary-dark leading-snug">
-                  {pillar.title}
+                  <GlossaryText text={pillar.title} />
                 </h3>
                 <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                  {pillar.description}
+                  <GlossaryText text={pillar.description} />
                 </p>
               </article>
             );
@@ -149,6 +150,17 @@ const ProtocolTrust: React.FC = () => {
                   )}
                 </ul>
               </details>
+
+              <details className="mt-2 group">
+                <summary className="cursor-pointer list-none inline-flex items-center gap-2 font-body text-xs sm:text-sm font-semibold text-secondary hover:opacity-80 py-1.5">
+                  <span>{trust.baseLegacyToggle}</span>
+                </summary>
+                <ul className="mt-3 space-y-3">
+                  {BASE_MAINNET_CONTRACTS.legacy.map((contract) =>
+                    renderContractRow(contract, trust.baseScanLabel),
+                  )}
+                </ul>
+              </details>
             </article>
 
             {/* TON Mainnet Card */}
@@ -173,6 +185,17 @@ const ProtocolTrust: React.FC = () => {
                   renderContractRow(contract, trust.tonviewerLabel),
                 )}
               </ul>
+
+              <details className="mt-4 group">
+                <summary className="cursor-pointer list-none inline-flex items-center gap-2 font-body text-xs sm:text-sm font-semibold text-secondary hover:opacity-80 py-1.5">
+                  <span>{trust.tonLegacyToggle}</span>
+                </summary>
+                <ul className="mt-3 space-y-3">
+                  {TON_MAINNET_CONTRACTS.legacy.map((contract) =>
+                    renderContractRow(contract, trust.tonviewerLabel),
+                  )}
+                </ul>
+              </details>
             </article>
           </div>
         </div>

@@ -24,6 +24,7 @@ const ROUTES = [
   '/provision',
   '/api-docs',
   '/marketplace',
+  '/shariah',
   '/nft',
   '/secure-payments'
 ];

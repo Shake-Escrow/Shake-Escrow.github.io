@@ -11,6 +11,51 @@ const languages = [
   { code: 'UZ', locale: 'uz' as Locale, label: "O'zbek" },
 ];
 
+interface NavSublink {
+  title: string;
+  path: string;
+  description?: string;
+}
+
+interface NavItem {
+  title: string;
+  path?: string;
+  sublinks?: NavSublink[];
+}
+
+function isTargetActive(
+  targetPath: string,
+  currentLocation: { pathname: string; search: string; hash: string },
+): boolean {
+  const [rawPathname, rawQueryOrHash = ''] = targetPath.split('?');
+  const [pathnamePart, hashPart] = rawPathname.split('#');
+  const normalizedTargetPath = pathnamePart || '/';
+
+  if (hashPart) {
+    return (
+      currentLocation.pathname === normalizedTargetPath &&
+      currentLocation.hash === `#${hashPart}`
+    );
+  }
+
+  if (rawQueryOrHash) {
+    const targetParams = new URLSearchParams(rawQueryOrHash);
+    const currentParams = new URLSearchParams(currentLocation.search);
+    if (currentLocation.pathname !== normalizedTargetPath) return false;
+    for (const [k, v] of targetParams.entries()) {
+      if (currentParams.get(k) !== v) return false;
+    }
+    return true;
+  }
+
+  if (normalizedTargetPath === '/marketplace') {
+    const tab = new URLSearchParams(currentLocation.search).get('tab');
+    return currentLocation.pathname === '/marketplace' && (!tab || tab === 'debt-notes');
+  }
+
+  return currentLocation.pathname === normalizedTargetPath;
+}
+
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
@@ -60,13 +105,15 @@ const Navbar: React.FC = () => {
     setIsLanguageOpen(false);
   };
 
-  const navItems = siteContent.navbar.links;
+  const navItems: NavItem[] = siteContent.navbar.links;
+  const homeLabel: string = siteContent.navbar.homeLabel || 'Home';
 
   return (
-    <header className="fixed w-full z-50 bg-white border-b border-gray-200 shadow-sm py-5">
-      <nav className="container mx-auto px-4 lg:px-6 flex justify-between items-center gap-4">
+    <header className="fixed w-full z-50 bg-white border-b border-gray-200 shadow-sm py-4 lg:py-5">
+      <nav aria-label="Primary" className="container mx-auto px-4 lg:px-6 flex justify-between items-center gap-3">
         <Link
           to="/"
+          aria-current={location.pathname === '/' && !location.hash ? 'page' : undefined}
           className="flex items-center space-x-2 shrink-0"
           onClick={closeMenu}
         >
@@ -78,9 +125,9 @@ const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <div ref={desktopNavRef} className="hidden lg:flex items-center space-x-4 xl:space-x-8">
-          {navItems.map((item: { title: string; path?: string; sublinks?: { title: string; path: string }[] }, idx: number) => {
-            const isChildActive = item.sublinks?.some((sub) => location.pathname === sub.path);
+        <div ref={desktopNavRef} className="hidden lg:flex items-center space-x-2 xl:space-x-5">
+          {navItems.map((item: NavItem, idx: number) => {
+            const isChildActive = item.sublinks?.some((sub) => isTargetActive(sub.path, location));
             const isDropdownOpen = openDropdownIndex === idx;
             const submenuId = `nav-submenu-${idx}`;
             return item.sublinks ? (
@@ -135,9 +182,9 @@ const Navbar: React.FC = () => {
                     setIsLanguageOpen(false);
                     setOpenDropdownIndex((current) => (current === idx ? null : idx));
                   }}
-                  className={`font-medium text-base px-4 py-1 rounded-full transition-colors duration-200 relative border border-transparent text-center font-body flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                  className={`font-medium text-sm xl:text-base px-3 xl:px-4 py-1.5 rounded-full transition-colors duration-200 relative border border-transparent text-center font-body flex items-center gap-1 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                     isChildActive || isDropdownOpen
-                      ? 'bg-[#e6e9ed] shadow-sm text-secondary-dark'
+                      ? 'bg-[#e6e9ed] shadow-sm text-secondary-dark font-semibold border-secondary-dark/20'
                       : 'hover:border-accent'
                   }`}
                 >
@@ -151,19 +198,19 @@ const Navbar: React.FC = () => {
                 <div
                   id={submenuId}
                   hidden={!isDropdownOpen}
-                  className="absolute left-1/2 -translate-x-1/2 pt-2 w-48 z-50"
+                  className="absolute left-1/2 -translate-x-1/2 pt-2 w-72 z-50"
                 >
                   <div className="rounded-3xl border border-gray-200 bg-white shadow-xl ring-1 ring-black/5 overflow-hidden py-2 mt-1">
                     {item.sublinks.map((subItem) => {
-                      const isSubActive = location.pathname === subItem.path;
+                      const isSubActive = isTargetActive(subItem.path, location);
                       return (
                         <Link
                           key={subItem.path}
                           to={subItem.path}
                           aria-current={isSubActive ? 'page' : undefined}
-                          className={`block px-5 py-2.5 text-sm font-medium transition-colors duration-200 font-body focus:outline-none focus-visible:bg-gray-100 ${
+                          className={`block px-5 py-2.5 transition-colors duration-200 font-body focus:outline-none focus-visible:bg-gray-100 ${
                             isSubActive
-                              ? 'bg-[#e6e9ed] text-secondary-dark font-semibold border-l-4 border-secondary-dark pl-4'
+                              ? 'bg-[#e6e9ed] text-secondary-dark border-l-4 border-secondary-dark pl-4'
                               : 'text-gray-700 hover:bg-gray-50'
                           }`}
                           onClick={(e) => {
@@ -171,7 +218,14 @@ const Navbar: React.FC = () => {
                             closeMenu();
                           }}
                         >
-                          {subItem.title}
+                          <span className={`block text-sm ${isSubActive ? 'font-bold' : 'font-semibold'}`}>
+                            {subItem.title}
+                          </span>
+                          {subItem.description && (
+                            <span className="block text-xs text-secondary mt-0.5 leading-snug">
+                              {subItem.description}
+                            </span>
+                          )}
                         </Link>
                       );
                     })}
@@ -182,9 +236,13 @@ const Navbar: React.FC = () => {
               <Link
                 key={item.path}
                 to={item.path!}
-                aria-current={location.pathname === item.path ? 'page' : undefined}
+                aria-current={isTargetActive(item.path!, location) ? 'page' : undefined}
                 onClick={closeMenu}
-                className={`font-medium text-base px-4 py-1 rounded-full transition-colors duration-200 relative border border-transparent text-center ${location.pathname === item.path ? 'bg-[#e6e9ed] shadow-sm' : 'hover:border-accent'} font-body`}
+                className={`font-medium text-sm xl:text-base px-3 xl:px-4 py-1.5 rounded-full transition-colors duration-200 relative border text-center whitespace-nowrap font-body ${
+                  isTargetActive(item.path!, location)
+                    ? 'bg-[#e6e9ed] shadow-sm text-secondary-dark font-semibold border-secondary-dark/25 underline decoration-2 underline-offset-4'
+                    : 'border-transparent hover:border-accent'
+                }`}
               >
                 {item.title}
               </Link>
@@ -272,28 +330,53 @@ const Navbar: React.FC = () => {
           <X size={32} />
         </button>
         <div className="flex flex-col items-center justify-start h-full overflow-y-auto px-4 py-16 space-y-6">
-          {navItems.map((item: { title: string; path?: string; sublinks?: { title: string; path: string }[] }) => (
+          <Link
+            to="/"
+            aria-current={location.pathname === '/' && !location.hash ? 'page' : undefined}
+            className={`font-medium text-xl px-4 py-2 rounded-full transition-colors duration-200 font-body ${
+              location.pathname === '/' && !location.hash
+                ? 'text-accent font-semibold underline decoration-2 underline-offset-4'
+                : 'text-gray-300 hover:text-white'
+            }`}
+            onClick={closeMenu}
+          >
+            {homeLabel}
+          </Link>
+          {navItems.map((item: NavItem) => (
             item.sublinks ? (
               <div key={item.title} className="flex flex-col items-center space-y-2">
                 <div className="font-semibold text-xs uppercase tracking-wider px-4 py-1 font-body text-gray-400">
                   {item.title}
                 </div>
-                {item.sublinks.map((subItem) => (
-                  <Link
-                    key={subItem.path}
-                    to={subItem.path}
-                    className={`font-medium text-lg px-4 py-1 rounded-full transition-colors duration-200 font-body ${location.pathname === subItem.path ? 'text-accent font-semibold' : 'text-gray-300 hover:text-white'}`}
-                    onClick={closeMenu}
-                  >
-                    {subItem.title}
-                  </Link>
-                ))}
+                {item.sublinks.map((subItem) => {
+                  const isSubActive = isTargetActive(subItem.path, location);
+                  return (
+                    <Link
+                      key={subItem.path}
+                      to={subItem.path}
+                      aria-current={isSubActive ? 'page' : undefined}
+                      className={`font-medium text-lg px-4 py-1 rounded-full transition-colors duration-200 font-body ${
+                        isSubActive
+                          ? 'text-accent font-semibold underline decoration-2 underline-offset-4'
+                          : 'text-gray-300 hover:text-white'
+                      }`}
+                      onClick={closeMenu}
+                    >
+                      {subItem.title}
+                    </Link>
+                  );
+                })}
               </div>
             ) : (
               <Link
                 key={item.path}
                 to={item.path!}
-                className={`font-medium text-xl px-4 py-2 rounded-full transition-colors duration-200 font-body ${location.pathname === item.path ? 'text-accent font-semibold' : 'text-gray-300 hover:text-white'}`}
+                aria-current={isTargetActive(item.path!, location) ? 'page' : undefined}
+                className={`font-medium text-xl px-4 py-2 rounded-full transition-colors duration-200 font-body ${
+                  isTargetActive(item.path!, location)
+                    ? 'text-accent font-semibold underline decoration-2 underline-offset-4'
+                    : 'text-gray-300 hover:text-white'
+                }`}
                 onClick={closeMenu}
               >
                 {item.title}

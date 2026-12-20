@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Info } from 'lucide-react';
+import { ArrowRight, Info, Landmark, Scale } from 'lucide-react';
 import QRCode from '../common/qrcode';
 import Button from '../common/button';
+import { GlossaryText } from '../common/glossary-text';
 import { useContent } from '../../hooks/useContent';
 import { useLocale } from '../../context/LocaleContext';
 import { FaGoogle, FaGooglePlay, FaApple, FaTelegramPlane } from "react-icons/fa";
@@ -49,7 +50,7 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
       : platform === 'browser'
         ? siteContent.home.hero.browserCtaLabel
         : siteContent.home.hero.ctaLabel;
-  const supportsDebtNotes = platform === 'browser' || platform === 'telegram';
+  const supportsDebtNotes = platform === 'browser' || platform === 'telegram' || platform === 'farcaster';
   const partnerLinkText = siteContent.home.hero.partnerLinkText;
   const [partnerLabelPrefix, partnerLabelSuffix = ''] = siteContent.home.hero.partnerLabel.split(partnerLinkText);
   return (
@@ -66,8 +67,63 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
             </h1>
             
             <p className="font-body text-lg md:text-xl text-secondary max-w-2xl">
-              {siteContent.home.hero.subhead}
+              <GlossaryText text={siteContent.home.hero.subhead} />
             </p>
+
+            {/* Equal-billing track cards: Conventional Debt Notes vs. Shariah Finance */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto lg:mx-0 text-left">
+              {siteContent.home.hero.tracks.map(
+                (
+                  track: {
+                    badge: string;
+                    title: string;
+                    description: string;
+                    ctaLabel: string;
+                    path: string;
+                  },
+                  idx: number,
+                ) => {
+                  const isShariah = idx === 1;
+                  const TrackIcon = isShariah ? Scale : Landmark;
+                  return (
+                    <article
+                      key={track.path}
+                      className={`rounded-2xl border p-4 transition-all duration-200 flex flex-col justify-between ${
+                        isShariah
+                          ? 'border-emerald-300 bg-emerald-50/70 hover:border-emerald-500 hover:bg-emerald-50'
+                          : 'border-gray-200 bg-[#f7f9fb] hover:border-secondary-dark hover:bg-[#eef2f6]'
+                      }`}
+                    >
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-secondary-dark">
+                          <TrackIcon
+                            size={14}
+                            className={isShariah ? 'text-emerald-700' : 'text-secondary-dark'}
+                            aria-hidden="true"
+                          />
+                          <span>{track.badge}</span>
+                        </div>
+                        <h2 className="mt-1.5 font-display text-base sm:text-lg text-secondary-dark leading-snug">
+                          <Link to={track.path} className="hover:underline underline-offset-4">
+                            {track.title}
+                          </Link>
+                        </h2>
+                        <p className="mt-1 font-body text-xs sm:text-sm text-secondary leading-snug">
+                          <GlossaryText text={track.description} />
+                        </p>
+                      </div>
+                      <Link
+                        to={track.path}
+                        className="mt-3 inline-flex items-center gap-1 font-body text-xs font-bold text-secondary-dark hover:underline underline-offset-4 self-start"
+                      >
+                        <span>{track.ctaLabel}</span>
+                        <ArrowRight size={13} aria-hidden="true" />
+                      </Link>
+                    </article>
+                  );
+                },
+              )}
+            </div>
             
             <div className="space-y-4 max-w-2xl mx-auto lg:mx-0">
               <h3 className="font-display text-xl md:text-2xl text-secondary-dark">
@@ -149,25 +205,15 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
                 </div>
               </fieldset>
 
-              <p
-                className={`inline-flex items-center justify-center lg:justify-start gap-2 rounded-xl border px-3.5 py-2 font-body text-xs sm:text-sm ${
-                  supportsDebtNotes
-                    ? 'border-emerald-200 bg-emerald-50/80 text-emerald-900'
-                    : 'border-amber-200 bg-amber-50/80 text-amber-950'
-                }`}
-                role="status"
-              >
-                {supportsDebtNotes ? (
-                  <CheckCircle2 size={16} className="shrink-0 text-emerald-700" aria-hidden="true" />
-                ) : (
+              {!supportsDebtNotes && (
+                <p
+                  className="inline-flex items-center justify-center lg:justify-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2 font-body text-xs sm:text-sm text-amber-950"
+                  role="status"
+                >
                   <Info size={16} className="shrink-0 text-amber-700" aria-hidden="true" />
-                )}
-                <span>
-                  {supportsDebtNotes
-                    ? siteContent.home.hero.debtNotesPlatformNote
-                    : siteContent.home.hero.limitedPlatformNote}
-                </span>
-              </p>
+                  <span><GlossaryText text={siteContent.home.hero.limitedPlatformNote} /></span>
+                </p>
+              )}
             </div>
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
@@ -198,6 +244,11 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
               <Link to="/marketplace">
                 <Button size="lg" variant="outline">
                   {siteContent.home.hero.marketplaceCtaLabel}
+                </Button>
+              </Link>
+              <Link to="/shariah">
+                <Button size="lg" variant="outline">
+                  {siteContent.home.hero.shariahCtaLabel}
                 </Button>
               </Link>
             </div>

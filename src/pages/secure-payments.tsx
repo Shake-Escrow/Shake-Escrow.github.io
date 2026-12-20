@@ -24,6 +24,7 @@ import { GoBrowser } from 'react-icons/go';
 import Section from '../components/common/section';
 import Button from '../components/common/button';
 import SEO from '../components/common/seo';
+import { GlossaryText } from '../components/common/glossary-text';
 import { useLocale } from '../context/LocaleContext';
 import { useContent } from '../hooks/useContent';
 import enSite from '../content/en/sitecontent.json';
@@ -317,7 +318,7 @@ const SecurePayments: React.FC = () => {
                     {content.howItWorks.steps[1].description1}
                   </p>
                   <p className="mt-3 font-body text-base text-secondary leading-relaxed">
-                    {content.howItWorks.steps[1].description2}
+                    <GlossaryText text={content.howItWorks.steps[1].description2 || ''} />
                   </p>
                   {/* Supported badges */}
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -439,7 +440,7 @@ const SecurePayments: React.FC = () => {
 
           <div className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/80 shadow-xs">
             <p className="font-body text-base sm:text-lg text-secondary leading-relaxed">
-              {content.cryptocurrency.body1}
+              <GlossaryText text={content.cryptocurrency.body1} />
             </p>
 
             <p className="mt-4 font-body text-base sm:text-lg text-secondary leading-relaxed">
@@ -497,7 +498,7 @@ const SecurePayments: React.FC = () => {
 
             <div className="mt-6 space-y-4 font-body text-base sm:text-lg text-secondary leading-relaxed">
               <p>
-                {content.fiatConversion.body1}
+                <GlossaryText text={content.fiatConversion.body1} />
               </p>
               <p>
                 {content.fiatConversion.body2}
@@ -735,7 +736,7 @@ const SecurePayments: React.FC = () => {
                 </h2>
 
                 <p className="mt-4 font-body text-base sm:text-lg text-emerald-300 font-medium">
-                  {content.nftHighlight.lead}
+                  <GlossaryText text={content.nftHighlight.lead} />
                 </p>
 
                 <p className="mt-3 font-body text-sm sm:text-base text-gray-300 leading-relaxed">

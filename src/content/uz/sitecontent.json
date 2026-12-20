@@ -1,49 +1,77 @@
 {
   "navbar": {
+    "homeLabel": "Bosh sahifa",
     "links": [
       {
-        "title": "Bosh sahifa",
-        "path": "/"
+        "title": "Shariat moliyasi",
+        "path": "/shariah"
       },
       {
-        "title": "NFT",
-        "path": "/nft"
-      },
-      {
-        "title": "Bozor",
-        "path": "/marketplace"
-      },
-      {
-        "title": "Elektron tijorat",
-        "path": "/e-commerce"
-      },
-      {
-        "title": "Toʻlovlar",
+        "title": "Bozorlar",
         "sublinks": [
           {
-            "title": "Xavfsiz to‘lovlar",
-            "path": "/secure-payments"
+            "title": "0% Bo‘lib to‘lash (Murobaha)",
+            "path": "/marketplace?tab=murabaha",
+            "description": "Rahn garovi bilan 0% foizli tannarx + ustama asosida xarid"
           },
           {
-            "title": "Toʻlov oling",
-            "path": "/get-paid"
+            "title": "Moliyalashtirish va Veksellar",
+            "path": "/marketplace",
+            "description": "Daromadli qarz veksellari, Qarz-i Hasan + Rahn va ochiq JSON"
           },
           {
-            "title": "Toʻlovlarni yuboring",
-            "path": "/send-payments"
+            "title": "P2P Bozor",
+            "path": "/marketplace?tab=p2p",
+            "description": "Telegram va Eskrouga joylash orqali bevosita tovar va xizmatlar"
           }
         ]
       },
       {
-        "title": "Savollar?",
+        "title": "Aktivlar",
+        "path": "/nft"
+      },
+      {
+        "title": "Eskrou",
+        "sublinks": [
+          {
+            "title": "Xavfsiz to‘lovlar",
+            "path": "/secure-payments",
+            "description": "Saqlashsiz muddatli va 2/3 smart-kontrakt eskrou"
+          },
+          {
+            "title": "To‘lov olish",
+            "path": "/get-paid",
+            "description": "0.1%–1% komissiya bilan kripto to‘lovlarni qabul qiling"
+          },
+          {
+            "title": "To‘lov yuborish",
+            "path": "/send-payments",
+            "description": "Imzolangan shartlar va nizolardan himoya bilan to‘lang"
+          },
+          {
+            "title": "Elektron tijorat va API",
+            "path": "/e-commerce",
+            "description": "Do‘koningizga saqlashsiz kripto to‘lovlarni ulang"
+          }
+        ]
+      },
+      {
+        "title": "Maʼlumot",
         "sublinks": [
           {
             "title": "Qanday ishlaydi",
-            "path": "/how-it-works"
+            "path": "/how-it-works",
+            "description": "Qarz veksellari, Shariat moliyasi va Eskrou qo‘llanmalari"
+          },
+          {
+            "title": "Tasdiqlangan kontraktlar",
+            "path": "/#verified-contracts",
+            "description": "Base va TON Mainnet kontraktlari hamda Sourcify dalillarini ko‘ring"
           },
           {
             "title": "Savol-javoblar",
-            "path": "/faq"
+            "path": "/faq",
+            "description": "Murobaha, Qarz-i Hasan, NFT, eskrou va hamyonlar haqida javoblar"
           }
         ]
       }
@@ -52,7 +80,7 @@
   "home": {
     "hero": {
       "headline": "Qo'l siqdik!",
-      "subhead": "O'z qo'lingizda qoladigan tasdiqlangan aktivlar evaziga kripto qarz oling — uni ushlab turgan har qanday shaxsga to'lov keltiruvchi, zanjirdagi savdosi mumkin bo'lgan qarz vekseli bilan ta'minlangan — banklarsiz, vositachilarsiz, marja chaqiruvlarisiz.",
+      "subhead": "TON va Base tarmoqlarida saqlashsiz aktiv moliyalashtiruvi va smart-kontrakt eskrou. Anʼanaviy savdosi mumkin NFT qarz veksellarini tanlang yoki 0% ribosiz Raqamli Murobaha va Qarz-i Hasan + Rahn uchun Shariat rejimini yoqing.",
       "button": "Hozir mavjud",
       "availableNowHeading": "Hozir mavjud",
       "ctaLabel": "Bepul yuklab olish",
@@ -60,28 +88,45 @@
       "browserCtaLabel": "Veb-ilovani ochish",
       "telegramCtaLabel": "TG ilovasini ochish",
       "farcasterCtaLabel": "Farcaster'ni ochish",
-      "marketplaceCtaLabel": "Bozorni koʻrib chiqish",
-      "debtNotesPlatformNote": "Savdosi mumkin Qarz Veksellari (ixtiyoriy 0% foizli Shariat rejimi bilan), Tasdiqlangan Egalik NFT’lari va foizsiz Smart Eskrouni o‘z ichiga oladi.",
-      "limitedPlatformNote": "Faqat Eskrou va Egalik NFT’lari — Savdosi mumkin Qarz Veksellari faqat Veb-ilova va Telegram Mini App’da mavjud.",
+      "marketplaceCtaLabel": "Bozorlarni ko‘rish",
+      "debtNotesPlatformNote": "To‘liq Moliyalashtirish va Bozorlar (Qarz veksellari, Raqamli Murobaha va Qarz-i Hasan + Rahn), Egalik NFT’lari va Smart Eskrou.",
+      "limitedPlatformNote": "Faqat Eskrou va Egalik NFT’lari — Moliyalashtirish bozorlari (Veksellar, Murobaha va Qarz-i Hasan) Veb-ilova, Telegram Mini App va Farcaster’da mavjud.",
       "partnerLabel": "Bizning kripto onramp/offramp hamkorimiz:",
-      "partnerLinkText": "kripto onramp/offramp hamkori"
+      "partnerLinkText": "kripto onramp/offramp hamkori",
+      "shariahCtaLabel": "Shariat moliyasi",
+      "tracks": [
+        {
+          "badge": "Anʼanaviy rejim",
+          "title": "Savdosi mumkin Veksellar",
+          "description": "Tasdiqlangan Egalik NFT’lari evaziga qarz oling yoki atomik DvP savdosi bilan oylik daromad oling.",
+          "ctaLabel": "Bozorlarni ochish",
+          "path": "/marketplace"
+        },
+        {
+          "badge": "Shariat rejimi • 0% Ribo",
+          "title": "Murobaha va Qarz-i Hasan",
+          "description": "0% foizli bo‘lib to‘lash va Qarz-i Hasan + Rahn — Gʻaroma 100% xayriyaga va nominal qiymatda o‘tkazish.",
+          "ctaLabel": "Shariat bo‘limi",
+          "path": "/shariah"
+        }
+      ]
     },
     "protocolTrust": {
       "badge": "Mainnet’da joylashtirilgan va mustaqil tekshiriladi",
-      "headline": "Tasdiqlangan Smart-Kontraktlar va Qonuniy Ijro Mexanizmi",
-      "subhead": "Har bir garov blokirovkasi, belgilangan to‘lov jadvali, kechikish xabarnomasi, bartaraf etish muddati va ikkilamchi veksel o‘tkazmasi Base va TON’dagi yangilanmaydigan kontraktlar orqali boshqariladi — Shake saqlashisiz.",
+      "headline": "Tasdiqlangan Mainnet Kontraktlari va Ikki Rejimli Himoya",
+      "subhead": "Base va TON tarmoqlaridagi yangilanmaydigan omborlar har bir anʼanaviy kreditni, Raqamli Murobaha savdosini, Qarz-i Hasan + Rahn garovini, xayriya Gʻaromasini va ikkilamchi veksel o‘tkazmasini Shake saqlashisiz boshqaradi.",
       "pillars": [
         {
           "title": "Tasdiqlangan Yangilanmaydigan Mainnet Omborlari",
-          "description": "Base Mainnet’dagi ShakeCollateralLoans (Sourcify’da tasdiqlangan) va TON Mainnet Kredit Ombori garovga qo‘yilgan Egalik NFT’larini saqlaydi hamda to‘lovlarni to‘g‘ridan-to‘g‘ri amaldagi veksel egasiga yo‘naltiradi — ma’muriy nazoratsiz."
+          "description": "ShakeCollateralLoans v2 (Sourcify’da tasdiqlangan), ShakeMurabahaVault (Sourcify’da tasdiqlangan) va TON Mainnet kontraktlari Egalik NFT’larini saqlaydi va to‘lovlarni zanjirda to‘g‘ridan-to‘g‘ri yo‘naltiradi."
         },
         {
-          "title": "UCC 9- va 12-Modda Bo‘yicha Ijro va Bartaraf Etish",
-          "description": "UCC 12-modda elektron yozuv nazorati va 9-modda garov huquqi qoidalariga muvofiq tuzilgan: qayd etilgan kechikish xabarnomasi, ≥21 kunlik bartaraf etish muddati, 365 kun ichida 2 tagacha avtomatik bartaraf etish, 48 soatlik timelock bilan cheklangan xarajatlar, yakunlashgacha qaytarib olish huquqi va 5/20 kunlik e’tiroz muddatlari."
+          "title": "UCC 9/12-Modda va Shariat Himoya Mexanizmlari",
+          "description": "≥21 kunlik bartaraf etish muddati, 365 kunda 2 ta avtomatik bartaraf etish, 48 soatlik xarajat cheklovi va ortiqcha mablag‘ni qaytarish saqlanadi — Shariat rejimida esa uchinchi tomon sotuvchiga to‘g‘ridan-to‘g‘ri to‘lov, 100% xayriya Gʻaromasi va ixtiyoriy Ibro chegirmasi qo‘shiladi."
         },
         {
-          "title": "Front-Running’dan Himoyalangan Atomik DvP Ayirboshlash",
-          "description": "Base va TON’dagi DebtNoteDirectExchange veksel va to‘lovni atomik tarzda (0.1% komissiya) hisob-kitob qiladi va bajarilish vaqtida joriy asosiy qarz, to‘lov miqdori hamda to‘liq yopish summasini tekshiradi — oraliq to‘lov bo‘lsa eski bitimni bekor qiladi."
+          "title": "Atomik DvP va Bay' ad-Dayn Nominal Himoyasi",
+          "description": "DebtNoteDirectExchangeV2 (Base) va DebtNoteDirectExchangeTON veksel-to‘lov almashinuvini jonli qoldiq tekshiruvi bilan atomik bajaradi — hamda Murobaha va Qarz-i Hasan veksellarida 0% komissiya bilan faqat nominal narxni majburiy qiladi."
         }
       ],
       "contractsHeading": "Mainnet’da Joylashtirilgan Kontraktlar",
@@ -94,116 +139,131 @@
       "copyAddressLabel": "Kontrakt manzilini nusxalash",
       "copiedLabel": "Nusxalandi",
       "copyFailedLabel": "Nusxalab bo‘lmadi",
-      "baseSupportingToggle": "Sourcify’da tasdiqlangan yordamchi Base kutubxonalari (LoanEnforcementLib va NoteMetadataRenderer)",
+      "baseSupportingToggle": "Sourcify’da tasdiqlangan Base kutubxonalari va rendererlari (LoanEnforcementLib, NoteMetadataRenderer, MurabahaNoteRenderer)",
       "contractRoles": {
-        "loanVault": "Garov Kredit Ombori va Qarz Veksellari",
-        "dvpExchange": "Atomik DvP Ikkilamchi Birja (0.1% komissiya)",
+        "loanVault": "Kredit Ombori v2 va Qarz-i Hasan + Rahn",
+        "murabahaVault": "Raqamli Murobaha Ombori va Debitorlik Veksellari",
+        "dvpExchange": "Atomik DvP va Bay' ad-Dayn Nominal Birjasi",
         "assetCollection": "Egalik NFT Garov Kolleksiyasi",
-        "enforcementLib": "Ijro va Amortizatsiya Kutubxonasi",
-        "metadataRenderer": "Blokcheyn Qarz Vekseli SVG/Metama’lumot Rendereri"
-      }
+        "enforcementLib": "Ijro va Amortizatsiya Kutubxonasi (v2)",
+        "enforcementLibV1": "Ijro Kutubxonasi (v1 / Murobaha)",
+        "metadataRenderer": "Zanjirdagi Qarz Vekseli SVG/Metamaʼlumot Rendereri (v2)",
+        "murabahaRenderer": "Zanjirdagi Murobaha Vekseli SVG/Metamaʼlumot Rendereri",
+        "legacyLoanVault": "Avvalgi V1 Garov Kredit Ombori",
+        "legacyDvpExchange": "Avvalgi V1 Atomik DvP Ikkilamchi Birjasi"
+      },
+      "baseLegacyToggle": "Avvalgi Base V1 kontraktlari (ShakeCollateralLoans v1 va DebtNoteDirectExchange v1)",
+      "tonLegacyToggle": "Avvalgi TON V1 kontraktlari (Shake Collateral Loans v1 va Direct Exchange v1)"
     },
     "features": {
-      "headline": "Garovli kripto kreditlar va\nsavdosi mumkin bo'lgan qarz veksellari",
+      "headline": "Ikki Moliyalashtirish Rejimi,\nYagona Saqlashsiz Standart",
       "items": [
         {
-          "title": "Aktivlaringiz o'zingizda\nqoladi",
-          "description": "Moddiy mulkingiz yoki raqamli mediaingizni topshirmasdan kripto qarz oling. Moddiy buyumlar o'zingizda qolgan holda, NFT garov sifatida saqlashsiz smart-kontrakt omborida xavfsiz saqlanadi."
+          "title": "Aktivlaringiz o‘zingizda\nqoladi",
+          "description": "Moddiy buyumingizni bermasdan kripto qarz oling yoki xaridni moliyalashtiring. Egalik NFT’si to‘liq yopilguncha saqlashsiz omborda garov yoki Rahn sifatida turadi."
         },
         {
-          "title": "Savdosi mumkin bo'lgan\nqarz vekseli",
-          "description": "Har bir kredit uni ushlab turgan shaxsga to'lov keltiradigan o'tkaziluvchi NFT qarz vekselini yaratadi. Veksel egalari asosiy qarz va foizlar bo'yicha muntazam oylik to'lovlarni oladi yoki ikkilamchi bozorda erkin savdo qilishi mumkin."
+          "title": "Qarz Veksellari\nva Murobaha",
+          "description": "Belgilangan foizli anʼanaviy qarz veksellarini yarating yoki 0% ribosiz Raqamli Murobaha va Qarz-i Hasan + Rahn uchun Shariat rejimini yoqing."
         },
         {
-          "title": "Marja chaqiruvlarisiz,\nbelgilangan amortizatsiya",
-          "description": "Kreditlar kredit yelkasiz (zero leverage), narx orakullarisiz va marja chaqiruvlarisiz 1 oydan 60 oygacha qat'iy teng to'lovli oylik amortizatsiya jadvalidan foydalanadi. Ortiqcha to'lovlar asosiy qarzni kamaytiradi, ixtiyoriy Shariat rejimi esa 0% foiz va 0% kechikish jarimasini tanlash imkonini beradi."
+          "title": "Marja chaqiruvlarisiz,\nqatʼiy jadval",
+          "description": "Narx orakullarisiz va marja chaqiruvlarisiz. To‘lov jadvallari zanjirda qatʼiy qulflanadi, Murobahada esa ixtiyoriy Ibro chegirmasi qo‘llab-quvvatlanadi."
         },
         {
-          "title": "Ikki tarmoqda\nteng imkoniyat",
-          "description": "Ethereum Base (ETH va USDC) yoki TON (asosiy TON va USDT Jetton) tarmoqlarida kredit oling va to'lang. Ikkala tarmoq ham saqlashsiz omborlar va o'zgartirib bo'lmaydigan huquqiy dalillar bilan to'liq funksional tenglikni ta'minlaydi."
+          "title": "Ikki tarmoqda\nto‘liq paritet",
+          "description": "Ethereum Base (ETH va USDC) yoki TON (TON va USDT Jetton) tarmoqlarida o‘zgarmas huquqiy hujjatlar va ML-DSA-87 post-kvant PDF tasdiqlari bilan ishlang."
         }
       ]
     },
     "howToUse": {
-      "headline": "Savdosi mumkin bo'lgan qarz veksellari qanday ishlaydi",
-      "subhead": "Garov NFT zarb qilishdan to zanjirdagi qarz vekseli savdosigacha uch oddiy qadamda.",
+      "headline": "Shake Moliyalashtiruvi Qanday Ishlaydi",
+      "subhead": "Tasdiqlangan Egalik NFT’laridan anʼanaviy qarz veksellari yoki Shariatga mos moliyalashtirishgacha uch qadamda.",
       "steps": [
         {
-          "title": "Garov NFT zarb qiling",
-          "description": "Qarz oluvchi tasdiqlangan moddiy mulk yoki raqamli tasvir uchun rasmlar, tavsif matni va qonuniy mulkchilik shartnomasini bog'lovchi qurilmadagi kriptografik imzo bilan NFT zarb qiladi."
+          "title": "Tasdiqlangan aktivni chiqaring yoki joylang",
+          "description": "Buyum suratlari, tavsifi va qurilmadagi kriptografik imzo bilan Egalik NFT’sini yarating — uni garov/Rahn sifatida qo‘yish yoki 0% Murobaha xaridi uchun joylash mumkin."
         },
         {
-          "title": "Omborga bloklang va kredit oling",
-          "description": "NFT o'tkaziluvchi garov kredit vekseli omborida xavfsiz saqlanadi. Qarz beruvchi kreditni kriptoda (ETH, USDC, TON yoki USDT) moliyalashtiradi va uni ushlab turgan shaxsga to'lov keltiradigan o'tkaziluvchi NFT qarz vekselini oladi."
+          "title": "Omborga qulflang va bitimni boshlang",
+          "description": "Anʼanaviy rejimda qarz beruvchi vekselni moliyalashtiradi. Raqamli Murobahada moliyachi uchinchi tomon sotuvchiga to‘g‘ridan-to‘g‘ri to‘laydi va xaridorga ochiq belgilangan ustama bilan sotadi."
         },
         {
-          "title": "To'lang va veksel savdosini qiling",
-          "description": "Qarz oluvchi veksel egasiga muntazam to'lovlarni amalga oshiradi. Veksel egalari oylik daromad olish uchun uni to'lov muddatigacha saqlashi yoki ikkilamchi bozorda istalgan vaqtda erkin o'tkazishi va savdo qilishi mumkin."
+          "title": "To‘lang, Ibro bering yoki soting",
+          "description": "To‘lovlar avtomatik ravishda joriy veksel egasiga tushadi. Anʼanaviy veksellar atomik DvP orqali sotiladi; Murobaha va Qarz-i Hasan veksellari esa 0% komissiya bilan faqat nominal narxda o‘tkaziladi."
         }
       ]
     },
     "businessCustomerCards": {
       "business": {
-        "label": "Qarz oluvchi",
-        "headline": "Tasdiqlangan aktivlar\nevaziga qarz oling",
-        "description": "Qarz oluvchi rasmlar, tavsiflar va kriptografik imzo bilan NFT zarb qiladi. Siz aktivga egalik qilishni saqlab qolganingizda, NFT garov sifatida saqlashsiz kredit omborida saqlanadi. Hamyoningizga to'g'ridan-to'g'ri kripto oling va muntazam amortizatsiya to'lovlarini amalga oshiring.",
-        "button": "Batafsil"
+        "label": "Qarz oluvchi va Xaridor",
+        "headline": "Aktivlaringiz o‘z\nqo‘lingizda qoladi",
+        "description": "Suratlar, tavsif va kriptografik imzo bilan Egalik NFT’sini yarating. Uni anʼanaviy kredit yoki 0% foizli Qarz-i Hasan + Rahn uchun garovga qo‘ying, yoki Raqamli Murobaha orqali 0% bo‘lib to‘lashga tasdiqlangan buyum xarid qiling.",
+        "button": "Aktivlarni ko‘rish"
       },
-      "availabilityNote": "Qarz majburiyatnomalari faqat Shake Web ilovasi va Telegram Mini App’da mavjud — iOS va Android’da mavjud emas.",
+      "availabilityNote": "Moliyalashtirish bozorlari (Qarz veksellari, Raqamli Murobaha va Qarz-i Hasan + Rahn) Shake Veb-ilovasi, Telegram Mini App va Farcaster’da mavjud — iOS yoki Android ilovalarida mavjud emas.",
       "customer": {
-        "label": "Qarz beruvchi va Veksel egasi",
-        "headline": "Savdosi mumkin bo'lgan\nzanjirdagi qarz vekseli",
-        "description": "Garovli kreditlarni moliyalashtiring va uni ushlab turgan har qanday shaxsga to'lov keltiruvchi o'tkaziluvchi NFT qarz vekselini oling. Veksel egasi asosiy qarz va foizlar bo'yicha muntazam oylik to'lovlarni oladi hamda istalgan vaqtda ikkilamchi bozorda vekselni erkin savdo qilishi yoki o'tkazishi mumkin."
+        "label": "Qarz beruvchi va Moliyachi",
+        "headline": "Savdosi mumkin veksellar\nva Murobaha bitimlari",
+        "description": "Belgilangan oylik foizli anʼanaviy veksellarni, 0% foizli Qarz-i Hasan + Rahn bitimlarini yoki uchinchi tomon Raqamli Murobaha savdosini ochiq belgilangan ustama bilan moliyalashtiring — barchasi blokcheynda hisob-kitob qilinadi."
+      },
+      "shariah": {
+        "label": "Shariat rejimi • AAOIFI standartlariga mos arxitektura",
+        "headline": "Raqamli Murobaha va Qarz-i Hasan + Rahn",
+        "description": "Uch tomonlama haqiqiy savdo (Bay' al-Ina taqiqlangan), haqiqiy xarajatli qatʼiy maʼmuriy to‘lovli 0% Qarz-i Hasan, 100% xayriyaga yo‘naltiriladigan Gʻaroma, 0% komissiyali Bay' ad-Dayn nominal o‘tkazmalari va ML-DSA-87 post-kvant PDF tasdiqlari.",
+        "button": "Shariat moliyasini ko‘rish"
       }
     },
     "marketplace": {
-      "eyebrow": "Shake bozori va Kreditlar doskasi",
-      "headline": "Garovli bitimlar va ochiq kredit so'rovlarini kashf eting",
-      "description": "Eʼlonlarni Telegram'dagi Shake Marketplace'da ulashing yoki faol ochiq kredit so'rovlarini koʻrib chiqing. Qarz oluvchilar tasdiqlangan NFT garovi bilan so'rovlar joylashtiradi, qarz beruvchilar esa savdosi mumkin bo'lgan qarz veksellarini to'g'ridan-to'g'ri moliyalashtiradi.",
-      "sellerBenefitTitle": "Qarz oluvchilar uchun",
-      "sellerBenefit": "Telegram va Vebda potentsial qarz beruvchilar bilan bog'lanish uchun tasdiqlangan NFT garovi va doimiy 3 so'zli havola kodingizdan foydalanib kredit so'rovlarini joylashtiring.",
-      "buyerBenefitTitle": "Qarz beruvchilar va veksel egalari uchun",
-      "buyerBenefit": "Faol kredit so'rovlarini ko'rib chiqing, ochiq aktivlar manbai va imzolangan hujjatlarni tekshiring hamda zanjirdagi o'tkaziluvchi qarz veksellari bilan ta'minlangan kreditlarni moliyalashtiring.",
-      "learnMoreLabel": "Bozor haqida bilib oling",
+      "eyebrow": "Shake Bozorlari • Sotuvda, Bitimlarni Moliyalashtirish va Veksellar",
+      "headline": "0% Murobaha savdolari, moliyalashtirish bitimlari va veksellarni toping",
+      "description": "0% bo‘lib to‘lashga qo‘yilgan tasdiqlangan Egalik NFT’larini ko‘ring, so‘rovlarni (anʼanaviy yoki Qarz-i Hasan + Rahn) moliyalashtiring yoki ikkilamchi bozorda veksellarni sotib oling.",
+      "sellerBenefitTitle": "Sotuvchilar va qarz oluvchilar uchun",
+      "sellerBenefit": "3 so‘zli QR takliflari bilan 0% Murobaha bo‘lib to‘lash xaridorlari uchun tasdiqlangan Egalik NFT’larini joylang yoki anʼanaviy yoxud Qarz-i Hasan + Rahn so‘rovi yarating.",
+      "buyerBenefitTitle": "Xaridorlar, moliyachilar va veksel egalari uchun",
+      "buyerBenefit": "Buyumlarni 0% tannarx + ustama asosida xarid qiling, Base yoki TON’da bitimlarni moliyalashtiring yoki atomik DvP va Bay' ad-Dayn nominal qoidasi bilan veksellarni o‘tkazing.",
+      "learnMoreLabel": "Bozorlarni ko‘rish",
       "exploreLabel": "Bozorni koʻrib chiqish"
     }
   },
   "marketplace": {
     "seo": {
-      "title": "Shake Bozorlari | TON va Base’da Savdoli NFT Qarz Veksellari va P2P Eskrou",
-      "description": "TON, USDT, USDC va ETH’da belgilangan oylik daromad olish uchun TON va Base’dagi savdoli NFT garovli qarz majburiyatnomalarini ko‘rib chiqing yoki smart-kontrakt eskrou bilan P2P tovar va xizmatlar savdosini qiling."
+      "title": "Shake Bozorlari | 0% Murobaha Bo‘lib To‘lash, Qarz Veksellari va P2P Eskrou",
+      "description": "TON va Base’da 0% foizli Raqamli Murobaha eʼlonlari, savdosi mumkin NFT qarz veksellari va Qarz-i Hasan + Rahn yoki smart-kontrakt eskrou bilan P2P savdoni ko‘ring."
     },
     "pageHeader": {
       "title": "Shake Bozorlari",
-      "subtitle": "NFT Qarz Majburiyatnomalari bozorlari va to‘g‘ridan-to‘g‘ri P2P tovar va xizmatlar orasidan tanlang.",
+      "subtitle": "Shake ilovasiga mos uch bozor bo‘limi: 0% Bo‘lib to‘lash (Murobaha), Moliyalashtirish va Veksellar, hamda P2P Bozor.",
       "tablistLabel": "Shake bozor toifalari"
     },
     "tabs": {
-      "debtNotes": "NFT Qarz Bozorlari",
+      "murabaha": "0% Bo‘lib to‘lash (Murobaha)",
+      "debtNotes": "Moliyalashtirish va Veksellar",
       "p2p": "P2P Bozor"
     },
     "p2pPlatformNote": {
-      "text": "To‘g‘ridan-to‘g‘ri tovarlar, xizmatlar va tasdiqlangan Egalik NFT’lari uchun 2-of-3 hakamlikka ega foizsiz, saqlashsiz smart-kontrakt eskroui Web, Telegram, iOS va Android’da mavjud. NFT Qarz Majburiyatnomalari orqali moliyalashtirmoqchimisiz?",
-      "switchToDebtNotesCta": "NFT Qarz Majburiyatnomalari bozorlarini ko‘rish"
+      "text": "Bevosita tovarlar, xizmatlar va tasdiqlangan Egalik NFT’lari uchun 2/3 hakamlikka ega foizsiz, saqlashsiz smart-kontrakt eskrou Web, Telegram, iOS va Android’da mavjud. 0% bo‘lib to‘lash yoki qarz veksellarini qidiryapsizmi?",
+      "switchToDebtNotesCta": "Moliyalashtirish va Veksellar",
+      "switchToMurabahaCta": "0% Bo‘lib to‘lash (Murobaha)"
     },
     "debtNotes": {
       "hero": {
-        "badge": "NFT Qarz Majburiyatnomalari Bozorlari",
-        "headline": "O‘tkaziladigan Qarz Majburiyatnomalarini sotib olib, NFT garovli qarzni moliyalashtiring",
-        "description": "Base va TON tarmoqlaridagi ochiq NFT garovli qarz majburiyatnomalarini — jumladan, ixtiyoriy 0% foizli va 0% kechikish jarimali Shariat rejimi e’lonlarini — ko‘rib chiqing; barchasi tasdiqlangan Egalik NFT’lari va saqlashsiz hisob-kitoblar bilan himoyalangan.",
+        "badge": "Moliyalashtirish va Qarz Veksellari Bozori",
+        "headline": "Garovli bitimlarni moliyalashtiring yoki o‘tkaziluvchi Veksellarni oling",
+        "description": "Base va TON’dagi ochiq so‘rovlar va ikkilamchi veksellarni ko‘ring — jumladan qatʼiy foizli anʼanaviy veksellar hamda qatʼiy maʼmuriy to‘lov va xayriya Gʻaromasiga ega 0% Qarz-i Hasan + Rahn so‘rovlari.",
         "webAppCta": "Qarz Bozorlarini Ochish (Web)",
         "telegramAppCta": "Telegram Mini App’da Ochish"
       },
       "distinction": {
         "badge": "Muhim Farq",
         "title": "Qarz majburiyatnomasini sotib olish buyumni to‘g‘ridan-to‘g‘ri sotib olish EMAS",
-        "body": "Qarz majburiyatnomasini sotib olganingizda yoki moliyalashtirganingizda, siz garov NFT bilan ta’minlangan qarz to‘lovlarini (asosiy qarz va foizlar) olish huquqini qo‘lga kiritasiz — garovga bo‘lgan huquq faqat qarz oluvchi to‘lovni bajarmaganda yuzaga keladi. Tovar yoki xizmatlarni to‘g‘ridan-to‘g‘ri sotib olish uchun P2P Bozordan foydalaning.",
+        "body": "Qarz Vekselini sotib olganingizda yoki moliyalashtirganingizda garov NFT (yoki Rahn) bilan taʼminlangan to‘lovlarni olish huquqini qo‘lga kiritasiz. Buyumni 0% bo‘lib to‘lashga olish uchun Murobaha bo‘limidan, bevosita xarid uchun P2P Bozordan foydalaning.",
         "switchToP2pCta": "P2P Bozorga o‘tish"
       },
       "availability": {
         "badge": "Platforma Mavjudligi",
-        "title": "Faqat Web va Telegram Mini App’da mavjud",
-        "description": "NFT Qarz Majburiyatnomalari bozorlari faqat Shake Web ilovasi va Telegram Mini App’da ishlaydi. Ular iOS yoki Android ilovalarida mavjud emas."
+        "title": "Veb, Telegram va Farcaster’da mavjud",
+        "description": "NFT Qarz Veksellari bozorlari Shake Veb-ilovasi, Telegram Mini App va Farcaster’da mavjud. Ular iOS yoki Android mobil ilovalarida mavjud emas."
       },
       "benefits": [
         {
@@ -244,17 +304,17 @@
       "openData": {
         "badge": "Ommaviy Bozor Snapshot",
         "title": "Ochiq Qarz Majburiyatnomalari va So‘rovlar (Bozor Snapshot JSON)",
-        "description": "Barcha hozirda ochiq NFT Qarz Majburiyatnomasi imkoniyatlarini o‘z ichiga olgan yagona ommaviy, autentifikatsiyasiz bozor snapshot JSON faylini yuklab oling.",
+        "description": "Barcha ochiq imkoniyatlarning autentifikatsiyasiz yagona ommaviy JSON tasvirini yuklab oling — unda financing_mode (\"conventional_loan\", \"qard_hasan\" yoki \"murabaha\") va is_interest_free maydonlari mavjud.",
         "downloadLabel": "Bozor Snapshot JSON yuklab olish"
       },
       "verifiedContracts": {
         "badge": "Tasdiqlangan Mainnet Hisob-Kitobi",
-        "summary": "Barcha kredit berish, to‘lovlar, bartaraf etish muddatlari va ikkilamchi DvP bitimlari to‘g‘ridan-to‘g‘ri Base Mainnet (Sourcify’da tasdiqlangan) va TON Mainnet’da bajariladi.",
+        "summary": "Barcha kreditlar, Qarz-i Hasan + Rahn bitimlari, bartaraf muddatlari va DvP / nominal almashinuvlar Base Mainnet v2 (Sourcify) va TON Mainnet v2 da bajariladi.",
         "viewAllLabel": "Barcha Tasdiqlangan Kontraktlar"
       },
       "trust": {
         "title": "NFT Qarz Majburiyatnomalarini ko‘rishga tayyormisiz?",
-        "description": "NFT Qarz Majburiyatnomalari bozorlariga brauzeringizdan yoki Telegram ichidan to‘g‘ridan-to‘g‘ri kiring. iOS yoki Android ilovalarida mavjud emas.",
+        "description": "NFT Qarz Veksellari bozorlariga brauzeringizdan, Telegram ichidan yoki Farcaster’dan kiring. iOS va Android ilovalarida mavjud emas.",
         "nftCtaLabel": "Egalik NFT’lari haqida bilib oling"
       }
     },
@@ -317,7 +377,63 @@
       "title": "Xavfsizroq tranzaksiya usuli bilan topish",
       "description": "Marketplace xaridorlar va sotuvchilarga bir-birini topishga yordam beradi. Telegram kanalida takliflarni topish yoki @ShakeDefiBot orqali tashqi eʼlonlarni yuklashdan qatʼi nazar, Shake ikkala tomonga 2-of-3 hakamlikka ega shaffof, foizsiz va saqlashsiz smart-kontrakt eskrou himoyasini beradi."
     },
-    "howItWorksLabel": "Shake qanday ishlaydi"
+    "howItWorksLabel": "Shake qanday ishlaydi",
+    "murabaha": {
+      "hero": {
+        "badge": "Raqamli Murobaha • 0% Foizli Bo‘lib To‘lash",
+        "headline": "Tasdiqlangan aktivlarni 0% foizli qatʼiy bo‘lib to‘lashga xarid qiling",
+        "description": "Sotuvchilar tasdiqlangan Egalik NFT’larini joylaydi, xaridorlar 0% tannarx + ustama bo‘lib to‘lashga qo‘shiladi, moliyachilar esa zanjirda bevosita sotuvchiga to‘laydi — Bay' al-Inasiz va murakkab foizsiz.",
+        "webAppCta": "Bozorni ochish (Veb-ilova)",
+        "telegramAppCta": "Telegram Mini App’da ochish",
+        "shariahGuideCta": "Shariat rejimi qanday ishlaydi"
+      },
+      "distinction": {
+        "badge": "Naqd qarz emas, haqiqiy savdo",
+        "title": "Rahn garovli to‘g‘ridan-to‘g‘ri 3 tomonlama savdo",
+        "body": "O‘zingizdagi buyum evaziga naqd qarz olishdan farqli ravishda, Raqamli Murobaha zanjirda spot narxni to‘g‘ridan-to‘g‘ri oluvchi uchinchi tomon sotuvchini talab qiladi. Egalik NFT’si to‘lovlar tugaguncha Rahn sifatida qulflanadi.",
+        "termsCta": "Murobaha v1 asosiy shartlarini o‘qish"
+      },
+      "availabilityBody": "0% bo‘lib to‘lash Murobaha bozorlari va moliyalashtirish doskalari Shake Veb-ilovasi, Telegram Mini App va Farcaster’da mavjud (iOS yoki Android ilovalarida emas).",
+      "stagesHeading": "Sotuvchi Eʼlonidan Faol Vekselgacha 3 Bosqich",
+      "stagesDescription": "Shake ilovasidagi Bozor → Sotuvda, Bitimlarni moliyalashtirish va Veksellar jarayonini aks ettiradi.",
+      "stages": [
+        {
+          "title": "1. Sotuvda (Sotuvchi joylaydi)",
+          "description": "Sotuvchi tasdiqlangan Egalik NFT’sini naqd narx bilan joylaydi va ochiq doskaga yoki 3 so‘zli QR taklifi orqali ulashadi."
+        },
+        {
+          "title": "2. Bitimlarni moliyalashtirish (Xaridor va Moliyachi)",
+          "description": "Xaridor 0% bo‘lib to‘lashni tanlaydi; moliyachi qatʼiy ustama va jadval taklif qiladi; uchala tomon 2-qatlam PDFni imzolaydi."
+        },
+        {
+          "title": "3. Faol Murobaha Vekseli",
+          "description": "Moliyachi zanjirda sotuvchiga to‘laydi, NFT Rahn bo‘lib qulflanadi va xaridor 0% qatʼiy to‘lovlarni to‘laydi (Ibro yoki 0% komissiyali nominal o‘tkazma bilan)."
+        }
+      ],
+      "roles": [
+        {
+          "title": "Sotuvchilar uchun",
+          "description": "Moliyachi xaridor xaridini moliyalashtirganda darhol zanjirda spot kripto to‘lovini (0.5% savdo komissiyasidan tashqari) oling."
+        },
+        {
+          "title": "Xaridorlar uchun",
+          "description": "Tasdiqlangan buyumlarni ochiq costPrice + qatʼiy ustama bilan 0% foizda, murakkab jarimasiz va ≥21 kunlik bartaraf himoyasi bilan sotib oling."
+        },
+        {
+          "title": "Moliyachilar uchun",
+          "description": "Haqiqiy aktiv savdolarini belgilangan ustama, ixtiyoriy Ibro chegirmasi va 0% komissiyali nominal ikkilamchi likvidlik bilan moliyalashtiring."
+        }
+      ],
+      "verifiedContracts": {
+        "badge": "Tasdiqlangan Mainnet Murobaha Kontraktlari",
+        "summary": "Barcha Raqamli Murobaha savdolari to‘g‘ridan-to‘g‘ri ShakeMurabahaVault (Base Mainnet, Sourcify) va ShakeMurabahaCollectionTON (TON Mainnet) da bajariladi.",
+        "shariahLinkLabel": "To‘liq Shariat arxitekturasi"
+      },
+      "cta": {
+        "title": "0% Murobaha bo‘lib to‘lashni ko‘rishga tayyormisiz?",
+        "description": "Shake Veb-ilovasi yoki Telegram Mini App’da Sotuvda va Bitimlarni moliyalashtirish eʼlonlarini ko‘ring."
+      }
+    }
   },
   "howItWorks": {
     "seo": {
@@ -326,16 +442,18 @@
     },
     "pageHeader": {
       "title": "Shake Qanday Ishlaydi",
-      "subtitle": "Shake DeFi’dan foydalanishning ikki yo‘li: savdosi mumkin bo‘lgan NFT garovli Qarz Veksellari va smart-kontrakt to‘lov eskroui.",
+      "subtitle": "Shake DeFi’dan foydalanishning uch yo‘li: Savdosi mumkin Qarz Veksellari, Shariat Moliyasi (Murobaha va Qarz-i Hasan + Rahn) va Smart Eskrou.",
       "tablistLabel": "Shake mahsulot qo‘llanmalari"
     },
     "tabs": {
-      "debtNotes": "Qarz Veksellari",
+      "debtNotes": "Savdosi mumkin Veksellar",
+      "shariah": "Shariat moliyasi",
       "escrow": "Smart Eskrou"
     },
     "escrowTabNote": {
-      "text": "Tovar va xizmatlar uchun to‘g‘ridan-to‘g‘ri smart-kontrakt eskroui Web, Telegram, iOS va Android’da mavjud. NFT garovli Qarz Veksellari qanday ishlashini bilmoqchimisiz?",
-      "switchToDebtNotesCta": "Qarz Veksellarini ko‘rish"
+      "text": "Bevosita tovarlar va xizmatlar uchun smart-kontrakt eskrou Web, Telegram, iOS va Android’da mavjud. Moliyalashtirish qo‘llanmalarini ko‘rmoqchimisiz?",
+      "switchToShariahCta": "Shariat moliyasini ko‘rish",
+      "switchToDebtNotesCta": "Qarz veksellarini ko‘rish"
     },
     "debtNotes": {
       "hero": {
@@ -354,8 +472,8 @@
       },
       "availability": {
         "badge": "Platforma Mavjudligi",
-        "title": "Faqat Web va Telegram Mini App’da",
-        "description": "Savdosi mumkin Qarz Veksellari faqat Shake Web ilovasi va Telegram Mini App’da mavjud. Ular iOS yoki Android mobil ilovalarida mavjud emas."
+        "title": "Faqat Veb, Telegram va Farcaster",
+        "description": "Savdosi mumkin Qarz Veksellari Shake Veb-ilovasi, Telegram Mini App va Farcaster’da mavjud. Ular iOS yoki Android mobil ilovalarida mavjud emas."
       },
       "stepsHeading": "Tasdiqlangan aktivdan savdosi mumkin Qarz Vekseligacha 4 qadamda",
       "stepsDescription": "Ethereum Base va TON tarmoqlaridagi kafil bo‘lmagan smart-kontraktlar har bir to‘lov, o‘tkazma va garov qoidasini avtomatik bajaradi.",
@@ -417,7 +535,7 @@
       "verifiedContractsCta": "Tasdiqlangan Mainnet Kontraktlarini Ko‘rish",
       "cta": {
         "header": "Savdosi Mumkin Qarz Veksellarini ko‘rishga tayyormisiz?",
-        "subhead": "Shake Web ilovasida yoki Telegram Mini App’da ochiq imkoniyatlar, tasdiqlangan Egalik NFT hujjatlari va to‘lov jadvallarini ko‘rib chiqing. iOS yoki Android ilovalarida mavjud emas.",
+        "subhead": "Ochiq imkoniyatlar, tasdiqlangan Egalik NFT hujjatlari va to‘lov jadvallarini Shake Veb-ilovasi, Telegram Mini App yoki Farcaster’da ko‘ring. iOS va Android ilovalarida mavjud emas.",
         "browseMarketsButton": "NFT Qarz Bozorlarini Ko‘rish",
         "webAppButton": "Web Ilovani Ochish",
         "telegramButton": "Telegram Mini App’da Ochish"
@@ -455,6 +573,73 @@
       "timedBody": "Mablagʻni saqlash muddatini kelishing. Nizo yuzaga kelsa, Shake DeFi hakam vazifasini bajaradi.",
       "quorumTitle": "3 tadan 2 tasdiqli eskrou",
       "quorumBody": "Hakamingizni oʻzingiz tanlang. Hakam xaridor va sotuvchi oʻrtasidagi nizoda hal qiluvchi qarorni beradi va tranzaksiya summasining 0.5% miqdorida komissiya oladi."
+    },
+    "shariah": {
+      "hero": {
+        "badge": "Shariat rejimi • Raqamli Murobaha va Qarz-i Hasan + Rahn",
+        "headline": "Shake’da Shariatga Mos Moliyalashtirish Qanday Ishlaydi",
+        "description": "Shake Veb-ilovasi yoki Telegram Mini App’da Shariat rejimini yoqib, 3 tomonlama Raqamli Murobaha bo‘lib to‘lash yoki 0% foizli Qarz-i Hasan + Rahn moliyalashtirishidan foydalaning — ribosiz va xayriya Gʻaromasi bilan.",
+        "fullGuideCta": "To‘liq Shariat Arxitekturasini Ochish",
+        "marketCta": "0% Bo‘lib to‘lash (Murobaha)"
+      },
+      "murabahaHeading": "4 Qadamda Raqamli Murobaha",
+      "murabahaSubhead": "Uchinchi tomon sotuvchiga to‘g‘ridan-to‘g‘ri to‘lovli 3 tomonlama tannarx + ustama savdosi.",
+      "murabahaSteps": [
+        {
+          "title": "Sotuvchi tasdiqlangan Egalik NFT’sini joylaydi",
+          "description": "Spot narxni belgilab, Bozor → Sotuvda bo‘limiga chiqaradi yoki xaridorga 3 so‘zli QR havola yuboradi."
+        },
+        {
+          "title": "Xaridor qo‘shiladi va Moliyachi ustama taklif qiladi",
+          "description": "Xaridor 0% bo‘lib to‘lashni tanlaydi, moliyachi esa qatʼiy ochiq ustama va to‘lov jadvalini taklif etadi."
+        },
+        {
+          "title": "3 tomonlama PDF va post-kvant imzolash",
+          "description": "Sotuvchi, Xaridor va Tasdiqlovchi deterministik Murobaha PDFni (SHA-512 + ML-DSA-87 post-kvant tasdig‘i bilan) imzolaydi."
+        },
+        {
+          "title": "Sotuvchiga to‘lov va Rahn ostida bo‘lib to‘lash",
+          "description": "Moliyachi zanjirda sotuvchiga to‘laydi (0.5% savdo komissiyasidan tashqari), NFT Rahn bo‘lib qulflanadi va xaridor 0% qatʼiy to‘lovlarni to‘laydi."
+        }
+      ],
+      "qardHeading": "3 Qadamda Qarz-i Hasan + Rahn",
+      "qardSubhead": "O‘zingizdagi Egalik NFT’si evaziga haqiqiy 0% foizli moliyalashtirish.",
+      "qardSteps": [
+        {
+          "title": "0% Qarz-i Hasan so‘rovini yarating",
+          "description": "Shariat rejimi yoqilgan holda Egalik NFT’ngizni shaffof qatʼiy maʼmuriy to‘lov bilan 0.00% yillik foizda taklif qiling."
+        },
+        {
+          "title": "Rahnni qulflang va mablag‘ oling",
+          "description": "0% taklifni (ruxsat etilgan xayriya Gʻaromasi bilan) qabul qiling, NFTni v2 omborida Rahn sifatida qulflang va mablag‘ni oling."
+        },
+        {
+          "title": "Asosiy qarzni yoping va NFTni qaytarib oling",
+          "description": "Foizsiz va ≥21 kunlik bartaraf himoyasi bilan qarzni to‘lang, so‘ng Egalik NFT’ngizni hamyoningizga qaytarib oling."
+        }
+      ],
+      "safeguards": [
+        {
+          "title": "Bay' al-Ina taqiqlangan",
+          "description": "Murobaha kontraktlari zanjirda alohida uchinchi tomon sotuvchi hamyonini qatʼiy talab qiladi."
+        },
+        {
+          "title": "Gʻaroma 100% xayriyaga ketadi",
+          "description": "Kechikish to‘lovlari faqat ruxsat etilgan xayriya hamyonlariga o‘tadi — biznes hamyonlari bloklangan."
+        },
+        {
+          "title": "Bay' ad-Dayn nominal o‘tkazma (0% komissiya)",
+          "description": "Murobaha va Qarz-i Hasan veksellari faqat bir xil valyutada aniq qolgan qoldiq narxida o‘tkaziladi."
+        },
+        {
+          "title": "Ixtiyoriy Ibro chegirmasi",
+          "description": "Veksel egasi muddatidan oldin to‘langanda grantIbraRebate orqali ixtiyoriy chegirma bera oladi."
+        }
+      ],
+      "cta": {
+        "header": "Shake’da Shariat rejimini sinab ko‘ring",
+        "subhead": "Taqqoslash jadvali, tasdiqlangan xayriya hamyonlari va o‘zgarmas 1-qatlam huquqiy shartlarini ko‘ring."
+      }
     }
   },
   "getPaid": {
@@ -545,7 +730,15 @@
         "url": "/"
       },
       {
-        "label": "NFT",
+        "label": "Shariat moliyasi",
+        "url": "/shariah"
+      },
+      {
+        "label": "Bozorlar",
+        "url": "/marketplace"
+      },
+      {
+        "label": "Aktivlar",
         "url": "/nft"
       },
       {
@@ -553,30 +746,24 @@
         "url": "/how-it-works"
       },
       {
-        "label": "Bozor",
-        "url": "/marketplace"
+        "label": "Xavfsiz to‘lovlar",
+        "url": "/secure-payments"
       },
       {
         "label": "Elektron tijorat",
         "url": "/e-commerce"
       },
       {
-        "label": "Toʻlov oling",
-        "url": "/get-paid"
-      },
-      {
-        "label": "Toʻlovlarni yuboring",
-        "url": "/send-payments"
-      },
-      {
-        "label": "Oq kitob",
+        "label": "Oq qog‘oz",
         "url": "/assets/shake_defi_whitepaper_v2-3.pdf"
       }
     ],
     "button": "Hozir mavjud",
     "contactLabel": "Biz bilan bogʻlaning",
     "contactEmail": "matt@shakedefi.com",
-    "copyright": "© 2026 Shake Defi, Inc."
+    "copyright": "© 2026 Shake Defi, Inc.",
+    "murabahaTermsLabel": "Murobaha shartlari",
+    "qardHasanTermsLabel": "Qarz-i Hasan shartlari"
   },
   "privacyPolicy": {
     "heading": "Maxfiylik siyosati",
@@ -626,11 +813,11 @@
       },
       {
         "question": "Qanday boshlasam boʻladi?",
-        "answer": "Bir nechta platformalarda ish boshlashingiz mumkin:\n- **Veb-ilova**: Savdosi mumkin Qarz Veksellari, Egalik NFT’lari, Smart Eskrou, Coinbase oʻrnatilgan hamyoni va Base’da fiat onramp/offramp uchun istalgan kompyuter yoki mobil brauzerda [Shake Veb-ilovasini](https://app.shakedefi.com) oching.\n- **Telegram**: Savdosi mumkin Qarz Veksellari, eskrou bitimlari, TON/USDT to‘lovlari, shuningdek Coinbase Base hamyoni va fiat onramp/offramp uchun [@ShakeDefiBot](https://t.me/ShakeDefiBot) bilan suhbatlashing yoki [Telegram Mini App](https://t.me/ShakeDefiBot/app)’ni oching.\n- **iOS va Android**: Smart Eskrou, Egalik NFT’lari, Coinbase oʻrnatilgan hamyoni va fiat onramp/offramp uchun [mobil ilovani yuklab oling](https://shakedefi.com).\n- **Farcaster**: [Farcaster'dagi Shake mini-ilovasini](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) oching va oʻrnatilgan Base ETH hamyoningiz orqali tranzaksiyalarni bajaring."
+        "answer": "Bir nechta platformada boshlashingiz mumkin:\n- **Veb-ilova**: Savdosi mumkin Qarz Veksellari, Shariat rejimi (Raqamli Murobaha va Qarz-i Hasan + Rahn), Egalik NFT’lari, Smart-Kontrakt Eskrou, Coinbase Embedded Wallet va Base tarmog‘ida fiat onramp/offramp uchun [Shake Veb-ilovasini](https://app.shakedefi.com) oching.\n- **Telegram**: Qarz veksellari, Raqamli Murobaha, Qarz-i Hasan + Rahn, eskrou bitimlari, TON/USDT hamyon to‘lovlari va Coinbase Base hamyoni uchun [@ShakeDefiBot](https://t.me/ShakeDefiBot) yoki [Telegram Mini App](https://t.me/ShakeDefiBot/app)dan foydalaning.\n- **Farcaster**: Base ETH hamyoningiz bilan to‘liq moliyalashtirish (Qarz Veksellari, Raqamli Murobaha va Qarz-i Hasan + Rahn), Egalik NFT’lari va Smart Eskrou uchun [Farcaster’dagi Shake mini-ilovasini](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) oching.\n- **iOS va Android**: Smart-Kontrakt Eskrou, Egalik NFT’lari va fiat onramp/offramp uchun [mobil ilovani yuklab oling](https://shakedefi.com)."
       },
       {
         "question": "Shake DeFi qaysi platformalar va hamyonlarni qoʻllab-quvvatlaydi?",
-        "answer": "Shake DeFi Veb-ilova, Telegram, iOS, Android va Farcaster’da mavjud boʻlib, quyidagilarni qoʻllab-quvvatlaydi:\n- **Veb-ilova va Telegram Mini App** (MetaMask, Coinbase oʻrnatilgan hamyoni, Telegram hamyoni, Tonkeeper): Base va TON’dagi Savdosi mumkin NFT Qarz Veksellari, Egalik NFT’lari, Smart Eskrou va Base’da Coinbase fiat onramp/offramp xizmatlariga to‘liq kirish.\n- **Coinbase oʻrnatilgan hamyoni** (iOS va Android): Smart Eskrou, Egalik NFT’lari, fiat onramp/offramp va Rubic valyuta almashtirish (Qarz Veksellari iOS va Android’da mavjud emas).\n- **Oʻrnatilgan ETH hamyoni** (Farcaster): Farcaster mijozingiz orqali toʻgʻridan-toʻgʻri Ethereum Base tarmogʻida tranzaksiyalarni bajarish."
+        "answer": "Shake DeFi Veb-ilova, Telegram, Farcaster, iOS va Android’da mavjud:\n- **Veb-ilova, Telegram Mini App va Farcaster** (MetaMask, Coinbase Embedded Wallet, Telegram Wallet, Tonkeeper, Base Native ETH Wallet): Anʼanaviy Qarz Veksellari, Shariat rejimi (Raqamli Murobaha va Qarz-i Hasan + Rahn), Egalik NFT’lari, Smart Eskrou va Base’da Coinbase fiat onramp/offrampga to‘liq kirish.\n- **Coinbase Embedded Wallet** (iOS va Android): Smart-Kontrakt Eskrou, Egalik NFT’lari, fiat onramp/offramp va Rubic valyuta almashinuvi (Moliyalashtirish bozorlari iOS va Android’da mavjud emas)."
       },
       {
         "question": "Post to Marketplace nima?",
@@ -775,13 +962,67 @@
       {
         "question": "3 ta kalit so'zli aktiv havolasi kodi nima?",
         "answer": "Shake-da zarb qilingan har bir jismoniy aktivga blokcheynda doimiy raqamli aktiv havolasi beriladi. Shake backend-i har bir doimiy havolani eslab qolish oson bo'lgan uchta kalit so'zga aylantiradi (masalan: *falcon • summit • ember*). Bu xaridorlar, sotuvchilar va hakamlar uchun ma'lum bir buyumni va unga tegishli aqlli shartnoma hujjatini tekshirish va qidirishni osonlashtiradi."
+      },
+      {
+        "question": "Shake DeFi rasmiy Shariat sertifikatiga egami?",
+        "answer": "Yo‘q — mustaqil Shariat maslahat kengashi tekshiruvidan o‘tmaguncha rasmiy sertifikat daʼvo qilmaymiz. Buning o‘rniga Shake Shariat rejimini **AAOIFI standartlariga mos, 0% ribosiz va Murobahaga tayyor arxitektura** sifatida ochiq taqdim etadi. Base va TON’dagi har bir smart-kontrakt, xayriya hamyoni hamda o‘zgarmas [Murobaha v1](/legal/nft-murabaha/shake-nft-murabaha-v1/en/) va [Qarz-i Hasan v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) shartlari [Shariat moliyasi sahifasida](/shariah) ochiq ko‘rsatilgan."
+      },
+      {
+        "question": "Raqamli Murobaha naqd qarzdan nimasi bilan farq qiladi (va nega Bay' al-Ina taqiqlangan)?",
+        "answer": "AAOIFI Shariat qoidalariga ko‘ra, qarz oluvchidan buyumni sotib olib, darhol o‘sha kishiga bo‘lib to‘lashga qayta sotish *Bay' al-Ina* (yashirin foiz) hisoblanadi va taqiqlanadi. Shake Shariat rejimida **Raqamli Murobaha** zanjirda haqiqiy 3 tomonlama savdoni majburiy qiladi: uchinchi tomon **Sotuvchi** tasdiqlangan Egalik NFT’sini joylaydi, **Xaridor** 0% bo‘lib to‘lashga qo‘shiladi va **Moliyachi** xaridorga `costPrice + fixedProfitMarkup` narxida sotishdan oldin Sotuvchining spot `costPrice` summasini bevosita zanjirda to‘laydi (`seller != buyer && seller != financier`). Agar buyum allaqachon sizniki bo‘lsa, **Qarz-i Hasan + Rahn** (0% foiz) dan foydalaning."
+      },
+      {
+        "question": "Qarz-i Hasan + Rahn nima va v2 to‘lovlari Shariatga qanday mos keladi?",
+        "answer": "Shake Shariat rejimidagi **Qarz-i Hasan + Rahn** — tasdiqlangan Egalik NFT’ngizni *Rahn* (garov) sifatida qulflab olinadigan 0.00% yillik foizli kredit (`periodicRateBps == 0` kontraktda majburiy). AAOIFI qoidalariga ko‘ra qarz summasidan foizli komissiya olish *Ribo* sanalgani uchun, Shake’ning v2 Base va TON kontraktlari faqat haqiqiy xarajatlarni qoplovchi qatʼiy maʼmuriy to‘lov oladi."
+      },
+      {
+        "question": "Shariat rejimida kechikish jarimalari (Gʻaroma) qayerga yuboriladi?",
+        "answer": "Shariat rejimida (ham Raqamli Murobaha, ham Qarz-i Hasan + Rahnda) kechikish to‘lovlari (*Gʻaroma*) moliyachi, veksel egasi yoki Shake uchun hech qachon foyda keltirmaydi. Smart-kontraktlar 100% mablag‘ni zanjirda faqat ruxsat etilgan ajratilgan xayriya hamyoniga yuboradi (biznes hamyonlari kontrakt kodida bloklangan) va u har oy Autism Speaks Inc. (EIN 20-2329938) tashkilotiga o‘tkaziladi."
+      },
+      {
+        "question": "Nega Murobaha va Qarz-i Hasan veksellari ikkilamchi bozorda faqat nominal narxda (Bay' ad-Dayn) sotiladi?",
+        "answer": "AAOIFI Shariat qoidalariga ko‘ra, to‘lanmagan Murobaha yoki Qarz-i Hasan qarzi pul qarzi (*Dayn*) bo‘lib, naqd pulga chegirma yoki ustama bilan sotilishi mumkin emas. Shariat rejimida `DebtNoteDirectExchangeV2` (Base) va `DebtNoteDirectExchangeTON` (TON) zanjirda *Bay' ad-Dayn* qoidasini bajaradi: so‘ralgan narx bir xil valyutada aniq qolgan qoldiqqa qulflanadi va **0% birja komissiyasi** olinadi."
+      },
+      {
+        "question": "Raqamli Murobahada Ibro chegirmasi nima?",
+        "answer": "Shariat rejimida xaridor qolgan Murobaha qarzini istalgan vaqtda muddatidan oldin yopishi mumkin, joriy veksel egasi esa `grantIbraRebate` orqali zanjirda ixtiyoriy **Ibro** (muddatidan oldingi to‘lov chegirmasi) berib, qolgan balansni kamaytirishi mumkin (oldindan shart qilib qo‘yilmagan holda)."
+      },
+      {
+        "question": "Shariat rejimidagi 3 qatlamli huquqiy arxiv va ML-DSA-87 post-kvant PDF tasdig‘i nima?",
+        "answer": "Shariat rejimidagi har bir Raqamli Murobaha bitimi 3 ta tasdiq qatlamini bog‘laydi: (1) shakedefi.com da joylashtirilgan o‘zgarmas 1-qatlam asosiy shartlari, (2) Sotuvchi, Xaridor va Tasdiqlovchi hamyon imzolari bilan (Base’da EIP-712 yoki Tonkeeper `signData`) imzolangan deterministik 2-qatlam PDF va (3) SHA-512 dayjesti + `.attestation.json` fayli sifatida yuklab olinadigan **FIPS 204 ML-DSA-87** (va Ed25519) post-kvant kriptografik tasdig‘i."
       }
     ],
     "cta": {
       "header": "Izlagan javobingizni\ntopa olmadingizmi?",
       "subhead": "Shake jamoasi sizda paydo boʻlishi mumkin boʻlgan har qanday savolga yordam berish uchun shu yerda.",
       "button": "Jamoa bilan bogʻlaning"
-    }
+    },
+    "quickFilters": [
+      {
+        "label": "Barchasi",
+        "query": ""
+      },
+      {
+        "label": "Shariat va Murobaha",
+        "query": "Shariat"
+      },
+      {
+        "label": "NFT va Aktivlar",
+        "query": "NFT"
+      },
+      {
+        "label": "Eskrou va Himoya",
+        "query": "eskrou"
+      },
+      {
+        "label": "Bozor",
+        "query": "Bozor"
+      },
+      {
+        "label": "To‘lov va almashuv",
+        "query": "komissiya"
+      }
+    ]
   },
   "ecommerce": {
     "title": "Kripto qabul qilishni boshlang",
@@ -1086,8 +1327,8 @@
   },
   "nft": {
     "seo": {
-      "title": "Jismoniy aktivlar va raqamli NFTlar | Shake DeFi",
-      "description": "Base va TON-da 0.1% to'g'ridan-to'g'ri hamyon tasdiqlagan sotuvlar bilan haqiqiy jismoniy aktivlar yoki raqamli tasvirlar uchun NFTlarni yarating, tekshiring va soting."
+      "title": "Aktivlar: Jismoniy va Raqamli Egalik NFT’lari | Shake DeFi",
+      "description": "Base va TON’da haqiqiy jismoniy aktivlar yoki raqamli tasvirlar uchun Egalik NFT’larini chiqaring, tasdiqlang va soting — 0.1% bevosita savdo, 0% Murobaha bo‘lib to‘lash yoki Rahn garovi uchun."
     },
     "hero": {
       "chip": "Base (ERC-721) va TON tarmoqlari",
@@ -1287,6 +1528,383 @@
       "description": "Hamyoningizni ulang, egalik hujjatingizni imzolang va bir necha daqiqada Base yoki TON-da aktiv yoki raqamli tasviringizni chiqaring.",
       "cta": "Boshlash",
       "subtext": "iOS, Android, Telegram, Farcaster va Veb-brauzerda mavjud • Non-custodial"
+    },
+    "financingUtility": {
+      "badge": "Moliyalashtirish va Shariat Imkoniyatlari",
+      "headline": "0% Bo‘lib To‘lashga Soting yoki Rahn Garoviga Qo‘ying",
+      "subheadline": "Aktivlar bo‘limida yaratilgan har bir Egalik NFT’si Veb va Telegram’da ham anʼanaviy, ham Shariat rejimida ishlaydi.",
+      "murabaha": {
+        "badge": "Raqamli Murobaha",
+        "title": "Aktiv NFT’ngizni 0% bo‘lib to‘lashga soting",
+        "description": "Istalgan tasdiqlangan Egalik NFT’sini naqd narx bilan Bozor → Sotuvda bo‘limiga joylang. Moliyachi sizga zanjirda darhol to‘laydi, xaridor esa moliyachiga 0% foizli qatʼiy bo‘lib to‘lash orqali to‘laydi.",
+        "guideCta": "Raqamli Murobaha qanday ishlaydi",
+        "termsCta": "Murobaha v1 asosiy shartlari"
+      },
+      "rahn": {
+        "badge": "Qarz-i Hasan + Rahn va Veksellar",
+        "title": "Aktiv NFT’ngizni sotmasdan garovga qo‘ying",
+        "description": "Mulkingizni o‘z qo‘lingizda saqlagan holda Egalik NFT’sini 0% foizli Qarz-i Hasan (faqat qatʼiy maʼmuriy to‘lov) uchun Rahn sifatida yoki anʼanaviy qarz vekseli garovi sifatida qulflang.",
+        "guideCta": "Qarz-i Hasan + Rahnni ko‘rish",
+        "termsCta": "Qarz-i Hasan v1 shartlari"
+      }
+    }
+  },
+  "shariah": {
+    "seo": {
+      "title": "Shariat moliyasi: Raqamli Murobaha va Qarz-i Hasan + Rahn | Shake DeFi",
+      "description": "TON va Base’da AAOIFI standartlariga mos 0% Ribo moliyalashtiruvi: 3 tomonlama Raqamli Murobaha, Qarz-i Hasan + Rahn, xayriya Gʻaromasi, Bay ad-Dayn nominal o‘tkazmasi va ML-DSA-87 PDF."
+    },
+    "hero": {
+      "badge": "AAOIFI Standartlariga Mos Arxitektura • Mustaqil Shariat Tekshiruvi Kutilmoqda",
+      "headline": "0% Ribosiz Raqamli Murobaha va\nQarz-i Hasan + Rahn",
+      "subheadline": "Base va TON’dagi yangilanmaydigan smart-kontraktlar asosida: uchinchi tomon sotuvchiga to‘g‘ridan-to‘g‘ri to‘lov, 100% xayriyaga yo‘naltiriladigan Gʻaroma, Bay' ad-Dayn nominal o‘tkazmalari va post-kvant imzoli PDF shartnomalar.",
+      "murabahaMarketCta": "0% Bo‘lib to‘lash (Murobaha)",
+      "webAppCta": "Veb-ilovani ochish",
+      "telegramAppCta": "Telegram Mini App’ni ochish",
+      "honestyBadge": "Ochiq izoh",
+      "honestyTitle": "Hali rasmiy Shariat sertifikati olinmagan",
+      "honestyBody": "Shake DeFi’ning Shariat rejimi AAOIFI qoidalari asosida qurilgan (Bay' al-Ina taqiqlangan, foizsiz, faqat xayriya Gʻaromasi va faqat nominal Bay' ad-Dayn o‘tkazmalari). Mustaqil Shariat kengashi xulosasi olinmaguncha, biz buni halol tarzda \"Foizsiz va Murobahaga tayyor arxitektura\" sifatida taqdim etamiz — har bir kontrakt va huquqiy hujjat ochiq tekshiruv uchun joylangan.",
+      "availabilityBadge": "Platforma mavjudligi",
+      "availabilityTitle": "Veb-ilova, Telegram Mini App va Farcaster",
+      "availabilityBody": "Raqamli Murobaha va Qarz-i Hasan + Rahn moliyalashtiruvi Shake Veb-ilovasi, Telegram Mini App va Farcaster’da ishlaydi (iOS yoki Android ilovalarida mavjud emas)."
+    },
+    "comparison": {
+      "badge": "Yonma-yon taqqoslash",
+      "headline": "Moliyalashtirish va Eskrou Rejimlarini Taqqoslang",
+      "subhead": "Quyidagi har bir qoida Base va TON’dagi yangilanmaydigan smart-kontrakt kodida majburiy bajariladi.",
+      "caption": "Raqamli Murobaha, Qarz-i Hasan + Rahn, Anʼanaviy Qarz Veksellari va Smart Eskrou taqqoslamasi",
+      "headers": {
+        "feature": "Xususiyat",
+        "murabaha": "Raqamli Murobaha",
+        "qardHasan": "Qarz-i Hasan + Rahn",
+        "conventional": "Anʼanaviy Veksellar",
+        "escrow": "Smart Eskrou"
+      },
+      "rows": [
+        {
+          "feature": "Iqtisodiy tuzilma",
+          "murabaha": "3 tomonlama tannarx + ustama kechiktirilgan savdo (Sotuvchi → Moliyachi → Xaridor). Bay' al-Ina taqiqlangan.",
+          "qardHasan": "Foydalanuvchiga allaqachon tegishli Egalik NFT’sini Rahn garovi sifatida qo‘yib 0% qarz olish.",
+          "conventional": "Egalik NFT bilan taʼminlangan, 1–60 oylik amortizatsiyali kripto kredit.",
+          "escrow": "Tovar, xizmat va P2P savdo uchun saqlashsiz to‘lov xavfsiz qutisi."
+        },
+        {
+          "feature": "Foiz (Ribo)",
+          "murabaha": "0% yillik foiz. Qatʼiy narx = ochiq ko‘rsatilgan costPrice + fixedProfitMarkup.",
+          "qardHasan": "0% yillik foiz (kontraktda periodicRateBps == 0 qatʼiy tekshiriladi).",
+          "conventional": "Kredit taklifida kelishilgan qatʼiy yillik foiz stavkasi.",
+          "escrow": "0% foiz (faqat to‘lovni vaqtincha ushlab turish)."
+        },
+        {
+          "feature": "Platforma to‘lovi",
+          "murabaha": "Uchinchi tomon sotuvchining spot to‘lovidan ushlab qolinadigan 0.5% (50 bps) savdo komissiyasi.",
+          "qardHasan": "Faqat haqiqiy xarajatli qatʼiy maʼmuriy to‘lov (v2 kontraktlar foizli komissiyani bekor qilgan).",
+          "conventional": "Moliyalashtirilgan asosiy summadan 0.5% (50 bps) protokol to‘lovi.",
+          "escrow": "Muddatli eskrouda 0.1%; 2/3 hakamli eskrouda 1%."
+        },
+        {
+          "feature": "Kechikish qoidasi",
+          "murabaha": "Gʻaroma 100% zanjirda ruxsat etilgan xayriya manziliga o‘tadi; umumiy narx hech qachon oshmaydi.",
+          "qardHasan": "Gʻaroma 100% zanjirda ruxsat etilgan xayriya manziliga o‘tadi; qarz beruvchiga 0% foyda.",
+          "conventional": "Muddati o‘tgan to‘lovlarga kelishilgan kechikish jarimasi qo‘llanadi.",
+          "escrow": "Nizolarda Shake yoki tanlangan 2/3 hakam dalillarni ko‘rib chiqadi."
+        },
+        {
+          "feature": "Ikkilamchi bozor",
+          "murabaha": "Bay' ad-Dayn qoidasi: faqat aniq nominal qoldiq narxida o‘tkazish (0% birja komissiyasi).",
+          "qardHasan": "Bay' ad-Dayn qoidasi: faqat aniq nominal qoldiq narxida o‘tkazish (0% birja komissiyasi).",
+          "conventional": "Front-running himoyali atomik DvP birjada erkin bozor narxida savdo (0.1% komissiya).",
+          "escrow": "O‘tkazilmaydi (xaridor-sotuvchi bevosita hisob-kitobi)."
+        },
+        {
+          "feature": "Garov va himoya",
+          "murabaha": "NFT Rahn sifatida qulflanadi; ≥21 kunlik bartaraf muddati; muddatidan oldingi ixtiyoriy Ibro chegirmasi.",
+          "qardHasan": "NFT Rahn sifatida qulflanadi; ≥21 kunlik bartaraf muddati; $0 kamomad va ortiqcha qaytarish.",
+          "conventional": "NFT omborda; orakullarsiz, marja chaqiruvlarisiz, ≥21 kunlik bartaraf muddati.",
+          "escrow": "Imzolangan shartnoma bilan 0–180 kunlik ushlab turish muddati."
+        },
+        {
+          "feature": "Huquqiy shartlar",
+          "murabaha": "shake-nft-murabaha-v1 + 2-qatlam PDF + ML-DSA-87 post-kvant tasdiq.",
+          "qardHasan": "O‘zgarmas shake-nft-qard-hasan-v1 asosiy shartlari.",
+          "conventional": "O‘zgarmas shake-nft-collateral-loan-v1 asosiy shartlari.",
+          "escrow": "Ilovadagi imzolangan shartnoma + Foydalanish shartlari."
+        }
+      ]
+    },
+    "murabaha": {
+      "badge": "Halol bo‘lib to‘lash xaridi",
+      "headline": "Raqamli Murobaha Qanday Ishlaydi",
+      "description": "Haqiqiy 3 tomonlama tannarx + ustama savdosi. Sotuvchi tasdiqlangan Egalik NFT’sini joylaydi, xaridor 0% bo‘lib to‘lash uchun qo‘shiladi va moliyachi aktivni blokcheynda bevosita sotuvchidan sotib olib, xaridorga ochiq belgilangan ustama bilan sotadi.",
+      "antiInahBadge": "Bay' al-Ina yo‘q",
+      "antiInahTitle": "Uchinchi Tomon Sotuvchiga Zanjirda Bevosita To‘lov",
+      "antiInahBody": "Qarz oluvchiga allaqachon tegishli buyum evaziga naqd qarzni qayta sotib olish bitimiga (Bay' al-Ina) aylantirish AAOIFI qoidalariga ziddir. ShakeMurabahaVault va ShakeMurabahaCollectionTON alohida uchinchi tomon Sotuvchi hamyonini (seller != buyer va seller != financier) talab qiladi hamda spot costPrice summasini bevosita Sotuvchiga yuboradi.",
+      "steps": [
+        {
+          "title": "Sotuvchi Egalik NFT’sini joylaydi (Sotuvda)",
+          "description": "Do‘kon yoki sotuvchi tasdiqlangan Egalik NFT’sini naqd narx bilan Bozor → Sotuvda bo‘limiga yoki 3 so‘zli QR taklifi orqali joylaydi."
+        },
+        {
+          "title": "Xaridor 0% bo‘lib to‘lashga qo‘shiladi",
+          "description": "Xaridor aktiv hujjati va suratlarini ko‘rib Xaridor rolini oladi, shundan so‘ng bitim \"Bitimlarni moliyalashtirish\" bosqichiga o‘tadi."
+        },
+        {
+          "title": "Moliyachi ustama taklif qiladi va 3 tomon imzolaydi",
+          "description": "Moliyachi qatʼiy foyda ustamasi va to‘lov jadvalini yuboradi. Sotuvchi, Xaridor va Tasdiqlovchi Murobaha PDF shartnomasini ketma-ket imzolaydi."
+        },
+        {
+          "title": "Sotuvchiga to‘lov, Rahn qulfi va bo‘lib to‘lash",
+          "description": "Moliyachi sotuvchiga costPrice ni zanjirda to‘laydi (50 bps savdo komissiyasidan tashqari). NFT Rahn sifatida qulflanadi va xaridor 0% foizli qatʼiy to‘lovlarni amalga oshiradi (ixtiyoriy Ibro chegirmasi bilan)."
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Ochiq belgilangan Tannarx + Ustama",
+          "description": "costPrice + profitMarkup = deferredSalePrice oldindan belgilanadi. Kechikish bo‘lsa ham umumiy qarz hech qachon oshmaydi."
+        },
+        {
+          "title": "Ixtiyoriy Ibro Chegirmasi",
+          "description": "Xaridor istalgan vaqtda muddatidan oldin yopishi mumkin, veksel egasi esa grantIbraRebate orqali ixtiyoriy Ibro chegirmasini bera oladi."
+        },
+        {
+          "title": "Sotuvchi Tomonidan Savdo Komissiyasi",
+          "description": "Protokol komissiyasi (0.5% / 50 bps) uchinchi tomon sotuvchining to‘lovidan chegiriladi — hech qachon xaridorga foiz sifatida qo‘shilmaydi."
+        }
+      ],
+      "ctaMarket": "0% Bo‘lib to‘lash eʼlonlarini ko‘rish",
+      "ctaTerms": "Murobaha v1 shartlarini o‘qish"
+    },
+    "qardHasan": {
+      "badge": "0% Foizli Garov Moliyalashtiruvi",
+      "headline": "V2 Omborlarda Qarz-i Hasan + Rahn",
+      "description": "O‘zingizda mavjud tasdiqlangan Egalik NFT’si evaziga kripto mablag‘ kerakmi? Qarz-i Hasan + Rahn Egalik NFT’sini saqlashsiz omborda Rahn (garov) sifatida qulflab, 0.00% foizli moliyalashtirish beradi.",
+      "v2UpgradeTitle": "Nega V2 Foizli Berish Komissiyasini Bekor Qildi",
+      "v2UpgradeBody": "AAOIFI qoidalariga ko‘ra, Qarz-i Hasanda faqat haqiqiy xarajatlarni qoplovchi qatʼiy maʼmuriy to‘lovga ruxsat beriladi — qarz summasiga bog‘langan foiz komissiyasi Ribo hisoblanadi. Shake’ning Base va TON v2 kontraktlari foizli komissiyani shaffof qatʼiy maʼmuriy to‘lovga almashtirdi.",
+      "points": [
+        {
+          "title": "Kontraktda Majburiy 0.00% Foiz",
+          "description": "periodicRateBps zanjirda 0 ga qulflanadi. Har bir to‘lov 100% asosiy qarzni kamaytirishga ketadi."
+        },
+        {
+          "title": "Faqat Qatʼiy Maʼmuriy To‘lov",
+          "description": "Haqiqiy xarajatni qoplovchi qatʼiy to‘lov imzolashdan oldin TILA/Qard ko‘rib chiqishida ochiq ko‘rsatiladi — hech qachon foiz ko‘rinishida oshmaydi."
+        },
+        {
+          "title": "Isteʼmolchi Huquqlariga Ega Rahn Garovi",
+          "description": "≥15 kunlik imtiyoz, ≥21 kunlik bartaraf muddati, 365 kunda 2 tagacha avtomatik bartaraf, $0 kamomad va ortiqcha qaytarish."
+        }
+      ],
+      "ctaApp": "Qarz-i Hasan so‘rovi yaratish",
+      "ctaTerms": "Qarz-i Hasan v1 shartlarini o‘qish"
+    },
+    "safeguards": {
+      "badge": "Smart-Kontrakt Himoyasi",
+      "headline": "Faqat Xayriya Gʻaromasi va Bay' ad-Dayn Nominal Qulfi",
+      "subhead": "Axloqiy va shariat himoyalari shunchaki matnda emas, o‘zgarmas kontrakt bayt-kodida ishlaydi.",
+      "gharamah": {
+        "badge": "100% Xayriyaga Yo‘naltiriladigan Kechikish Chorasi",
+        "title": "Ruxsat Etilgan Gʻaroma Xayriya Kanali",
+        "description": "Raqamli Murobaha yoki Qarz-i Hasan + Rahndagi har qanday kechikish to‘lovi 100% zanjirda alohida ruxsat etilgan xayriya hamyoniga yuboriladi — moliyachi, veksel egasi yoki Shake biznes hamyoniga (kontraktda bloklangan) hech narsa tushmaydi.",
+        "beneficiaryLabel": "Belgilangan xayriya tashkiloti",
+        "baseLabel": "Base Mainnet Ajratilgan Xayriya Hamyoni (ETH va USDC)",
+        "tonLabel": "TON Mainnet Ajratilgan Xayriya Hamyoni (TON va USDT)",
+        "explorerLabel": "Explorerda ko‘rish"
+      },
+      "parOnly": {
+        "badge": "Bay' ad-Dayn Himoyasi",
+        "title": "Faqat Nominal Qiymatda O‘tkazish (0% Komissiya)",
+        "description": "AAOIFI qoidalariga ko‘ra, Murobaha yoki Qarz-i Hasan qarz hujjati naqd pulga chegirma yoki ustama bilan sotilmaydi. DebtNoteDirectExchangeV2 va DebtNoteDirectExchangeTON zanjirda aniq nominal hisob-kitobni majburiy qiladi.",
+        "bullets": [
+          "Sotuv narxi bir xil valyutada qolgan to‘lanmagan qoldiqqa read-only tarzda qulflanadi.",
+          "Shariat rejimi o‘tkazmalarida birja komissiyasi avtomatik 0% (feePermille == 0) etib belgilanadi.",
+          "Atomik DvP bajarish paytida jonli qoldiqni tekshirib, oraliq to‘lovlardan keyingi eski buyurtmalarni bekor qiladi."
+        ]
+      }
+    },
+    "legal": {
+      "badge": "Tekshiriladigan Huquqiy va Kriptografik Tizim",
+      "headline": "3 Qatlamli Huquqiy Arxiv va Post-Kvant Tasdiqlash",
+      "subhead": "Har bir Shariat moliyalashtirish bitimi o‘zgarmas ommaviy shartlarni, deterministik PDFni va post-kvant imzolarni bog‘laydi.",
+      "layers": [
+        {
+          "layerLabel": "1-Qatlam",
+          "title": "O‘zgarmas Ommaviy Asosiy Shartlar",
+          "description": "shakedefi.com da joylashtirilgan, har bir bitimda tekshiriladigan SHA-256 xeshiga ega statik huquqiy hujjatlar.",
+          "links": [
+            {
+              "label": "Murobaha Asosiy Shartlari (shake-nft-murabaha-v1)",
+              "href": "/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+            },
+            {
+              "label": "Qarz-i Hasan + Rahn Shartlari (shake-nft-qard-hasan-v1)",
+              "href": "/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/"
+            }
+          ]
+        },
+        {
+          "layerLabel": "2-Qatlam",
+          "title": "3 Tomonlama Imzolangan Deterministik PDF",
+          "description": "Har bir Murobaha bitimi costPrice, profitMarkup, xayriya manzili va ketma-ket hamyon imzolarini (Base EIP-712 / Tonkeeper signData) o‘z ichiga olgan PDF yaratadi.",
+          "links": []
+        },
+        {
+          "layerLabel": "3-Qatlam",
+          "title": "FIPS 204 ML-DSA-87 Post-Kvant Tasdig‘i",
+          "description": "Har bir imzolangan Murobaha PDF hujjati SHA-512 dayjesti hamda yuklab olinadigan .attestation.json ko‘rinishidagi ML-DSA-87 + Ed25519 post-kvant tasdig‘ini oladi.",
+          "links": []
+        }
+      ]
+    },
+    "contractsStrip": {
+      "badge": "Jonli Yangilanmaydigan Mainnet Kontraktlari",
+      "summary": "Raqamli Murobaha va Qarz-i Hasan + Rahn tizimini quvvatlovchi Base Mainnet (Sourcify) va TON Mainnet omborlarini tekshiring.",
+      "murabahaBaseLabel": "Base MurabahaVault",
+      "murabahaTonLabel": "TON MurabahaCollection",
+      "qardBaseLabel": "Base Loans v2",
+      "qardTonLabel": "TON Loans v2",
+      "viewAllLabel": "Barcha Mainnet Kontraktlari"
+    },
+    "cta": {
+      "headline": "Shariatga Mos Moliyalashtirishdan Foydalanishga Tayyormisiz?",
+      "description": "0% Murobaha bo‘lib to‘lash yoki Qarz-i Hasan + Rahn yaratish uchun Shake Veb-ilovasi yoki Telegram Mini App’da Shariat rejimini yoqing.",
+      "webAppButton": "Veb-ilovani ochish",
+      "telegramButton": "Telegram Mini App’da ochish",
+      "faqButton": "Shariat savol-javoblarini o‘qish"
+    }
+  },
+  "glossary": {
+    "atomicDvp": {
+      "badge": "Blokcheyn Hisob-Kitob Atamasi",
+      "title": "Atomik DvP (To‘lovga Qarshi Yetkazib Berish)",
+      "summary": "Delivery versus Payment (DvP) — zanjirdagi qarz vekseli va xaridor to‘lovi bitta (\"atomik\") blokcheyn tranzaksiyasi ichida bir vaqtning o‘zida almashishini anglatadi: ikkalasi ham birga bajariladi yoki hech biri amalga oshmaydi, bu esa kontragent xavfini yo‘q qiladi.",
+      "bullets": [
+        "Veksel o‘tkazmalarida eskrou yoki vositachi shart emas: to‘lov va veksel egaligi bitta smart-kontrakt chaqiruvida almashadi.",
+        "Front-running’dan himoya: kontrakt bajarilish paytida jonli qolgan asosiy qarz, to‘lov va yopish summasini tekshirib, qarz oluvchi hozirgina to‘lov qilgan bo‘lsa eski buyurtmalarni bekor qiladi.",
+        "Shaffof komissiya: anʼanaviy Qarz Veksellarida 0.1%; Shariat rejimidagi Murobaha va Qarz-i Hasan veksellarida 0% komissiya va faqat aniq nominal qiymatda hisob-kitob."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Atomik DvP nimani anglatishini bilib oling"
+    },
+    "tableLinkHint": "Shariat taqqoslash jadvaliga o‘tish",
+    "base": {
+      "badge": "Blokcheyn Tarmog‘i",
+      "title": "Base (Ethereum 2-Qatlam)",
+      "summary": "Base — Coinbase tomonidan ishlab chiqilgan tezkor va kam komissiyali Ethereum Layer 2 tarmog‘i. Shake Base Mainnet (Chain ID 8453) da ETH va USDC hisob-kitoblari uchun Sourcify’da tasdiqlangan yangilanmaydigan omborlarni ishlatadi.",
+      "bullets": [
+        "Coinbase Embedded Wallet, MetaMask va Farcaster hamyonlari bilan muammosiz ishlaydi.",
+        "Ruxsat etilgan hududlarda Coinbase fiat kirish/chiqish xizmatlarini qo‘llab-quvvatlaydi.",
+        "Base’dagi barcha asosiy kredit, Murobaha va birja kontraktlari yangilanmaydi hamda BaseScan’da ochiq ko‘rinadi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Base nima ekanligini bilib oling"
+    },
+    "ton": {
+      "badge": "Blokcheyn Tarmog‘i",
+      "title": "TON (The Open Network)",
+      "summary": "TON — Telegram bilan bevosita birlashtirilgan tezkor 1-qatlam blokcheyni. Shake TON Mainnet (Network ID -239) da TON va USDT Jetton moliyalashtiruvi, eskrou hamda Egalik NFT’larini yuritadi.",
+      "bullets": [
+        "Telegram ichida Telegram Wallet yoki Tonkeeper orqali past komissiya bilan ulang.",
+        "Yangilanmaydigan Tact smart-kontraktlari Base bilan to‘liq funksional paritet beradi.",
+        "Kontrakt kod xeshlari va on-chain getter’lar Tonviewer’da ochiq tekshiriladi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "TON nima ekanligini bilib oling"
+    },
+    "gharamah": {
+      "badge": "Islomiy Moliya Himoyasi",
+      "title": "Gʻaroma (Faqat Xayriya Kechikish Chorasi)",
+      "summary": "AAOIFI Shariat qoidalariga ko‘ra, kechikish jarimalari qarz beruvchi yoki moliyachiga qo‘shimcha foyda keltirmasligi kerak. Gʻaroma — 100% zanjirda ruxsat etilgan xayriyaga yuboriladigan cheklangan to‘lov.",
+      "bullets": [
+        "Kechikish to‘lovlarining 100% i ajratilgan xayriya hamyonlariga tushadi — veksel egasiga 0% foyda.",
+        "Shake biznes hamyoni kontrakt kodida Gʻaroma olishdan qatʼiy bloklangan.",
+        "To‘lov kechiksa ham asosiy qarz yoki Murobaha narxi hech qachon ustama bo‘lib oshmaydi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Gʻaroma nimani anglatishini bilib oling"
+    },
+    "bayAlDayn": {
+      "badge": "Islomiy Moliya Qoidasi",
+      "title": "Bay' ad-Dayn (Faqat Nominal O‘tkazma)",
+      "summary": "AAOIFI qoidalariga ko‘ra, Murobaha yoki Qarz-i Hasan debitorlik qarzi (Dayn) naqd pulga chegirma yoki ustama bilan sotilmaydi — u faqat aniq qolgan nominal qiymatda o‘tkazilishi mumkin.",
+      "bullets": [
+        "Sotuv narxi bir xil valyutada qolgan to‘lanmagan qoldiqqa read-only tarzda qulflanadi.",
+        "Shariat rejimidagi ikkilamchi o‘tkazmalarda birja komissiyasi 0% (feePermille == 0) bo‘ladi.",
+        "Veksel muddatidan oldin boshqa qo‘lga o‘tganda yashirin foiz (Ribo) paydo bo‘lishining oldini oladi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Bay' ad-Dayn nimani anglatishini bilib oling"
+    },
+    "postQuantum": {
+      "badge": "Uzoq Muddatli Kriptografik Himoya",
+      "title": "Post-Kvant Tasdiqlash (ML-DSA-87)",
+      "summary": "Nega bu muhim: klassik raqamli imzolar (ECDSA va Ed25519) kelajakdagi kvant kompyuterlari buzishi mumkin bo‘lgan matematikaga tayanadi — bu ko‘p yillik shartnomalar va mulk hujjatlari uchun \"hozir yig‘ib, keyin soxtalashtirish\" xavfini tug‘diradi.",
+      "bullets": [
+        "Shake har bir imzolangan Murobaha PDFni SHA-512 xeshi hamda NIST FIPS 204 ML-DSA-87 (Ed25519 bilan) orqali tasdiqlaydi.",
+        "Yillar o‘tib ham arxivlangan bitim va imzolarning kvant hujumlariga chidamli bo‘lishini taʼminlaydi.",
+        "Har bir 2-qatlam PDF bilan mustaqil tekshiriladigan .attestation.json fayli sifatida yuklab olinadi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Post-kvant tasdiqlash nega muhimligini bilib oling"
+    },
+    "aaoifi": {
+      "badge": "Shariat Standartlari Tashkiloti",
+      "title": "AAOIFI (Islomiy Moliya Standartlari)",
+      "summary": "Islomiy moliya institutlari uchun buxgalteriya va audit tashkiloti (AAOIFI) — Fors ko‘rfazi, Markaziy Osiyo, Buyuk Britaniya, AQSh va Janubiy Osiyoda qo‘llaniladigan yetakchi xalqaro Shariat standartlari muallifi.",
+      "bullets": [
+        "Bay' al-Ina (o‘z buyumini qayta sotib olish) va Ribo (foiz yoki foizli komissiyalar)ni qatʼiy taqiqlaydi.",
+        "Xayriya Gʻaromasi, ixtiyoriy Ibro chegirmasi va nominal Bay' ad-Dayn o‘tkazmalarini tartibga soladi.",
+        "Shake’ning Shariat rejimi AAOIFI qoidalari asosida qurilgan (mustaqil ulamolar tekshiruvi kutilmoqda)."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "AAOIFI nima ekanligini bilib oling"
+    },
+    "rahn": {
+      "badge": "Islomiy Moliya Garovi",
+      "title": "Rahn (Garovga Qo‘yish)",
+      "summary": "Rahn — xaridor yoki qarz oluvchi moddiy buyumni o‘z qo‘lida saqlagan holda, Murobaha to‘lovi yoki Qarz-i Hasan majburiyatini taʼminlash uchun qo‘llaniladigan Shariatga mos garov.",
+      "bullets": [
+        "Tasdiqlangan Egalik NFT’ngiz to‘liq to‘lanmaguncha saqlashsiz smart-kontrakt omborida qulflanib turadi.",
+        "≥15 kunlik imtiyoz, ≥21 kunlik bartaraf muddati, 365 kunda 2 ta avtomatik bartaraf va 48 soatlik xarajat cheklovini o‘z ichiga oladi.",
+        "Undiruv yuz berganda $0 kamomad va ortiqcha mablag‘ni to‘liq qaytarishni taʼminlaydi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Rahn nimani anglatishini bilib oling"
+    },
+    "grace": {
+      "badge": "Isteʼmolchi Himoyasi",
+      "title": "Imtiyozli Davr (≥15 Kun)",
+      "summary": "Har bir moliyalashtirish bitimida to‘lov muddati o‘tgandan so‘ng kechikish xabarnomasi yoki muddat o‘tish hisobi boshlanishidan oldin kamida 15 kunlik imtiyozli davr beriladi.",
+      "bullets": [
+        "Kichik kechikishlar darhol defoltga olib kelmasligi uchun ≥15 kunlik bufer yaratadi.",
+        "Base va TON smart-kontraktlarida bevosita zanjirda majburiy bajariladi (Anʼanaviy Veksellar, Raqamli Murobaha va Qarz-i Hasan + Rahn).",
+        "Shariat rejimida kechikish to‘lovlari hech qachon foiz sifatida oshmaydi — ruxsat etilgan Gʻaroma 100% xayriyaga ketadi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Imtiyozli davr nimani anglatishini bilib oling"
+    },
+    "cure": {
+      "badge": "UCC 9-Modda va Rahn Himoyasi",
+      "title": "Bartaraf Etish Muddati (≥21 Kun)",
+      "summary": "Qayd etilgan kechikish xabarnomasi yuborilgandan keyin qarz oluvchi yoki xaridor Egalik NFT’sini yo‘qotmasdan qarzni to‘lab shartnomani tiklash uchun kamida 21 kun muddatga ega bo‘ladi.",
+      "bullets": [
+        "365 kun ichida 2 tagacha avtomatik bartaraf etishni o‘z ichiga oladi — kechikkan summani to‘lash bitimni avtomatik tiklaydi.",
+        "48 soatlik timelock bilan cheklangan haqiqiy xarajat chegaralari ortiqcha undiruv to‘lovlarining oldini oladi.",
+        "Yakunlashgacha qaytarib olish huquqini, $0 kamomadni va ortiqcha mablag‘ni qaytarishni kafolatlaydi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "Bartaraf etish muddati nimani anglatishini bilib oling"
+    },
+    "tila": {
+      "badge": "Oldindan Xarajat Oshkorligi",
+      "title": "TILA (Truth in Lending Act Oshkorligi)",
+      "summary": "Hamyon bilan imzolashdan oldin ko‘rsatiladigan AQSh Truth in Lending Act standart maʼlumotnomasi — yillik foiz stavkasi, moliyaviy to‘lovlar, qatʼiy yig‘imlar va jami to‘lovlarni aniq ko‘rsatadi.",
+      "bullets": [
+        "Aniq yillik foizni (Qarz-i Hasan + Rahnda 0.00% ga qulflangan) va har qanday qatʼiy maʼmuriy to‘lovni ko‘rsatadi.",
+        "Tranzaksiyani tasdiqlashdan oldin jami to‘lov summasi va bo‘lib to‘lash sanalarini taqdim etadi.",
+        "Yashirin komissiyalar yoki kutilmagan foiz o‘sishining oldini oladi."
+      ],
+      "closeLabel": "Taʼrifni yopish",
+      "triggerAriaHint": "TILA nimani anglatishini bilib oling"
     }
   }
 }

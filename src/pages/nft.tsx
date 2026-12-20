@@ -11,6 +11,8 @@ import {
   Check,
   ExternalLink,
   Gem,
+  Landmark,
+  Scale,
   Store,
   Eye,
   Coins,
@@ -26,6 +28,7 @@ import { GoBrowser } from 'react-icons/go';
 import Section from '../components/common/section';
 import Button from '../components/common/button';
 import SEO from '../components/common/seo';
+import { GlossaryText } from '../components/common/glossary-text';
 import { useLocale } from '../context/LocaleContext';
 import { useContent } from '../hooks/useContent';
 import enSite from '../content/en/sitecontent.json';
@@ -137,7 +140,7 @@ const Nft: React.FC = () => {
           <div className="flex justify-center mb-5">
             <div className="inline-flex items-center gap-2 rounded-full bg-accent/25 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-secondary-dark border border-accent/40 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{content.hero.chip}</span>
+              <span><GlossaryText text={content.hero.chip} /></span>
             </div>
           </div>
 
@@ -152,7 +155,7 @@ const Nft: React.FC = () => {
             </h2>
 
             <p className="mt-5 font-body text-base sm:text-lg md:text-xl text-secondary leading-relaxed max-w-2xl mx-auto">
-              {content.hero.description}
+              <GlossaryText text={content.hero.description} />
             </p>
 
             {/* CTAs */}
@@ -483,7 +486,7 @@ const Nft: React.FC = () => {
                   {content.assetTypes.physical.points.map((pt: string, idx: number) => (
                     <div key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{pt}</span>
+                      <span><GlossaryText text={pt} /></span>
                     </div>
                   ))}
                 </div>
@@ -533,7 +536,7 @@ const Nft: React.FC = () => {
                   {content.assetTypes.digital.points.map((pt: string, idx: number) => (
                     <div key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                      <span>{pt}</span>
+                      <span><GlossaryText text={pt} /></span>
                     </div>
                   ))}
                 </div>
@@ -595,7 +598,7 @@ const Nft: React.FC = () => {
                       {stepItem.title}
                     </h3>
                     <p className="mt-2 font-body text-base text-secondary leading-relaxed">
-                      {stepItem.description}
+                      <GlossaryText text={stepItem.description} />
                     </p>
                   </div>
                 </div>
@@ -712,6 +715,90 @@ const Nft: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Financing & Shariah Utility Band */}
+          <div className="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50/50 p-6 sm:p-8">
+            <div className="text-center max-w-2xl mx-auto mb-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 font-body text-xs font-semibold text-emerald-950 mb-2">
+                <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{content.financingUtility.badge}</span>
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-secondary-dark">
+                {content.financingUtility.headline}
+              </h3>
+              <p className="mt-2 font-body text-sm sm:text-base text-secondary">
+                <GlossaryText text={content.financingUtility.subheadline} />
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <article className="rounded-2xl bg-white p-6 border border-gray-200/90 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                    <Scale className="w-4 h-4" aria-hidden="true" />
+                    <span>{content.financingUtility.murabaha.badge}</span>
+                  </div>
+                  <h4 className="font-display text-lg sm:text-xl font-bold text-secondary-dark">
+                    {content.financingUtility.murabaha.title}
+                  </h4>
+                  <p className="mt-2 font-body text-sm text-secondary leading-relaxed">
+                    <GlossaryText text={content.financingUtility.murabaha.description} />
+                  </p>
+                </div>
+                <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+                  <Link
+                    to="/shariah#murabaha"
+                    className="inline-flex items-center gap-1 text-secondary-dark underline underline-offset-4 hover:opacity-75"
+                  >
+                    <span>{content.financingUtility.murabaha.guideCta}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <a
+                    href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-secondary hover:text-secondary-dark underline underline-offset-4"
+                  >
+                    <span>{content.financingUtility.murabaha.termsCta}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+
+              <article className="rounded-2xl bg-white p-6 border border-gray-200/90 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-secondary-dark mb-2">
+                    <Landmark className="w-4 h-4" aria-hidden="true" />
+                    <span>{content.financingUtility.rahn.badge}</span>
+                  </div>
+                  <h4 className="font-display text-lg sm:text-xl font-bold text-secondary-dark">
+                    {content.financingUtility.rahn.title}
+                  </h4>
+                  <p className="mt-2 font-body text-sm text-secondary leading-relaxed">
+                    <GlossaryText text={content.financingUtility.rahn.description} />
+                  </p>
+                </div>
+                <div className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+                  <Link
+                    to="/shariah#qard-hasan"
+                    className="inline-flex items-center gap-1 text-secondary-dark underline underline-offset-4 hover:opacity-75"
+                  >
+                    <span>{content.financingUtility.rahn.guideCta}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <a
+                    href="/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-secondary hover:text-secondary-dark underline underline-offset-4"
+                  >
+                    <span>{content.financingUtility.rahn.termsCta}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -794,10 +881,10 @@ const Nft: React.FC = () => {
                     <IconComp className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-base sm:text-lg font-bold text-secondary-dark">
-                    {card.title}
+                    <GlossaryText text={card.title} />
                   </h3>
                   <p className="mt-2 font-body text-xs sm:text-sm text-secondary leading-relaxed">
-                    {card.description}
+                    <GlossaryText text={card.description} />
                   </p>
                 </div>
               );
@@ -844,7 +931,7 @@ const Nft: React.FC = () => {
                   {isOpen && (
                     <div className="pt-1 pb-3 font-body text-sm sm:text-base text-secondary leading-relaxed space-y-2 animate-in fade-in duration-200">
                       {item.answer.split('\n\n').map((para: string, pIdx: number) => (
-                        <p key={pIdx}>{para}</p>
+                        <p key={pIdx}><GlossaryText text={para} /></p>
                       ))}
                     </div>
                   )}

@@ -147,3 +147,110 @@ h1, h2, h3, h4, h5, h6, .font-display {
     transition: opacity 0.15s ease;
   }
 }
+
+/* Responsive Shariah vs. Conventional comparison table */
+.shariah-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 1.5rem;
+}
+.shariah-table-wrapper:focus-visible {
+  outline: 3px solid #2d3440;
+  outline-offset: 3px;
+}
+.shariah-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.shariah-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+.shariah-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+@container (width < 680px) {
+  .shariah-table,
+  .shariah-table thead,
+  .shariah-table tbody,
+  .shariah-table tr,
+  .shariah-table th,
+  .shariah-table td {
+    display: block;
+    inline-size: 100%;
+  }
+  .shariah-table thead {
+    display: none;
+  }
+  .shariah-table tbody tr {
+    margin-block-end: 1rem;
+    border-radius: 1.25rem;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .shariah-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #2d3440;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .shariah-table tbody td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #f1f5f9;
+  }
+  .shariah-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #4b5563;
+    margin-block-end: 0.25rem;
+  }
+}
+
+/* Clickable inline glossary popover (e.g. Atomic DvP) */
+.glossary-popover[popover] {
+  inline-size: min(22rem, calc(100dvw - 2rem));
+  max-inline-size: calc(100dvw - 2rem);
+  border-radius: 1rem;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #2d3440;
+  padding: 1rem 1.125rem;
+  box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08);
+  text-align: left;
+  font-weight: 400;
+  white-space: normal;
+  line-height: 1.5;
+}
+.glossary-popover[popover]::backdrop {
+  background: rgba(15, 23, 42, 0.25);
+}
+@supports not selector(:popover-open) {
+  .glossary-popover[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+@supports (position-area: block-end) {
+  .glossary-popover[popover] {
+    inset: auto;
+    margin: 0.5rem 0 0 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  .glossary-popover[popover]::backdrop {
+    background: transparent;
+  }
+}

@@ -9,10 +9,12 @@ import {
   FileJson,
   Landmark,
   MapPin,
+  Scale,
   Send,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
+  Sparkles,
   Store,
 } from 'lucide-react';
 import { FaTelegramPlane } from 'react-icons/fa';
@@ -20,13 +22,16 @@ import { GoBrowser } from 'react-icons/go';
 import Button from '../components/common/button';
 import Section from '../components/common/section';
 import SEO from '../components/common/seo';
+import { GlossaryText } from '../components/common/glossary-text';
 import { BASE_MAINNET_CONTRACTS, TON_MAINNET_CONTRACTS } from '../config/lendingContracts';
 import { useLocale } from '../context/LocaleContext';
 import { useContent } from '../hooks/useContent';
 
-type MarketTab = 'debt-notes' | 'p2p';
+type MarketTab = 'murabaha' | 'debt-notes' | 'p2p';
 
+const MARKET_TAB_ORDER: MarketTab[] = ['murabaha', 'debt-notes', 'p2p'];
 const DEBT_NOTES_BOARD_URL_BASE = 'https://app.shakedefi.com/support/nftLoan?tab=board';
+const MARKET_WEB_APP_URL_BASE = 'https://app.shakedefi.com/market';
 const TELEGRAM_MINI_APP_URL = 'https://t.me/ShakeDefiBot/app';
 const UNIFIED_LOAN_BOARD_JSON_URL = 'https://api.shake-defi.com/api/nft/shake-loan-board-v1.json';
 
@@ -36,20 +41,30 @@ const Marketplace: React.FC = () => {
   const siteContent = useContent('sitecontent');
   const content = siteContent.marketplace;
 
-  const activeTab: MarketTab = searchParams.get('tab') === 'p2p' ? 'p2p' : 'debt-notes';
+  const rawTab = searchParams.get('tab');
+  const activeTab: MarketTab =
+    rawTab === 'murabaha' ? 'murabaha' : rawTab === 'p2p' ? 'p2p' : 'debt-notes';
 
+  const murabahaTabRef = useRef<HTMLButtonElement>(null);
   const debtNotesTabRef = useRef<HTMLButtonElement>(null);
   const p2pTabRef = useRef<HTMLButtonElement>(null);
+  const murabahaPanelRef = useRef<HTMLDivElement>(null);
   const debtNotesPanelRef = useRef<HTMLDivElement>(null);
   const p2pPanelRef = useRef<HTMLDivElement>(null);
 
   const webAppBoardUrl = `${DEBT_NOTES_BOARD_URL_BASE}&lang=${encodeURIComponent(locale)}`;
+  const webAppMarketUrl = `${MARKET_WEB_APP_URL_BASE}?lang=${encodeURIComponent(locale)}`;
   const webAppRootUrl = `https://app.shakedefi.com/?lang=${encodeURIComponent(locale)}`;
 
   const selectTab = useCallback(
     (next: MarketTab, options?: { scrollPageTop?: boolean }) => {
-      setSearchParams(next === 'p2p' ? { tab: 'p2p' } : {}, { replace: true });
-      const targetTabEl = next === 'debt-notes' ? debtNotesTabRef.current : p2pTabRef.current;
+      setSearchParams(next === 'debt-notes' ? {} : { tab: next }, { replace: true });
+      const targetTabEl =
+        next === 'murabaha'
+          ? murabahaTabRef.current
+          : next === 'p2p'
+            ? p2pTabRef.current
+            : debtNotesTabRef.current;
       targetTabEl?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (options?.scrollPageTop && typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -62,6 +77,7 @@ const Marketplace: React.FC = () => {
   // synchronize the exact attribute value so Chromium Find-in-Page can reveal hidden panels.
   useLayoutEffect(() => {
     const panels: Array<{ el: HTMLDivElement | null; active: boolean }> = [
+      { el: murabahaPanelRef.current, active: activeTab === 'murabaha' },
       { el: debtNotesPanelRef.current, active: activeTab === 'debt-notes' },
       { el: p2pPanelRef.current, active: activeTab === 'p2p' },
     ];
@@ -77,14 +93,18 @@ const Marketplace: React.FC = () => {
 
   // Synchronize tab selection when browser Find-in-Page opens a hidden panel via `beforematch`.
   useEffect(() => {
+    const mPanel = murabahaPanelRef.current;
     const dnPanel = debtNotesPanelRef.current;
     const p2pPanel = p2pPanelRef.current;
+    const onMurabahaMatch = () => selectTab('murabaha');
     const onDebtNotesMatch = () => selectTab('debt-notes');
     const onP2pMatch = () => selectTab('p2p');
 
+    mPanel?.addEventListener('beforematch', onMurabahaMatch);
     dnPanel?.addEventListener('beforematch', onDebtNotesMatch);
     p2pPanel?.addEventListener('beforematch', onP2pMatch);
     return () => {
+      mPanel?.removeEventListener('beforematch', onMurabahaMatch);
       dnPanel?.removeEventListener('beforematch', onDebtNotesMatch);
       p2pPanel?.removeEventListener('beforematch', onP2pMatch);
     };
@@ -93,21 +113,30 @@ const Marketplace: React.FC = () => {
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, current: MarketTab) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
+      const idx = MARKET_TAB_ORDER.indexOf(current);
       let target: MarketTab = current;
       if (event.key === 'Home') {
-        target = 'debt-notes';
+        target = MARKET_TAB_ORDER[0];
       } else if (event.key === 'End') {
-        target = 'p2p';
+        target = MARKET_TAB_ORDER[MARKET_TAB_ORDER.length - 1];
+      } else if (event.key === 'ArrowRight') {
+        target = MARKET_TAB_ORDER[(idx + 1) % MARKET_TAB_ORDER.length];
       } else {
-        target = current === 'debt-notes' ? 'p2p' : 'debt-notes';
+        target = MARKET_TAB_ORDER[(idx - 1 + MARKET_TAB_ORDER.length) % MARKET_TAB_ORDER.length];
       }
-      const ref = target === 'debt-notes' ? debtNotesTabRef.current : p2pTabRef.current;
+      const ref =
+        target === 'murabaha'
+          ? murabahaTabRef.current
+          : target === 'p2p'
+            ? p2pTabRef.current
+            : debtNotesTabRef.current;
       ref?.focus();
     }
   };
 
   const previewFeatureIcons = [ShoppingBag, ShieldCheck, ClipboardCheck];
   const debtNotes = content.debtNotes;
+  const murabaha = content.murabaha;
 
   return (
     <div className="pt-20 md:pt-24 bg-white">
@@ -127,15 +156,34 @@ const Marketplace: React.FC = () => {
             {content.pageHeader?.title || 'Shake Markets'}
           </h1>
           <p className="mt-3 mx-auto max-w-2xl font-body text-sm sm:text-base md:text-lg text-secondary leading-relaxed">
-            {content.pageHeader?.subtitle ||
-              'Choose between NFT Debt Note Markets and direct P2P goods & services.'}
+            <GlossaryText text={content.pageHeader?.subtitle ||
+              'Choose between NFT Debt Note Markets and direct P2P goods & services.'} />
           </p>
 
           <div
             role="tablist"
             aria-label={content.pageHeader?.tablistLabel || 'Shake market categories'}
-            className="marketplace-tablist mt-6 flex flex-nowrap items-stretch justify-center overflow-x-auto border-b border-gray-200 max-w-xl mx-auto"
+            className="marketplace-tablist mt-6 flex flex-nowrap items-stretch justify-start sm:justify-center overflow-x-auto border-b border-gray-200 max-w-3xl mx-auto"
           >
+            <button
+              ref={murabahaTabRef}
+              id="tab-murabaha"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'murabaha'}
+              tabIndex={activeTab === 'murabaha' ? 0 : -1}
+              onClick={() => selectTab('murabaha')}
+              onKeyDown={(e) => handleTabKeyDown(e, 'murabaha')}
+              className={`marketplace-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-4 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+                activeTab === 'murabaha'
+                  ? 'text-secondary-dark'
+                  : 'text-secondary hover:text-secondary-dark'
+              }`}
+            >
+              <Scale size={16} aria-hidden="true" />
+              <span>{content.tabs?.murabaha || '0% Installments (Murabaha)'}</span>
+            </button>
+
             <button
               ref={debtNotesTabRef}
               id="tab-debt-notes"
@@ -145,14 +193,14 @@ const Marketplace: React.FC = () => {
               tabIndex={activeTab === 'debt-notes' ? 0 : -1}
               onClick={() => selectTab('debt-notes')}
               onKeyDown={(e) => handleTabKeyDown(e, 'debt-notes')}
-              className={`marketplace-tab flex-1 shrink-0 min-h-[44px] px-4 sm:px-6 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+              className={`marketplace-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-4 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
                 activeTab === 'debt-notes'
                   ? 'text-secondary-dark'
                   : 'text-secondary hover:text-secondary-dark'
               }`}
             >
               <Landmark size={16} aria-hidden="true" />
-              <span>{content.tabs?.debtNotes || 'NFT Debt Notes'}</span>
+              <span>{content.tabs?.debtNotes || 'Financing & Debt Notes'}</span>
             </button>
 
             <button
@@ -164,7 +212,7 @@ const Marketplace: React.FC = () => {
               tabIndex={activeTab === 'p2p' ? 0 : -1}
               onClick={() => selectTab('p2p')}
               onKeyDown={(e) => handleTabKeyDown(e, 'p2p')}
-              className={`marketplace-tab flex-1 shrink-0 min-h-[44px] px-4 sm:px-6 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+              className={`marketplace-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-4 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
                 activeTab === 'p2p'
                   ? 'text-secondary-dark'
                   : 'text-secondary hover:text-secondary-dark'
@@ -178,7 +226,251 @@ const Marketplace: React.FC = () => {
       </Section>
 
       {/* ========================================================= */}
-      {/* TAB 1 (DEFAULT): NFT DEBT NOTE MARKETS                    */}
+      {/* TAB 1: DIGITAL MURABAHA (0% INSTALLMENT BUYING)           */}
+      {/* ========================================================= */}
+      <div
+        ref={murabahaPanelRef}
+        id="panel-murabaha"
+        role="tabpanel"
+        aria-labelledby="tab-murabaha"
+        {...(activeTab !== 'murabaha' ? ({ hidden: 'until-found' } as Record<string, unknown>) : {})}
+      >
+        <Section bgColor="bg-white" className="pt-8 pb-10 md:pt-12 md:pb-14">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 border border-emerald-200 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-emerald-950 mb-5">
+              <Scale size={16} className="text-emerald-800" aria-hidden="true" />
+              <span>{murabaha.hero.badge}</span>
+            </div>
+
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl text-secondary-dark leading-tight tracking-tight">
+              {murabaha.hero.headline}
+            </h2>
+
+            <p className="mt-5 mx-auto max-w-3xl font-body text-base sm:text-lg text-secondary leading-relaxed">
+              <GlossaryText text={murabaha.hero.description} />
+            </p>
+
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+              <a href={webAppMarketUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <GoBrowser size={18} aria-hidden="true" />
+                    <span>{murabaha.hero.webAppCta}</span>
+                  </span>
+                </Button>
+              </a>
+              <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <FaTelegramPlane size={18} aria-hidden="true" />
+                    <span>{murabaha.hero.telegramAppCta}</span>
+                  </span>
+                </Button>
+              </a>
+              <Link to="/shariah" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <Sparkles size={16} aria-hidden="true" />
+                    <span>{murabaha.hero.shariahGuideCta}</span>
+                  </span>
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <article className="rounded-3xl border-2 border-emerald-300 bg-emerald-50/70 p-6 sm:p-7 text-left shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-200/70 px-3 py-1 font-body text-xs font-semibold text-emerald-950">
+                <CheckCircle2 size={14} aria-hidden="true" />
+                <span>{murabaha.distinction.badge}</span>
+              </div>
+              <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark leading-snug">
+                <GlossaryText text={murabaha.distinction.title} />
+              </h3>
+              <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
+                <GlossaryText text={murabaha.distinction.body} />
+              </p>
+              <a
+                href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"
+              >
+                <span>{murabaha.distinction.termsCta}</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </article>
+
+            <article className="rounded-3xl border border-gray-200 bg-primary-light/60 p-6 sm:p-7 text-left shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-body text-xs font-semibold text-secondary-dark border border-gray-200">
+                  <Smartphone size={14} className="text-secondary-dark" aria-hidden="true" />
+                  <span>{debtNotes.availability.badge}</span>
+                </div>
+                <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark leading-snug">
+                  {debtNotes.availability.title}
+                </h3>
+                <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
+                  <GlossaryText text={murabaha.availabilityBody} />
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold font-body text-secondary-dark">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <GoBrowser size={14} aria-hidden="true" />
+                  <span>Web App</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <FaTelegramPlane size={13} aria-hidden="true" />
+                  <span>Telegram Mini App</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <img src="/images/farcaster-logo.svg" alt="" className="h-3.5 w-3.5 object-contain" aria-hidden="true" />
+                  <span>Farcaster</span>
+                </span>
+              </div>
+            </article>
+          </div>
+        </Section>
+
+        <Section bgColor="bg-primary-light" className="py-12 md:py-20">
+          <div className="max-w-5xl mx-auto">
+            <div className="max-w-2xl mx-auto text-center mb-10">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
+                {murabaha.stagesHeading}
+              </h2>
+              <p className="mt-3 font-body text-base sm:text-lg text-secondary">
+                {murabaha.stagesDescription}
+              </p>
+            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {murabaha.stages.map((stage: { title: string; description: string }, index: number) => (
+                <li key={stage.title} className="rounded-3xl bg-white p-6 sm:p-7 border border-gray-100 shadow-sm text-left">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xl font-bold text-secondary-dark">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{stage.title}</h3>
+                  <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
+                    <GlossaryText text={stage.description} />
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Section>
+
+        <Section bgColor="bg-white" className="py-12 md:py-16">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {murabaha.roles.map((role: { title: string; description: string }) => (
+                <article key={role.title} className="rounded-3xl border border-gray-200 bg-[#f7f9fb] p-6 text-left">
+                  <h3 className="font-display text-lg sm:text-xl text-secondary-dark">{role.title}</h3>
+                  <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
+                    <GlossaryText text={role.description} />
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8 rounded-3xl border border-gray-200 bg-[#f7f9fb] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div className="space-y-1 text-left">
+                <div className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-wider text-secondary-dark">
+                  <ShieldCheck size={15} className="text-emerald-700" aria-hidden="true" />
+                  <span>{murabaha.verifiedContracts.badge}</span>
+                </div>
+                <p className="font-body text-sm text-secondary"><GlossaryText text={murabaha.verifiedContracts.summary} /></p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-body font-semibold">
+                <a
+                  href={BASE_MAINNET_CONTRACTS.primary[1].explorerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-secondary-dark underline decoration-secondary-dark/30 underline-offset-4 hover:opacity-75"
+                >
+                  <span>Base ({BASE_MAINNET_CONTRACTS.primary[1].address.slice(0, 9)}…)</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+                {BASE_MAINNET_CONTRACTS.primary[1].sourcifyUrl && (
+                  <a
+                    href={BASE_MAINNET_CONTRACTS.primary[1].sourcifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-emerald-800 underline decoration-emerald-700/30 underline-offset-4 hover:opacity-75"
+                  >
+                    <span>Sourcify</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
+                <a
+                  href={TON_MAINNET_CONTRACTS.primary[1].explorerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-secondary-dark underline decoration-secondary-dark/30 underline-offset-4 hover:opacity-75"
+                >
+                  <span>TON ({TON_MAINNET_CONTRACTS.primary[1].address.slice(0, 8)}…)</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+                <Link
+                  to="/shariah"
+                  className="inline-flex items-center gap-1 text-secondary-dark underline decoration-secondary-dark/30 underline-offset-4 hover:opacity-75"
+                >
+                  <span>{murabaha.verifiedContracts.shariahLinkLabel}</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Section bgColor="bg-secondary-dark" className="py-14 md:py-20 text-white">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/10 mb-4">
+              <Scale className="text-accent" size={30} aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-white">
+              {murabaha.cta.title}
+            </h2>
+            <p className="mt-4 font-body text-base sm:text-lg text-gray-200 leading-relaxed">
+              {murabaha.cta.description}
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+              <a href={webAppMarketUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  <span className="inline-flex items-center gap-2">
+                    <GoBrowser aria-hidden="true" />
+                    <span>{murabaha.hero.webAppCta}</span>
+                  </span>
+                </Button>
+              </a>
+              <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  fullWidth
+                  className="sm:w-auto min-h-[48px] border-white text-white hover:text-secondary-dark hover:bg-white"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <FaTelegramPlane aria-hidden="true" />
+                    <span>{murabaha.hero.telegramAppCta}</span>
+                  </span>
+                </Button>
+              </a>
+              <Link to="/shariah" className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  fullWidth
+                  className="sm:w-auto min-h-[48px] border-white text-white hover:text-secondary-dark hover:bg-white"
+                >
+                  {murabaha.hero.shariahGuideCta}
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </Section>
+      </div>
+
+      {/* ========================================================= */}
+      {/* TAB 2 (DEFAULT): FINANCING & DEBT NOTE MARKETS            */}
       {/* ========================================================= */}
       <div
         ref={debtNotesPanelRef}
@@ -200,7 +492,7 @@ const Marketplace: React.FC = () => {
             </h2>
 
             <p className="mt-5 mx-auto max-w-3xl font-body text-base sm:text-lg text-secondary leading-relaxed">
-              {debtNotes.hero.description}
+              <GlossaryText text={debtNotes.hero.description} />
             </p>
 
             {/* Primary Web & Telegram CTAs (stacked on mobile portrait) */}
@@ -235,7 +527,7 @@ const Marketplace: React.FC = () => {
                 {debtNotes.distinction.title}
               </h3>
               <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                {debtNotes.distinction.body}
+                <GlossaryText text={debtNotes.distinction.body} />
               </p>
               <button
                 type="button"
@@ -257,7 +549,7 @@ const Marketplace: React.FC = () => {
                   {debtNotes.availability.title}
                 </h3>
                 <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                  {debtNotes.availability.description}
+                  <GlossaryText text={debtNotes.availability.description} />
                 </p>
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold font-body text-secondary-dark">
@@ -268,6 +560,10 @@ const Marketplace: React.FC = () => {
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
                   <FaTelegramPlane size={13} aria-hidden="true" />
                   <span>Telegram Mini App</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <img src="/images/farcaster-logo.svg" alt="" className="h-3.5 w-3.5 object-contain" aria-hidden="true" />
+                  <span>Farcaster</span>
                 </span>
               </div>
             </article>
@@ -288,7 +584,7 @@ const Marketplace: React.FC = () => {
                       {benefit.title}
                     </h2>
                     <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                      {benefit.description}
+                      <GlossaryText text={benefit.description} />
                     </p>
                   </div>
                   <ul className="mt-6 space-y-2.5 border-t border-gray-100 pt-5">
@@ -299,7 +595,7 @@ const Marketplace: React.FC = () => {
                           className={idx === 0 ? 'text-emerald-600 shrink-0 mt-0.5' : 'text-secondary-dark shrink-0 mt-0.5'}
                           aria-hidden="true"
                         />
-                        <span>{item}</span>
+                        <span><GlossaryText text={item} /></span>
                       </li>
                     ))}
                   </ul>
@@ -329,7 +625,7 @@ const Marketplace: React.FC = () => {
                   </span>
                   <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{step.title}</h3>
                   <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                    {step.description}
+                    <GlossaryText text={step.description} />
                   </p>
                 </li>
               ))}
@@ -346,7 +642,7 @@ const Marketplace: React.FC = () => {
                   {debtNotes.openData.title}
                 </h3>
                 <p className="mt-2 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                  {debtNotes.openData.description}
+                  <GlossaryText text={debtNotes.openData.description} />
                 </p>
               </div>
               <a
@@ -372,7 +668,7 @@ const Marketplace: React.FC = () => {
                   <span>{debtNotes.verifiedContracts.badge}</span>
                 </div>
                 <p className="font-body text-sm text-secondary">
-                  {debtNotes.verifiedContracts.summary}
+                  <GlossaryText text={debtNotes.verifiedContracts.summary} />
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-body font-semibold">
@@ -505,10 +801,17 @@ const Marketplace: React.FC = () => {
               </a>
             </div>
 
-            {/* Subtle disambiguation note back to Debt Notes tab */}
+            {/* Subtle disambiguation note back to Murabaha & Debt Notes tabs */}
             <div className="mt-6 rounded-2xl border border-gray-200 bg-primary-light/50 px-4 py-3 text-left sm:text-center max-w-2xl mx-auto">
               <p className="font-body text-xs sm:text-sm text-secondary">
-                {content.p2pPlatformNote?.text}{' '}
+                <GlossaryText text={content.p2pPlatformNote?.text || ''} />{' '}
+                <button
+                  type="button"
+                  onClick={() => selectTab('murabaha', { scrollPageTop: true })}
+                  className="font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 mr-3"
+                >
+                  {content.p2pPlatformNote?.switchToMurabahaCta || 'View 0% Installments (Murabaha)'}
+                </button>
                 <button
                   type="button"
                   onClick={() => selectTab('debt-notes', { scrollPageTop: true })}
@@ -680,7 +983,7 @@ const Marketplace: React.FC = () => {
                     {index + 1}
                   </span>
                   <h3 className="mt-5 font-display text-xl sm:text-2xl text-secondary-dark">{step.title}</h3>
-                  <p className="mt-3 font-body text-secondary leading-relaxed">{step.description}</p>
+                  <p className="mt-3 font-body text-secondary leading-relaxed"><GlossaryText text={step.description} /></p>
                 </li>
               ))}
             </ol>

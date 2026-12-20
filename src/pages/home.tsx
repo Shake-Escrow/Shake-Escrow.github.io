@@ -28,10 +28,10 @@ const HOME_JSON_LD: Record<string, unknown>[] = [
     '@type': 'WebApplication',
     name: 'Shake DeFi',
     applicationCategory: 'FinanceApplication',
-    operatingSystem: 'Web, Telegram',
+    operatingSystem: 'Web, Telegram, Farcaster',
     url: 'https://shakedefi.com',
     description:
-      'Non-custodial platform for tradable NFT-backed debt notes on TON & Base and smart-contract escrow payments.',
+      'Non-custodial platform on TON & Base for tradable NFT-backed debt notes, AAOIFI-aligned 0%-Riba Shariah financing (Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs, and smart-contract escrow.',
   },
 ];
 
@@ -39,8 +39,8 @@ const Home: React.FC<HomeProps> = ({ platform, onPlatformChange }) => {
   return (
     <>
       <SEO
-        title="Shake DeFi: Tradable NFT-Backed Debt Notes on TON & Base"
-        description="Earn fixed monthly yield in TON, USDT, USDC & ETH with tradable NFT-backed debt notes on TON & Base, or borrow crypto against verified assets with no margin calls."
+        title="Shake DeFi: Tradable Debt Notes & Shariah Financing on TON & Base"
+        description="Use conventional NFT-backed debt notes with fixed monthly yield, or toggle Shariah Mode for Digital Murabaha 0% installments and Qard Hasan + Rahn on TON & Base—plus smart-contract escrow."
         canonical="/"
         jsonLd={HOME_JSON_LD}
       />

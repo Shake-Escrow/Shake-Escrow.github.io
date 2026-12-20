@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Section from '../components/common/section';
 import Button from '../components/common/button';
 import SEO from '../components/common/seo';
+import { GlossaryText } from '../components/common/glossary-text';
 import { useContent } from '../hooks/useContent';
 import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 
@@ -14,20 +15,33 @@ interface FAQItemProps {
 }
 
 const renderInlineLinks = (text: string): React.ReactNode[] => {
-  const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g;
+  const linkRegex = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\)]+)\)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match;
   while ((match = linkRegex.exec(text)) !== null) {
-    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
-    parts.push(
-      <a key={match.index} href={match[2]} target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80" style={{color: '#1184b0'}}>
-        {match[1]}
-      </a>
-    );
+    if (match.index > lastIndex) {
+      parts.push(<GlossaryText key={`txt-${lastIndex}`} text={text.slice(lastIndex, match.index)} />);
+    }
+    const url = match[2];
+    if (url.startsWith('/') && !url.startsWith('/legal/')) {
+      parts.push(
+        <Link key={match.index} to={url} className="underline hover:opacity-80" style={{color: '#1184b0'}}>
+          {match[1]}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a key={match.index} href={url} target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80" style={{color: '#1184b0'}}>
+          {match[1]}
+        </a>
+      );
+    }
     lastIndex = match.index + match[0].length;
   }
-  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  if (lastIndex < text.length) {
+    parts.push(<GlossaryText key={`txt-${lastIndex}`} text={text.slice(lastIndex)} />);
+  }
   return parts;
 };
 
@@ -93,13 +107,7 @@ const FAQ: React.FC = () => {
     item.answer.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const quickFilters = [
-    { label: 'All', query: '' },
-    { label: 'NFTs & RWAs', query: 'NFT' },
-    { label: 'Escrow & Protection', query: 'escrow' },
-    { label: 'Marketplace', query: 'Marketplace' },
-    { label: 'Fees & Swapping', query: 'fee' },
-  ];
+  const quickFilters: { label: string; query: string }[] = siteContent.faq.quickFilters;
 
   const handleFilterClick = (query: string) => {
     setSearchTerm(query);
@@ -114,8 +122,8 @@ const FAQ: React.FC = () => {
   return (
     <div className="pt-24">
       <SEO
-        title="FAQ: NFT Debt Notes, Ownership NFTs & Escrow | Shake DeFi"
-        description="Find answers to common questions about Shake DeFi tradable NFT-backed debt notes on TON & Base, repayments and yield, Ownership NFTs, smart-contract escrow, fees, and wallets."
+        title="FAQ: Shariah Finance, NFT Debt Notes & Escrow | Shake DeFi"
+        description="Find answers about Shake DeFi Shariah Mode (Digital Murabaha, Qard Hasan + Rahn, Gharamah charity routing, Bay al-Dayn par-only exchange), tradable NFT debt notes, Ownership NFTs, and smart-contract escrow."
         canonical="/faq"
       />
       <Section className="pb-0" bgColor="bg-white">

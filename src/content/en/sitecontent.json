@@ -1,49 +1,77 @@
 {
   "navbar": {
+    "homeLabel": "Home",
     "links": [
       {
-        "title": "Home",
-        "path": "/"
+        "title": "Shariah Finance",
+        "path": "/shariah"
       },
       {
-        "title": "NFT",
-        "path": "/nft"
-      },
-      {
-        "title": "Marketplace",
-        "path": "/marketplace"
-      },
-      {
-        "title": "E-Commerce",
-        "path": "/e-commerce"
-      },
-      {
-        "title": "Payments",
+        "title": "Markets",
         "sublinks": [
           {
-            "title": "Secure Payments",
-            "path": "/secure-payments"
+            "title": "0% Installments (Murabaha)",
+            "path": "/marketplace?tab=murabaha",
+            "description": "Cost-plus 0% interest installment buying with Rahn collateral lock"
           },
           {
-            "title": "Get Paid",
-            "path": "/get-paid"
+            "title": "Financing & Debt Notes",
+            "path": "/marketplace",
+            "description": "Conventional yield notes, Qard Hasan + Rahn & public snapshot JSON"
           },
           {
-            "title": "Send Payments",
-            "path": "/send-payments"
+            "title": "P2P Marketplace",
+            "path": "/marketplace?tab=p2p",
+            "description": "Direct goods & services via Telegram and Paste to Escrow"
           }
         ]
       },
       {
-        "title": "Questions?",
+        "title": "Assets",
+        "path": "/nft"
+      },
+      {
+        "title": "Escrow",
+        "sublinks": [
+          {
+            "title": "Secure Payments",
+            "path": "/secure-payments",
+            "description": "Non-custodial Timed & 2-of-3 smart-contract escrow"
+          },
+          {
+            "title": "Get Paid",
+            "path": "/get-paid",
+            "description": "Accept crypto with 0.1%–1% fees and instant settlements"
+          },
+          {
+            "title": "Send Payments",
+            "path": "/send-payments",
+            "description": "Pay safely with signed terms and dispute protection"
+          },
+          {
+            "title": "E-Commerce & API",
+            "path": "/e-commerce",
+            "description": "Add non-custodial crypto checkout to your storefront"
+          }
+        ]
+      },
+      {
+        "title": "Learn",
         "sublinks": [
           {
             "title": "How it Works",
-            "path": "/how-it-works"
+            "path": "/how-it-works",
+            "description": "Walkthroughs for Debt Notes, Shariah Financing & Escrow"
+          },
+          {
+            "title": "Verified Contracts",
+            "path": "/#verified-contracts",
+            "description": "Inspect Base & TON Mainnet contracts and Sourcify proofs"
           },
           {
             "title": "FAQ",
-            "path": "/faq"
+            "path": "/faq",
+            "description": "Answers on Murabaha, Qard Hasan, NFTs, escrow & wallets"
           }
         ]
       }
@@ -52,7 +80,7 @@
   "home": {
     "hero": {
       "headline": "Shake on It.",
-      "subhead": "Borrow crypto against verified assets you keep in hand, backed by a tradable on-chain debt note that pays whoever holds it — no banks, no middlemen, no margin calls.",
+      "subhead": "Non-custodial asset financing & smart-contract escrow on TON and Base. Choose conventional tradable NFT-backed debt notes or toggle Shariah Mode for 0%-Riba Digital Murabaha and Qard Hasan + Rahn.",
       "button": "Available Now",
       "availableNowHeading": "Available Now",
       "ctaLabel": "Free Download",
@@ -60,28 +88,45 @@
       "browserCtaLabel": "Open Web App",
       "telegramCtaLabel": "Launch TG App",
       "farcasterCtaLabel": "Launch Farcaster",
-      "marketplaceCtaLabel": "Explore Marketplace",
-      "debtNotesPlatformNote": "Includes Tradable Debt Notes (with optional 0%-interest Shariah Mode), Verified Ownership NFTs & interest-free Smart Escrow.",
-      "limitedPlatformNote": "Escrow & Ownership NFTs only — Tradable Debt Notes are available on Web App and Telegram Mini App.",
+      "marketplaceCtaLabel": "Explore Markets",
+      "debtNotesPlatformNote": "Full Financing & Markets (Conventional Debt Notes, Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs & Smart Escrow.",
+      "limitedPlatformNote": "Escrow & Ownership NFTs only — Financing Markets (Debt Notes, Murabaha & Qard Hasan) are available on Web App, Telegram Mini App, and Farcaster.",
       "partnerLabel": "Our crypto onramp/offramp partner:",
-      "partnerLinkText": "crypto onramp/offramp partner"
+      "partnerLinkText": "crypto onramp/offramp partner",
+      "shariahCtaLabel": "Shariah Finance",
+      "tracks": [
+        {
+          "badge": "Conventional Mode",
+          "title": "Tradable Debt Notes",
+          "description": "Borrow against verified Ownership NFTs or earn fixed monthly APR yield with atomic DvP trading.",
+          "ctaLabel": "Open Markets",
+          "path": "/marketplace"
+        },
+        {
+          "badge": "Shariah Mode • 0% Riba",
+          "title": "Murabaha & Qard Hasan",
+          "description": "0% interest cost-plus installments & Qard Hasan + Rahn with charity-only Gharamah & par-only transfers.",
+          "ctaLabel": "Explore Shariah",
+          "path": "/shariah"
+        }
+      ]
     },
     "protocolTrust": {
       "badge": "Deployed on Mainnet & Independently Verifiable",
-      "headline": "Verified Smart Contracts & Statutory Enforcement",
-      "subhead": "Every collateral lock, level-payment schedule, default notice, cure window, and secondary note transfer is governed by non-upgradeable contracts deployed on Base and TON—with zero Shake custody.",
+      "headline": "Verified Mainnet Contracts & Dual-Mode Safeguards",
+      "subhead": "Non-upgradeable vaults on Base and TON enforce every conventional loan, Digital Murabaha sale, Qard Hasan + Rahn pledge, charity-routed Gharamah deterrent, and atomic secondary note transfer—with zero Shake custody.",
       "pillars": [
         {
           "title": "Verified Non-Upgradeable Mainnet Vaults",
-          "description": "ShakeCollateralLoans on Base Mainnet (Sourcify-verified) and the TON Mainnet Lending Vault hold pledged Ownership NFTs and route borrower repayments directly to the current note holder—with no admin sweep or custody."
+          "description": "ShakeCollateralLoans v2 (Sourcify-verified), ShakeMurabahaVault (Sourcify-verified), and their TON Mainnet counterparts hold pledged Ownership NFTs and route every payment on-chain without admin custody."
         },
         {
-          "title": "UCC Article 9 & Article 12 Enforcement & Cure",
-          "description": "Structured around UCC Article 12 electronic-record control and Article 9 security-interest rules: recorded default notices, ≥21-day cure windows, up to 2 automatic cures per 365 days, 48-hour timelocked capped expenses, borrower redemption up to finalization, and 5-day disposition / 20-day retention objection windows."
+          "title": "UCC Art. 9/12 & Shariah Safeguards",
+          "description": "Preserves ≥21-day cure windows, 2 automatic cures per 365 days, 48h timelocked expense caps, and $0-deficiency surplus rules—while Shariah Mode adds direct third-party seller payout, 100% allowlisted charity Gharamah routing, and voluntary Ibra' rebates."
         },
         {
-          "title": "Atomic DvP with Front-Running Protection",
-          "description": "DebtNoteDirectExchange on Base and TON settles note-for-payment atomically (0.1% fee) while checking live outstanding principal, installment amount, and payoff at execution—reverting stale fills if an intervening borrower paydown occurs."
+          "title": "Atomic DvP & Bay' al-Dayn Par-Only Guard",
+          "description": "DebtNoteDirectExchangeV2 (Base) and DebtNoteDirectExchangeTON settle note-for-payment atomically while checking live balances to block paydown front-running—and enforce exact par value at 0% fee for Murabaha and Qard Hasan notes."
         }
       ],
       "contractsHeading": "Deployed Mainnet Contracts",
@@ -94,116 +139,131 @@
       "copyAddressLabel": "Copy contract address",
       "copiedLabel": "Copied",
       "copyFailedLabel": "Copy failed",
-      "baseSupportingToggle": "Supporting Sourcify-verified Base libraries (LoanEnforcementLib & NoteMetadataRenderer)",
+      "baseSupportingToggle": "Supporting Sourcify-verified Base libraries & renderers (LoanEnforcementLib, NoteMetadataRenderer, MurabahaNoteRenderer)",
       "contractRoles": {
-        "loanVault": "Collateral Loan Vault & Debt Notes",
-        "dvpExchange": "Atomic DvP Secondary Exchange (0.1% fee)",
+        "loanVault": "Collateral Loans v2 & Qard Hasan + Rahn Vault",
+        "murabahaVault": "Digital Murabaha Vault & Receivable Notes",
+        "dvpExchange": "Atomic DvP & Bay' al-Dayn Par-Only Exchange",
         "assetCollection": "Ownership NFT Collateral Collection",
-        "enforcementLib": "Enforcement & Amortization Library",
-        "metadataRenderer": "On-Chain Debt Note SVG/Metadata Renderer"
-      }
+        "enforcementLib": "Enforcement & Amortization Library (v2)",
+        "enforcementLibV1": "Enforcement Library (v1 / Murabaha)",
+        "metadataRenderer": "On-Chain Debt Note SVG/Metadata Renderer (v2)",
+        "murabahaRenderer": "On-Chain Murabaha Note SVG/Metadata Renderer",
+        "legacyLoanVault": "Legacy V1 Collateral Loan Vault",
+        "legacyDvpExchange": "Legacy V1 Atomic DvP Secondary Exchange"
+      },
+      "baseLegacyToggle": "Legacy Base V1 contracts (ShakeCollateralLoans v1 & DebtNoteDirectExchange v1)",
+      "tonLegacyToggle": "Legacy TON V1 contracts (Shake Collateral Loans v1 & Direct Exchange v1)"
     },
     "features": {
-      "headline": "Collateralized Crypto Loans\nwith Tradable Debt Notes",
+      "headline": "Two Financing Modes,\nOne Non-Custodial Standard",
       "items": [
         {
           "title": "Keep Assets\nin Hand",
-          "description": "Borrow crypto without parting with your physical property or digital media. Your NFT is safely held in the non-custodial loan vault as collateral while you keep tangible items in hand."
+          "description": "Borrow crypto or finance a purchase without parting with physical property. Your Ownership NFT stays locked in a non-custodial vault as collateral or Rahn until paid in full."
         },
         {
-          "title": "Tradable\nDebt Note",
-          "description": "Every loan originates a transferable NFT debt note that pays whoever holds it. Note holders receive regular monthly payments of principal and interest, or can trade the note freely on secondary markets."
+          "title": "Debt Notes &\nMurabaha",
+          "description": "Originate conventional tradable debt notes with fixed APR yield, or toggle Shariah Mode for 0%-Riba Digital Murabaha cost-plus installments and Qard Hasan + Rahn."
         },
         {
-          "title": "No Margin Calls,\nFixed Amortization",
-          "description": "Loans use strictly level-payment monthly amortizing schedules over 1 to 60 months with zero leverage, zero price oracles, and zero margin calls. Overpayments directly lower principal, and optional Shariah Mode lets users choose 0% interest and 0% late-penalty terms."
+          "title": "No Margin Calls,\nFixed Schedules",
+          "description": "Zero price oracles and zero margin calls. Level-payment or fixed deferred-price schedules stay locked on-chain, with voluntary Ibra' rebates supported on Murabaha."
         },
         {
           "title": "Dual-Network\nParity",
-          "description": "Originate and repay on Ethereum Base (ETH and USDC) or TON (native TON and USDT Jetton). Both networks provide full functional parity with non-custodial vaults and tamper-proof legal proofs."
+          "description": "Originate and settle on Ethereum Base (ETH and USDC) or TON (TON and USDT Jetton) with full parity, immutable legal terms, and ML-DSA-87 post-quantum PDF attestations."
         }
       ]
     },
     "howToUse": {
-      "headline": "How Tradable Debt Notes Work",
-      "subhead": "From collateral minting to on-chain debt note trading in three simple steps.",
+      "headline": "How Shake Financing Works",
+      "subhead": "From verified Ownership NFTs to conventional debt notes or Shariah-aligned financing in three clear steps.",
       "steps": [
         {
-          "title": "Mint collateral NFT",
-          "description": "The borrower mints an NFT representing verified tangible property or a digital image, complete with photos, description text, and an on-device cryptographic signature binding the legal ownership deed."
+          "title": "Mint or list a verified asset",
+          "description": "Create an Ownership NFT with item photos, details, and an on-device cryptographic signature—either to pledge as collateral/Rahn or list for 0% Murabaha installment purchase."
         },
         {
           "title": "Lock in vault & originate",
-          "description": "The NFT is held by the transferable collateral loan note vault. A lender funds the loan in crypto (ETH, USDC, TON, or USDT) and receives a transferable NFT debt note that pays whoever holds it."
+          "description": "In conventional mode, a lender funds the debt note. In Digital Murabaha, the financier pays the third-party seller directly on-chain and resells to the buyer at a fixed disclosed markup."
         },
         {
-          "title": "Repay & trade note",
-          "description": "The borrower makes regular payments to the holder of the note. Note holders can hold to maturity to collect monthly yield or freely transfer and trade the debt note on secondary markets."
+          "title": "Repay, grant Ibra', or trade",
+          "description": "Payments route automatically on-chain to the current note holder. Conventional notes trade freely via atomic DvP; Murabaha and Qard Hasan notes transfer strictly at exact par with 0% exchange fee."
         }
       ]
     },
     "businessCustomerCards": {
       "business": {
-        "label": "Borrower",
-        "headline": "Borrow against\nverified assets",
-        "description": "The borrower mints an NFT with item photos, descriptions, and a cryptographic signature. The NFT is held by the non-custodial loan vault as collateral while you keep physical possession of the asset. Receive crypto directly to your wallet and make regular amortizing monthly payments.",
-        "button": "Learn more"
+        "label": "Borrower & Buyer",
+        "headline": "Keep your assets\nin hand",
+        "description": "Mint an Ownership NFT with photos, details, and cryptographic proof. Use it as collateral for conventional amortizing loans or Qard Hasan + Rahn (0% interest), or buy verified items on 0% cost-plus Digital Murabaha installments.",
+        "button": "Explore Assets"
       },
-      "availabilityNote": "Debt notes are available on the Shake Web App and Telegram Mini App only — not available on iOS or Android.",
+      "availabilityNote": "Financing markets (Debt Notes, Digital Murabaha & Qard Hasan + Rahn) are available on the Shake Web App, Telegram Mini App, and Farcaster — not available on iOS or Android.",
       "customer": {
-        "label": "Lender & Note Holder",
-        "headline": "Tradable\non-chain debt note",
-        "description": "Fund collateralized loans and receive a transferable NFT debt note that pays whoever holds it. The note holder collects regular monthly payments of principal and interest, with full freedom to trade or transfer the note at any time on secondary markets. The debt note holds the underlying collateral until the loan is fully repaid."
+        "label": "Lender & Financier",
+        "headline": "Tradable notes &\nMurabaha receivables",
+        "description": "Fund conventional debt notes for fixed monthly principal and interest yield, fund Qard Hasan + Rahn at 0% interest, or finance third-party Digital Murabaha sales with fixed disclosed markup—always settled directly on-chain."
+      },
+      "shariah": {
+        "label": "Shariah Mode • AAOIFI-Aligned Architecture",
+        "headline": "Digital Murabaha & Qard Hasan + Rahn",
+        "description": "True 3-party cost-plus installment sales (prohibiting Bay' al-'Inah), 0% interest Qard Hasan with flat admin cost recovery, 100% charity-routed Gharamah late deterrents, Bay' al-Dayn par-only secondary transfers at 0% fee, and ML-DSA-87 post-quantum legal PDF attestations.",
+        "button": "Explore Shariah Finance"
       }
     },
     "marketplace": {
-      "eyebrow": "Shake Marketplace & Browse Board",
-      "headline": "Discover collateralized deals and open loan requests",
-      "description": "Share listings to the Shake Marketplace on Telegram or browse active open loan requests. Borrowers post requests backed by verified NFT collateral, and lenders fund tradable debt notes directly.",
-      "sellerBenefitTitle": "For borrowers",
-      "sellerBenefit": "Post loan requests using verified NFT collateral and your permanent 3-word reference code to connect with prospective lenders on Telegram and the Web.",
-      "buyerBenefitTitle": "For lenders & note holders",
-      "buyerBenefit": "Browse active loan requests, review public asset provenance and signed deeds, and fund loans backed by transferable on-chain debt notes.",
-      "learnMoreLabel": "Learn about Marketplace",
+      "eyebrow": "Shake Markets • For Sale, Fund Deals & Debt Notes",
+      "headline": "Discover 0% Murabaha sales, financing deals & tradable notes",
+      "description": "Browse verified Ownership NFTs offered for 0% installment buying, fund borrower requests (conventional or Qard Hasan + Rahn), or acquire active notes on the secondary market.",
+      "sellerBenefitTitle": "For sellers & borrowers",
+      "sellerBenefit": "List verified Ownership NFTs for 0% Murabaha installment buyers using 3-word QR invites, or request conventional or Qard Hasan + Rahn financing.",
+      "buyerBenefitTitle": "For buyers, financiers & note holders",
+      "buyerBenefit": "Buy items on fixed 0% cost-plus installments, fund verified deals on Base or TON, or trade active notes with atomic DvP and Bay' al-Dayn par-only enforcement.",
+      "learnMoreLabel": "Explore Markets",
       "exploreLabel": "Explore Marketplace"
     }
   },
   "marketplace": {
     "seo": {
-      "title": "Shake Markets | Tradable NFT Debt Notes on TON & Base & P2P Escrow",
-      "description": "Browse tradable NFT-backed debt notes on TON & Base to earn fixed monthly yield in TON, USDT, USDC & ETH, or trade P2P goods and services with smart-contract escrow."
+      "title": "Shake Markets | 0% Murabaha Installments, Debt Notes & P2P Escrow",
+      "description": "Browse 0% interest Digital Murabaha installment listings, tradable NFT-backed debt notes & Qard Hasan + Rahn on TON & Base, or P2P goods and services with smart-contract escrow."
     },
     "pageHeader": {
       "title": "Shake Markets",
-      "subtitle": "Choose between NFT Debt Note Markets and direct P2P goods & services.",
+      "subtitle": "Three market views matching the Shake App: 0% Installments (Murabaha), Financing & Debt Notes, and P2P Marketplace.",
       "tablistLabel": "Shake market categories"
     },
     "tabs": {
-      "debtNotes": "NFT Debt Notes",
+      "murabaha": "0% Installments (Murabaha)",
+      "debtNotes": "Financing & Debt Notes",
       "p2p": "P2P Marketplace"
     },
     "p2pPlatformNote": {
-      "text": "Interest-free, non-custodial smart-contract escrow with 2-of-3 arbitration for direct goods, services, and verified Ownership NFTs is available on Web, Telegram, iOS, and Android. Looking to fund debt via NFT Debt Notes instead?",
-      "switchToDebtNotesCta": "View NFT Debt Note Markets"
+      "text": "Interest-free, non-custodial smart-contract escrow with 2-of-3 arbitration for direct goods, services, and verified Ownership NFTs is available on Web, Telegram, iOS, and Android. Looking for 0% installment buying or debt-note financing instead?",
+      "switchToDebtNotesCta": "View Financing & Debt Notes",
+      "switchToMurabahaCta": "View 0% Installments (Murabaha)"
     },
     "debtNotes": {
       "hero": {
-        "badge": "NFT Debt Note Markets",
-        "headline": "Fund NFT-backed debt by acquiring transferable Debt Notes",
-        "description": "Browse open NFT-backed Debt Notes on Base and TON—including optional 0%-interest, 0%-late-penalty Shariah Mode listings—backed by verified Ownership NFTs and non-custodial settlements.",
+        "badge": "Financing & Debt Note Markets",
+        "headline": "Fund collateralized deals or acquire transferable Notes",
+        "description": "Browse open borrower requests and secondary notes on Base and TON—including conventional APR yield notes and 0%-interest Qard Hasan + Rahn requests with flat admin fees and charity-only Gharamah.",
         "webAppCta": "Open Debt Note Markets (Web)",
         "telegramAppCta": "Open in Telegram Mini App"
       },
       "distinction": {
         "badge": "Important Distinction",
         "title": "Buying a Debt Note is NOT buying the item directly",
-        "body": "When you buy or fund a Debt Note, you acquire the lender's on-chain right to collect loan repayments (principal plus interest) backed by the borrower's collateral NFT—you only acquire collateral rights if the borrower defaults. To buy physical goods or services directly, use the P2P Marketplace.",
+        "body": "When you buy or fund a Debt Note, you acquire the lender's on-chain right to collect repayments backed by the borrower's collateral NFT (or Rahn pledge). To buy an item on 0% cost-plus installments, use the Murabaha tab; to buy goods directly, use the P2P Marketplace.",
         "switchToP2pCta": "Switch to P2P Marketplace"
       },
       "availability": {
         "badge": "Platform Availability",
-        "title": "Available on Web & Telegram Mini App Only",
-        "description": "NFT Debt Note Markets are exclusively available in the Shake Web App and Telegram Mini App. They are not available on the iOS or Android native mobile apps."
+        "title": "Available on Web, Telegram & Farcaster",
+        "description": "NFT Debt Note Markets are available in the Shake Web App, Telegram Mini App, and Farcaster. They are not available on the iOS or Android native mobile apps."
       },
       "benefits": [
         {
@@ -244,17 +304,17 @@
       "openData": {
         "badge": "Public Market Snapshot",
         "title": "Open Debt Notes & Loan Requests (Market Snapshot JSON)",
-        "description": "Download a single public, unauthenticated market snapshot JSON of all currently open NFT Debt Note opportunities.",
+        "description": "Download a single public, unauthenticated market snapshot JSON of all open opportunities—exposing financing_mode (\"conventional_loan\", \"qard_hasan\", or \"murabaha\") and is_interest_free fields.",
         "downloadLabel": "Download Market Snapshot JSON"
       },
       "verifiedContracts": {
         "badge": "Verified Mainnet Settlement",
-        "summary": "All originations, repayments, cure windows, and secondary DvP fills execute directly on Base Mainnet (Sourcify-verified) and TON Mainnet.",
+        "summary": "All originations, Qard Hasan + Rahn loans, cure windows, and secondary DvP / par-only fills execute directly on Base Mainnet v2 (Sourcify-verified) and TON Mainnet v2.",
         "viewAllLabel": "All Verified Contracts"
       },
       "trust": {
         "title": "Ready to explore NFT Debt Notes?",
-        "description": "Access NFT Debt Note Markets directly from your browser or inside Telegram. Not available in the iOS or Android native apps.",
+        "description": "Access NFT Debt Note Markets directly from your browser, inside Telegram, or on Farcaster. Not available in the iOS or Android native apps.",
         "nftCtaLabel": "Learn about Ownership NFTs"
       }
     },
@@ -317,7 +377,63 @@
       "title": "Discovery with a safer way to transact",
       "description": "Marketplace helps buyers and sellers find each other. Whether discovering deals in the Telegram channel or importing external listings via @ShakeDefiBot, Shake gives both sides transparent, interest-free non-custodial smart-contract escrow protection with 2-of-3 arbitration."
     },
-    "howItWorksLabel": "How Shake works"
+    "howItWorksLabel": "How Shake works",
+    "murabaha": {
+      "hero": {
+        "badge": "Digital Murabaha • 0% Interest Installments",
+        "headline": "Buy verified assets on fixed 0%-interest installments",
+        "description": "Sellers list verified Ownership NFTs for sale, buyers join to pay in fixed cost-plus installments, and financiers pay the seller directly on-chain—with no Bay' al-'Inah and no compounding late fees.",
+        "webAppCta": "Open Market (Web App)",
+        "telegramAppCta": "Open in Telegram Mini App",
+        "shariahGuideCta": "How Shariah Mode Works"
+      },
+      "distinction": {
+        "badge": "True Trade, Not a Cash Loan",
+        "title": "Direct 3-party sale with Rahn collateral lock",
+        "body": "Unlike a cash loan against an item you already own, Digital Murabaha requires a third-party seller who receives the spot cost price directly on-chain when the financier activates the deal. Ownership NFT stays locked as Rahn until installments are paid off.",
+        "termsCta": "Read Murabaha Master Terms v1"
+      },
+      "availabilityBody": "0% Installment Murabaha markets and financing boards are available in the Shake Web App, Telegram Mini App, and Farcaster (not on iOS or Android native apps).",
+      "stagesHeading": "From Seller Listing to Active Receivable in 3 Stages",
+      "stagesDescription": "Mirrors the Market → For Sale, Fund Deals, and Receivables workflow inside the Shake app.",
+      "stages": [
+        {
+          "title": "1. For Sale (Seller Lists)",
+          "description": "Seller lists a verified Ownership NFT with a spot cost price and shares to the open board or via a 3-keyword QR invite."
+        },
+        {
+          "title": "2. Fund Deals (Buyer & Financier Match)",
+          "description": "A buyer claims the listing for 0% installments; a financier proposes a fixed markup and schedule; all 3 parties sign the Layer 2 PDF."
+        },
+        {
+          "title": "3. Active Murabaha Receivable",
+          "description": "Financier pays the seller on-chain, the NFT locks as Rahn, and the buyer pays fixed 0%-interest installments (with optional Ibra' rebates or 0%-fee par transfers)."
+        }
+      ],
+      "roles": [
+        {
+          "title": "For Sellers",
+          "description": "Receive immediate spot crypto payout (minus 0.5% marketplace commission) when a financier funds your buyer's installment purchase."
+        },
+        {
+          "title": "For Buyers",
+          "description": "Acquire verified items at a transparent fixed costPrice + markup with 0% interest, no compounding penalties, and ≥21-day cure protections."
+        },
+        {
+          "title": "For Financiers",
+          "description": "Finance real-world asset trades with fixed disclosed markup, voluntary Ibra' rebate controls, and 0%-fee par-only secondary liquidity."
+        }
+      ],
+      "verifiedContracts": {
+        "badge": "Verified Mainnet Murabaha Contracts",
+        "summary": "All Digital Murabaha sales settle directly on ShakeMurabahaVault (Base Mainnet, Sourcify-verified) and ShakeMurabahaCollectionTON (TON Mainnet).",
+        "shariahLinkLabel": "Full Shariah Architecture"
+      },
+      "cta": {
+        "title": "Ready to explore 0% Murabaha Installments?",
+        "description": "Browse For Sale listings or Fund Deals directly in the Shake Web App or Telegram Mini App."
+      }
+    }
   },
   "howItWorks": {
     "seo": {
@@ -326,15 +442,17 @@
     },
     "pageHeader": {
       "title": "How Shake Works",
-      "subtitle": "Two ways to use Shake DeFi: tradable NFT-backed Debt Notes and smart-contract payment escrow.",
+      "subtitle": "Three ways to use Shake DeFi: Tradable Debt Notes, Shariah Financing (Murabaha & Qard Hasan + Rahn), and Smart Escrow.",
       "tablistLabel": "Shake product guides"
     },
     "tabs": {
       "debtNotes": "Tradable Debt Notes",
+      "shariah": "Shariah Financing",
       "escrow": "Smart Escrow"
     },
     "escrowTabNote": {
-      "text": "Smart-contract escrow for direct goods and services is available on Web, Telegram, iOS, and Android. Looking to learn how NFT-backed Debt Notes work instead?",
+      "text": "Smart-contract escrow for direct goods and services is available on Web, Telegram, iOS, and Android. Looking for financing guides instead?",
+      "switchToShariahCta": "View Shariah Financing",
       "switchToDebtNotesCta": "View Tradable Debt Notes"
     },
     "debtNotes": {
@@ -354,8 +472,8 @@
       },
       "availability": {
         "badge": "Platform Availability",
-        "title": "Web & Telegram Mini App Only",
-        "description": "Tradable Debt Notes are available exclusively in the Shake Web App and Telegram Mini App. They are not available on the iOS or Android native mobile apps."
+        "title": "Web, Telegram & Farcaster Only",
+        "description": "Tradable Debt Notes are available in the Shake Web App, Telegram Mini App, and Farcaster. They are not available on the iOS or Android native mobile apps."
       },
       "stepsHeading": "From verified asset to tradable Debt Note in 4 steps",
       "stepsDescription": "Non-custodial smart contracts on Ethereum Base and TON enforce every payment, transfer, and collateral rule automatically.",
@@ -417,7 +535,7 @@
       "verifiedContractsCta": "Inspect Verified Mainnet Contracts",
       "cta": {
         "header": "Ready to explore Tradable Debt Notes?",
-        "subhead": "Review open opportunities, verified Ownership NFT documents, and repayment schedules in the Shake Web App or Telegram Mini App. Not available on iOS or Android native apps.",
+        "subhead": "Review open opportunities, verified Ownership NFT documents, and repayment schedules in the Shake Web App, Telegram Mini App, or Farcaster. Not available on iOS or Android native apps.",
         "browseMarketsButton": "Explore Debt Note Markets",
         "webAppButton": "Open Web App",
         "telegramButton": "Open in Telegram Mini App"
@@ -455,6 +573,73 @@
       "timedBody": "Agree on a holding period. Shake DeFi is the arbiter if a dispute arises.",
       "quorumTitle": "2-of-3 escrow",
       "quorumBody": "Choose your own arbiter. The arbiter breaks ties in disputes between buyer and merchant and earns a 0.5% commission on the transaction amount."
+    },
+    "shariah": {
+      "hero": {
+        "badge": "Shariah Mode • Digital Murabaha & Qard Hasan + Rahn",
+        "headline": "How Shariah-Aligned Financing Works on Shake",
+        "description": "Toggle Shariah Mode in the Shake Web App or Telegram Mini App to use genuine 3-party Digital Murabaha installment buying or 0%-interest Qard Hasan + Rahn collateral financing—with zero Riba and on-chain charity Gharamah.",
+        "fullGuideCta": "Open Full Shariah Architecture",
+        "marketCta": "Browse 0% Installments (Murabaha)"
+      },
+      "murabahaHeading": "Digital Murabaha in 4 Steps",
+      "murabahaSubhead": "3-party cost-plus deferred sale with direct third-party seller payout.",
+      "murabahaSteps": [
+        {
+          "title": "Seller lists a verified Ownership NFT",
+          "description": "The seller sets a spot cost price and publishes the item to Market → For Sale or invites a buyer directly with a 3-keyword QR link."
+        },
+        {
+          "title": "Buyer joins & Financier submits markup",
+          "description": "The buyer opts for 0% installment buying, and a financier proposes a fixed disclosed profit markup and installment schedule."
+        },
+        {
+          "title": "3-party PDF & PQC attestation signing",
+          "description": "Seller, Buyer, and Attestor sign the deterministic Layer 2 Murabaha PDF (with SHA-512 + ML-DSA-87 post-quantum attestation)."
+        },
+        {
+          "title": "Direct vendor payout & Rahn repayment",
+          "description": "Financier pays the seller directly on-chain (minus 0.5% seller commission), the NFT locks as Rahn, and the buyer pays fixed 0% installments."
+        }
+      ],
+      "qardHeading": "Qard Hasan + Rahn in 3 Steps",
+      "qardSubhead": "True 0% interest financing against an already-owned Ownership NFT.",
+      "qardSteps": [
+        {
+          "title": "Request 0% Qard Hasan Financing",
+          "description": "With Shariah Mode active, pledge your verified Ownership NFT at 0.00% APR with a transparent flat administrative cost recovery fee."
+        },
+        {
+          "title": "Lock Rahn & Receive Funds",
+          "description": "Accept a lender's 0% offer (with allowlisted charity Gharamah rail), lock your Ownership NFT as Rahn in the v2 vault, and receive funds."
+        },
+        {
+          "title": "Repay Principal & Reclaim NFT",
+          "description": "Pay principal installments with zero interest and ≥21-day cure protection, then withdraw your Ownership NFT back to your wallet."
+        }
+      ],
+      "safeguards": [
+        {
+          "title": "Bay' al-'Inah Prohibited",
+          "description": "Murabaha contracts strictly require a distinct third-party seller wallet on-chain."
+        },
+        {
+          "title": "100% Charity-Routed Gharamah",
+          "description": "Late deterrents route only to allowlisted segregated charity wallets—business wallets are blocked."
+        },
+        {
+          "title": "Bay' al-Dayn Par-Only Exchange (0% Fee)",
+          "description": "Murabaha and Qard Hasan notes can only be transferred at exact remaining balance in the same currency."
+        },
+        {
+          "title": "Voluntary Early-Payoff Ibra'",
+          "description": "Note holders can grant discretionary on-chain rebates via grantIbraRebate when a buyer settles early."
+        }
+      ],
+      "cta": {
+        "header": "Explore Shariah Mode on Shake",
+        "subhead": "Review the comparison table, verified charity wallets, and immutable Layer 1 legal terms."
+      }
     }
   },
   "getPaid": {
@@ -545,7 +730,15 @@
         "url": "/"
       },
       {
-        "label": "NFT",
+        "label": "Shariah Finance",
+        "url": "/shariah"
+      },
+      {
+        "label": "Markets",
+        "url": "/marketplace"
+      },
+      {
+        "label": "Assets",
         "url": "/nft"
       },
       {
@@ -553,20 +746,12 @@
         "url": "/how-it-works"
       },
       {
-        "label": "Marketplace",
-        "url": "/marketplace"
+        "label": "Secure Payments",
+        "url": "/secure-payments"
       },
       {
         "label": "E-Commerce",
         "url": "/e-commerce"
-      },
-      {
-        "label": "Get Paid",
-        "url": "/get-paid"
-      },
-      {
-        "label": "Send Payments",
-        "url": "/send-payments"
       },
       {
         "label": "White Paper",
@@ -576,7 +761,9 @@
     "button": "Available Now",
     "contactLabel": "Contact Us",
     "contactEmail": "matt@shakedefi.com",
-    "copyright": "© 2026 Shake Defi, Inc."
+    "copyright": "© 2026 Shake Defi, Inc.",
+    "murabahaTermsLabel": "Murabaha Terms",
+    "qardHasanTermsLabel": "Qard Hasan Terms"
   },
   "privacyPolicy": {
     "heading": "Privacy Policy",
@@ -626,11 +813,11 @@
       },
       {
         "question": "How do I get started?",
-        "answer": "You can get started across multiple platforms:\n- **Web App**: Open the [Shake Web App](https://app.shakedefi.com) in any desktop or mobile browser for Tradable Debt Notes, Ownership NFTs, Smart-Contract Escrow, Coinbase Embedded Wallet, and fiat onramp/offramp on Base.\n- **Telegram**: Chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot) or open the [Telegram Mini App](https://t.me/ShakeDefiBot/app) for Tradable Debt Notes, escrow deals, TON/USDT wallet payments, plus Coinbase Base wallet and fiat onramp/offramp.\n- **iOS & Android**: [Download the mobile app](https://shakedefi.com) for Smart-Contract Escrow, Ownership NFTs, Coinbase Embedded Wallet, and fiat onramp/offramp.\n- **Farcaster**: Open the [Shake mini-app on Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) to transact with your native Base ETH wallet."
+        "answer": "You can get started across multiple platforms:\n- **Web App**: Open the [Shake Web App](https://app.shakedefi.com) in any desktop or mobile browser for Tradable Debt Notes, Shariah Mode (Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs, Smart-Contract Escrow, Coinbase Embedded Wallet, and fiat onramp/offramp on Base.\n- **Telegram**: Chat with [@ShakeDefiBot](https://t.me/ShakeDefiBot) or open the [Telegram Mini App](https://t.me/ShakeDefiBot/app) for Debt Notes, Digital Murabaha, Qard Hasan + Rahn, escrow deals, TON/USDT wallet payments, plus Coinbase Base wallet and fiat onramp/offramp.\n- **Farcaster**: Open the [Shake mini-app on Farcaster](https://farcaster.xyz/miniapps/4LNSH2r_Bkx7/shake-defi) for full financing access (Debt Notes, Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs, and Smart-Contract Escrow with your native Base ETH wallet.\n- **iOS & Android**: [Download the mobile app](https://shakedefi.com) for Smart-Contract Escrow, Ownership NFTs, Coinbase Embedded Wallet, and fiat onramp/offramp."
       },
       {
         "question": "Which platforms and wallets does Shake DeFi support?",
-        "answer": "Shake DeFi is available on the Web App, Telegram, iOS, Android, and Farcaster, supporting:\n- **Web App & Telegram Mini App** (MetaMask, Coinbase Embedded Wallet, Telegram Wallet, Tonkeeper): Full access to Tradable NFT-Backed Debt Notes on Base and TON, Ownership NFTs, Smart-Contract Escrow, and Coinbase fiat onramp/offramp on Base.\n- **Coinbase Embedded Wallet** (iOS & Android): Smart-Contract Escrow, Ownership NFTs, fiat onramp/offramp, and Rubic currency swapping (Debt Notes are not available on iOS or Android).\n- **Native ETH Wallet** (Farcaster): Transact on Ethereum Base directly from your Farcaster client."
+        "answer": "Shake DeFi is available on the Web App, Telegram, Farcaster, iOS, and Android, supporting:\n- **Web App, Telegram Mini App & Farcaster** (MetaMask, Coinbase Embedded Wallet, Telegram Wallet, Tonkeeper, Native Base ETH Wallet): Full access to Conventional Tradable Debt Notes, Shariah Mode (Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs, Smart-Contract Escrow, and Coinbase fiat onramp/offramp on Base.\n- **Coinbase Embedded Wallet** (iOS & Android): Smart-Contract Escrow, Ownership NFTs, fiat onramp/offramp, and Rubic currency swapping (Financing Markets / Debt Notes are not available on iOS or Android)."
       },
       {
         "question": "What is Post to Marketplace?",
@@ -775,13 +962,67 @@
       {
         "question": "What is the 3-keyword asset reference code?",
         "answer": "Every physical asset minted on Shake is assigned a permanent numeric asset reference on-chain. Shake's backend resolves each permanent reference to three memorable keywords (for example: *falcon • summit • ember*). This makes it intuitive for buyers, sellers, and arbiters to verify and look up the specific item and its associated smart contract deed."
+      },
+      {
+        "question": "Is Shake DeFi formally Shariah-certified?",
+        "answer": "No—we do not claim formal Shariah-board certification until an independent Shariah advisory review is completed. Instead, Shake transparently positions Shariah Mode as **AAOIFI-aligned, 0% Riba & Murabaha-ready architecture**. Every smart contract on Base and TON, charity allowlist address, and immutable [Murabaha Master Terms v1](/legal/nft-murabaha/shake-nft-murabaha-v1/en/) and [Qard Hasan Terms v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) is publicly inspectable on [the Shariah Finance page](/shariah)."
+      },
+      {
+        "question": "How does Digital Murabaha differ from a cash loan (and why is Bay' al-'Inah blocked)?",
+        "answer": "Under AAOIFI Shariah standards, buying an item from a borrower and immediately reselling it back to the same borrower on installments is *Bay' al-'Inah* (prohibited disguised interest). In Shake Shariah Mode, **Digital Murabaha** enforces a genuine 3-party trade on-chain: a third-party **Seller** lists a verified Ownership NFT, a **Buyer** joins for 0% installments, and a **Financier** pays the Seller's spot `costPrice` directly on-chain (`seller != buyer && seller != financier`) before reselling to the Buyer at `costPrice + fixedProfitMarkup`. If you already own an item and need liquidity, use **Qard Hasan + Rahn** (0% interest) instead."
+      },
+      {
+        "question": "What is Qard Hasan + Rahn, and how do v2 fees stay Shariah-compliant?",
+        "answer": "**Qard Hasan + Rahn** in Shake Shariah Mode is a 0.00% APR loan (`periodicRateBps == 0` enforced on-chain) secured by locking your verified Ownership NFT as *Rahn* (pledge). Under AAOIFI rules, percentage origination fees on a loan are treated as *Riba*, so Shake's v2 Base and TON contracts charge only a fixed, flat actual-cost administrative fee on Qard Hasan deals—never a percentage fee tied to loan principal."
+      },
+      {
+        "question": "Where do late-payment deterrents (Gharamah) go in Shariah Mode?",
+        "answer": "In Shariah Mode (both Digital Murabaha and Qard Hasan + Rahn), late-payment deterrents (*Gharamah*) never generate profit for the financier, note holder, or Shake. Smart contracts route 100% of any late deterrent on-chain exclusively to an allowlisted segregated charity wallet (business wallets are blocked in contract code), which is disbursed monthly to Autism Speaks Inc. (EIN 20-2329938). Total deferred obligation never compounds."
+      },
+      {
+        "question": "Why are Murabaha and Qard Hasan notes locked to par value (Bay' al-Dayn) on secondary markets?",
+        "answer": "Under AAOIFI Shariah rules, an outstanding Murabaha or Qard Hasan receivable is a monetary debt (*Dayn*) that cannot be traded for cash at a discount or premium. On Shake Shariah Mode, both `DebtNoteDirectExchangeV2` (Base) and `DebtNoteDirectExchangeTON` (TON) enforce *Bay' al-Dayn* par-only transfers on-chain: the asking price is locked to the exact remaining unpaid balance in the same currency with a **0% exchange fee**."
+      },
+      {
+        "question": "What is an Ibra' rebate in Digital Murabaha?",
+        "answer": "In Shariah Mode, a buyer may prepay their remaining Murabaha balance at any time, and the current note holder may voluntarily grant a discretionary **Ibra'** (early-settlement rebate) on-chain via `grantIbraRebate`, reducing the buyer's remaining deferred balance (without any pre-contracted interest discount obligation)."
+      },
+      {
+        "question": "What are the 3-layer legal archives and ML-DSA-87 post-quantum PDF attestations in Shariah Mode?",
+        "answer": "Every Shariah Mode Digital Murabaha deal binds three verification layers: (1) immutable Layer 1 master terms published on shakedefi.com, (2) a deterministic Layer 2 deal PDF signed sequentially by Seller, Buyer, and Attestor with wallet signatures (EIP-712 on Base or Tonkeeper `signData` on TON), and (3) a SHA-512 digest + **FIPS 204 ML-DSA-87** (with Ed25519) post-quantum cryptographic attestation downloadable as a `.attestation.json` file."
       }
     ],
     "cta": {
       "header": "Can't find the answer\nyou're looking for?",
       "subhead": "The Shake team is here to help with any questions you may have.",
       "button": "Contact the team"
-    }
+    },
+    "quickFilters": [
+      {
+        "label": "All",
+        "query": ""
+      },
+      {
+        "label": "Shariah & Murabaha",
+        "query": "Shariah"
+      },
+      {
+        "label": "NFTs & RWAs",
+        "query": "NFT"
+      },
+      {
+        "label": "Escrow & Protection",
+        "query": "escrow"
+      },
+      {
+        "label": "Marketplace",
+        "query": "Marketplace"
+      },
+      {
+        "label": "Fees & Swapping",
+        "query": "fee"
+      }
+    ]
   },
   "ecommerce": {
     "title": "Start Accepting Crypto",
@@ -1086,8 +1327,8 @@
   },
   "nft": {
     "seo": {
-      "title": "Physical Asset & Digital NFTs | Shake DeFi",
-      "description": "Mint, verify, and trade NFTs representing real-world physical assets or digital images on Base and TON with 0.1% direct wallet-authorized sales."
+      "title": "Assets: Physical & Digital Ownership NFTs | Shake DeFi",
+      "description": "Mint, verify, and trade Ownership NFTs for real-world physical assets or digital images on Base and TON—for 0.1% direct sales, 0% Digital Murabaha installments, or Rahn/loan collateral."
     },
     "hero": {
       "chip": "Base (ERC-721) & TON Networks",
@@ -1287,6 +1528,383 @@
       "description": "Connect your wallet, sign your ownership deed, and issue your real-world asset or digital image on Base or TON in minutes.",
       "cta": "Get Started",
       "subtext": "Available on iOS, Android, Telegram, Farcaster, and Web Browser • Non-custodial"
+    },
+    "financingUtility": {
+      "badge": "Financing & Shariah Utility",
+      "headline": "Sell on 0% Installments or Pledge as Rahn Collateral",
+      "subheadline": "Every Ownership NFT minted in your Assets tab works across both conventional financing and Shariah Mode on Web and Telegram.",
+      "murabaha": {
+        "badge": "Digital Murabaha",
+        "title": "Sell Your Asset NFT on 0% Installments",
+        "description": "List any verified Ownership NFT in Market → For Sale with a spot price. A financier pays you immediately on-chain while the buyer repays the financier in fixed 0%-interest cost-plus installments.",
+        "guideCta": "How Digital Murabaha Works",
+        "termsCta": "Murabaha Master Terms v1"
+      },
+      "rahn": {
+        "badge": "Qard Hasan + Rahn & Debt Notes",
+        "title": "Pledge Your Asset NFT Without Selling It",
+        "description": "Keep physical possession of your property while locking your Ownership NFT as Rahn for a 0%-interest Qard Hasan loan (flat admin fee only) or as collateral for a conventional Debt Note.",
+        "guideCta": "Explore Qard Hasan + Rahn",
+        "termsCta": "Qard Hasan Terms v1"
+      }
+    }
+  },
+  "shariah": {
+    "seo": {
+      "title": "Shariah Finance: Digital Murabaha & Qard Hasan + Rahn | Shake DeFi",
+      "description": "AAOIFI-aligned 0% Riba financing on TON & Base: 3-party Digital Murabaha installments, Qard Hasan + Rahn loans, charity-routed Gharamah, Bay al-Dayn par-only transfers, and ML-DSA-87 PDF attestations."
+    },
+    "hero": {
+      "badge": "AAOIFI-Aligned Architecture • Independent Shariah Review Pending",
+      "headline": "0%-Riba Digital Murabaha &\nQard Hasan + Rahn",
+      "subheadline": "Built on dedicated non-upgradeable smart contracts on Base and TON with third-party seller disbursement, charity-only Gharamah late deterrents, Bay' al-Dayn par-only note transfers, and post-quantum signed legal PDFs.",
+      "murabahaMarketCta": "Browse 0% Installments (Murabaha)",
+      "webAppCta": "Open Web App",
+      "telegramAppCta": "Open Telegram Mini App",
+      "honestyBadge": "Disclosure",
+      "honestyTitle": "Not Yet Formally Shariah-Certified",
+      "honestyBody": "Shake DeFi's Shariah Mode is engineered around AAOIFI standards (no Bay' al-'Inah, no interest, charity-only Gharamah, and par-only Bay' al-Dayn transfers). Until independent Shariah board review is completed, we present this transparently as Interest-Free & Murabaha-Ready Architecture—and publish every contract and legal archive for open audit.",
+      "availabilityBadge": "Platform Availability",
+      "availabilityTitle": "Web App, Telegram Mini App & Farcaster",
+      "availabilityBody": "Digital Murabaha and Qard Hasan + Rahn financing are available on the Shake Web App, Telegram Mini App, and Farcaster (not on iOS or Android native apps)."
+    },
+    "comparison": {
+      "badge": "Side-by-Side Architecture",
+      "headline": "Compare Shake Financing & Escrow Modes",
+      "subhead": "Every rule below is enforced on-chain by non-upgradeable Base and TON smart contracts.",
+      "caption": "Comparison of Digital Murabaha, Qard Hasan + Rahn, Conventional Debt Notes, and Smart Escrow",
+      "headers": {
+        "feature": "Feature",
+        "murabaha": "Digital Murabaha",
+        "qardHasan": "Qard Hasan + Rahn",
+        "conventional": "Conventional Debt Notes",
+        "escrow": "Smart Escrow"
+      },
+      "rows": [
+        {
+          "feature": "Economic Structure",
+          "murabaha": "3-party cost-plus deferred sale (Seller → Financier → Buyer). Bay' al-'Inah prohibited.",
+          "qardHasan": "0% interest loan against an already-owned Ownership NFT pledged as Rahn.",
+          "conventional": "Collateralized amortizing crypto loan (1–60 months) backed by an Ownership NFT.",
+          "escrow": "Non-custodial payment holding safe for direct goods, services, and P2P commerce."
+        },
+        {
+          "feature": "Interest (Riba)",
+          "murabaha": "0% APR. Fixed costPrice + disclosed fixedProfitMarkup = deferredSalePrice.",
+          "qardHasan": "0% APR (hard-enforced periodicRateBps == 0).",
+          "conventional": "Agreed fixed periodic APR set in the loan offer.",
+          "escrow": "0% interest (payment holding only)."
+        },
+        {
+          "feature": "Platform Fee",
+          "murabaha": "0.5% (50 bps) seller-side marketplace commission deducted from seller spot payout.",
+          "qardHasan": "Flat actual-cost administrative fee only (v2 contracts eliminate percentage origination fees).",
+          "conventional": "0.5% (50 bps) protocol origination fee on funded principal.",
+          "escrow": "0.1% timed escrow; 1% for 2-of-3 chosen-arbiter escrow."
+        },
+        {
+          "feature": "Late Payment Rule",
+          "murabaha": "Charity-only Gharamah routed 100% on-chain to allowlisted charity; price never compounds.",
+          "qardHasan": "Charity-only Gharamah routed 100% on-chain to allowlisted charity; 0% profit to lender.",
+          "conventional": "Agreed late penalty rate applies to overdue installments.",
+          "escrow": "Dispute evidence reviewed by Shake or chosen 2-of-3 arbiter."
+        },
+        {
+          "feature": "Secondary Market",
+          "murabaha": "Bay' al-Dayn guard: par-only transfer (price == remaining balance, 0% exchange fee).",
+          "qardHasan": "Bay' al-Dayn guard: par-only transfer (price == remaining balance, 0% exchange fee).",
+          "conventional": "Open market pricing via atomic DvP exchange (0.1% fee) with paydown protection.",
+          "escrow": "Not transferable (direct buyer-merchant settlement)."
+        },
+        {
+          "feature": "Collateral & Safeguards",
+          "murabaha": "Ownership NFT locked as Rahn; ≥21d cure window; voluntary early-payoff Ibra' rebate.",
+          "qardHasan": "Ownership NFT locked as Rahn; ≥21d cure window; $0-deficiency & surplus return.",
+          "conventional": "Ownership NFT locked in vault; zero oracles, zero margin calls, ≥21d cure window.",
+          "escrow": "0–180 day holding period with signed mutual agreement."
+        },
+        {
+          "feature": "Governing Legal Terms",
+          "murabaha": "shake-nft-murabaha-v1 + Layer 2 deal PDF + ML-DSA-87 attestation.",
+          "qardHasan": "shake-nft-qard-hasan-v1 immutable master terms.",
+          "conventional": "shake-nft-collateral-loan-v1 immutable master terms.",
+          "escrow": "In-app signed transaction agreement + Terms of Service."
+        }
+      ]
+    },
+    "murabaha": {
+      "badge": "Halal Installment Buying",
+      "headline": "How Digital Murabaha Works",
+      "description": "A genuine 3-party cost-plus deferred sale. A seller lists a verified Ownership NFT, a buyer joins to buy on 0% installments, and a financier purchases the asset directly from the seller on-chain and resells it to the buyer at a fixed, transparently disclosed markup.",
+      "antiInahBadge": "No Bay' al-'Inah",
+      "antiInahTitle": "Enforced Third-Party Seller Payout On-Chain",
+      "antiInahBody": "Turning a cash loan against an item the borrower already owns into a buyback sale (Bay' al-'Inah) violates AAOIFI rules. ShakeMurabahaVault and ShakeMurabahaCollectionTON require a distinct third-party Seller wallet (seller != buyer and seller != financier) and route the spot costPrice directly to the Seller on activation.",
+      "steps": [
+        {
+          "title": "Seller Lists Ownership NFT (For Sale)",
+          "description": "A merchant or seller lists a verified Ownership NFT with a spot cost price and shares it to Market → For Sale or via a 3-keyword QR invite."
+        },
+        {
+          "title": "Buyer Joins for 0% Installments",
+          "description": "A buyer inspects the asset deed and photos and claims the Buyer role, moving the listing into Fund Deals as Seeking Financing."
+        },
+        {
+          "title": "Financier Proposes Markup & 3 Parties Sign PDF",
+          "description": "A financier submits a fixed profit markup and installment schedule. Seller, Buyer, and Attestor sequentially sign the deterministic Layer 2 Murabaha PDF and canonical acceptance digests."
+        },
+        {
+          "title": "Direct Seller Payout, Rahn Lock & Repayments",
+          "description": "The financier pays the seller's spot costPrice on-chain (minus 50 bps seller marketplace commission). The Ownership NFT stays locked as Rahn until the buyer finishes fixed 0%-interest installments—with optional voluntary Ibra' rebates for early payoff."
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Fixed Disclosed Cost + Markup",
+          "description": "costPrice + profitMarkup = deferredSalePrice is locked upfront. Total obligation never increases if an installment is late."
+        },
+        {
+          "title": "Voluntary Ibra' Rebates",
+          "description": "Buyers may prepay at any time, and the current receivable holder can grant a discretionary on-chain Ibra' rebate via grantIbraRebate."
+        },
+        {
+          "title": "Seller-Side Marketplace Commission",
+          "description": "Protocol commission (0.5% / 50 bps) is deducted from the third-party seller's spot marketplace payout—never added as interest on the buyer."
+        }
+      ],
+      "ctaMarket": "Browse 0% Installment Listings",
+      "ctaTerms": "Read Murabaha Master Terms v1"
+    },
+    "qardHasan": {
+      "badge": "0% Interest Collateral Financing",
+      "headline": "Qard Hasan + Rahn on V2 Vaults",
+      "description": "Need crypto liquidity against a verified Ownership NFT you already own? Qard Hasan + Rahn gives borrowers 0.00% interest financing while locking the Ownership NFT in a non-custodial vault as Rahn (pledge).",
+      "v2UpgradeTitle": "Why V2 Eliminated Percentage Origination Fees",
+      "v2UpgradeBody": "Under AAOIFI standards, Qard Hasan permits only an actual-cost-only flat administrative fee—never a percentage fee scaled by loan principal. Shake's v2 Base and TON contracts replace percentage origination fees on Qard Hasan deals with a transparent flat administrative cost recovery fee.",
+      "points": [
+        {
+          "title": "Hard-Enforced 0.00% Interest",
+          "description": "periodicRateBps is locked to 0 on-chain. Every scheduled repayment goes 100% toward reducing principal balance."
+        },
+        {
+          "title": "Flat Administrative Fee Only",
+          "description": "Flat cost-recovery fee is disclosed upfront in the TILA/Qard preview before signing—never scaled as interest."
+        },
+        {
+          "title": "Rahn Pledge with Consumer Cure Rights",
+          "description": "Includes ≥15-day grace, ≥21-day cure windows, up to 2 automatic cures per 365 days, $0 deficiency, and surplus return."
+        }
+      ],
+      "ctaApp": "Create Qard Hasan Request",
+      "ctaTerms": "Read Qard Hasan Terms v1"
+    },
+    "safeguards": {
+      "badge": "Smart-Contract Enforcement",
+      "headline": "Charity-Only Gharamah & Bay' al-Dayn Par Lock",
+      "subhead": "Ethical safeguards are enforced in immutable contract bytecode—not just policy copy.",
+      "gharamah": {
+        "badge": "100% Charity-Routed Late Deterrent",
+        "title": "Gharamah Charity Allowlist Rail",
+        "description": "Any late-payment deterrent on Digital Murabaha or Qard Hasan + Rahn is routed on-chain strictly to an allowlisted segregated charity wallet—never to the financier, note holder, or Shake business wallet (which the contract explicitly blocks).",
+        "beneficiaryLabel": "Designated Charity Beneficiary",
+        "baseLabel": "Base Mainnet Segregated Charity Wallet (ETH & USDC)",
+        "tonLabel": "TON Mainnet Segregated Charity Wallet (TON & USDT)",
+        "explorerLabel": "Inspect on Explorer"
+      },
+      "parOnly": {
+        "badge": "Bay' al-Dayn Guard",
+        "title": "Par-Only Secondary Transfers (0% Fee)",
+        "description": "Under AAOIFI rules, a Murabaha or Qard Hasan monetary receivable cannot be sold at a discount or premium for cash. DebtNoteDirectExchangeV2 and DebtNoteDirectExchangeTON enforce exact par settlement on-chain.",
+        "bullets": [
+          "Asking price is locked read-only to exact remaining unpaid balance in the same currency.",
+          "Exchange fee is automatically enforced at 0% (feePermille == 0) on Shariah-mode transfers.",
+          "Atomic DvP verifies live balance at execution so intervening paydowns revert stale fills."
+        ]
+      }
+    },
+    "legal": {
+      "badge": "Verifiable Legal & Cryptographic Stack",
+      "headline": "3-Layer Legal Archive & Post-Quantum Attestation",
+      "subhead": "Every Shariah financing agreement binds immutable public terms, deal-specific PDFs, and post-quantum signatures.",
+      "layers": [
+        {
+          "layerLabel": "Layer 1",
+          "title": "Immutable Public Master Terms",
+          "description": "Published static legal snapshots hosted on shakedefi.com with verifiable SHA-256 hashes referenced by every deal.",
+          "links": [
+            {
+              "label": "Murabaha Master Terms (shake-nft-murabaha-v1)",
+              "href": "/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+            },
+            {
+              "label": "Qard Hasan + Rahn Terms (shake-nft-qard-hasan-v1)",
+              "href": "/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/"
+            }
+          ]
+        },
+        {
+          "layerLabel": "Layer 2",
+          "title": "Deterministic Signed Deal PDF",
+          "description": "Each Murabaha deal generates a deterministic ReportLab contract PDF embedding costPrice, profitMarkup, charity wallet, and sequenced 3-party wallet signatures (EIP-712 / Tonkeeper signData).",
+          "links": []
+        },
+        {
+          "layerLabel": "Layer 3",
+          "title": "FIPS 204 ML-DSA-87 PQC Attestation",
+          "description": "Every signed Murabaha PDF receives a SHA-512 digest and FIPS 204 ML-DSA-87 + Ed25519 post-quantum attestation downloadable as a verifiable .attestation.json bundle.",
+          "links": []
+        }
+      ]
+    },
+    "contractsStrip": {
+      "badge": "Live Non-Upgradeable Mainnet Contracts",
+      "summary": "Inspect the live Base Mainnet (Sourcify-verified) and TON Mainnet vaults powering Digital Murabaha and Qard Hasan + Rahn.",
+      "murabahaBaseLabel": "Base MurabahaVault",
+      "murabahaTonLabel": "TON MurabahaCollection",
+      "qardBaseLabel": "Base Loans v2",
+      "qardTonLabel": "TON Loans v2",
+      "viewAllLabel": "All Mainnet Contracts"
+    },
+    "cta": {
+      "headline": "Ready to use Shariah-Aligned Financing?",
+      "description": "Toggle Shariah Mode in the Shake Web App or Telegram Mini App to buy on 0% Murabaha installments or originate Qard Hasan + Rahn.",
+      "webAppButton": "Open Web App",
+      "telegramButton": "Open in Telegram Mini App",
+      "faqButton": "Read Shariah FAQ"
+    }
+  },
+  "glossary": {
+    "atomicDvp": {
+      "badge": "On-Chain Settlement Term",
+      "title": "Atomic DvP (Delivery versus Payment)",
+      "summary": "Delivery versus Payment (DvP) means the on-chain note and the buyer's payment swap simultaneously inside a single (\"atomic\") blockchain transaction—either both settle together or neither happens, eliminating counterparty settlement risk.",
+      "bullets": [
+        "Zero escrow or middleman needed for note transfers: payment and note ownership exchange in one smart-contract call.",
+        "Front-running protection: the contract checks live remaining principal, installment, and payoff at execution, automatically reverting stale fills if the borrower just paid down the balance.",
+        "Transparent fees: 0.1% exchange fee on conventional Debt Notes; 0% fee and exact par-only settlement on Shariah-mode Murabaha and Qard Hasan notes."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Atomic DvP means"
+    },
+    "tableLinkHint": "Jump to the Shariah comparison table",
+    "base": {
+      "badge": "Blockchain Network",
+      "title": "Base (Ethereum Layer 2)",
+      "summary": "Base is a low-fee, fast Ethereum Layer 2 network incubated by Coinbase. Shake uses Base Mainnet (Chain ID 8453) to run Sourcify-verified, non-upgradeable vaults for ETH and USDC settlements.",
+      "bullets": [
+        "Works seamlessly with Coinbase Embedded Wallet, MetaMask, and Farcaster wallets.",
+        "Supports optional Coinbase fiat onramp and offramp in eligible regions.",
+        "Every primary loan, Murabaha, and exchange contract on Base is non-upgradeable and publicly inspectable on BaseScan."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Base is"
+    },
+    "ton": {
+      "badge": "Blockchain Network",
+      "title": "TON (The Open Network)",
+      "summary": "TON is a high-speed Layer 1 blockchain natively integrated with Telegram. Shake uses TON Mainnet (Network ID -239) for native TON and USDT Jetton financing, escrow, and Ownership NFTs.",
+      "bullets": [
+        "Connect directly inside Telegram using Telegram Wallet or Tonkeeper with low network fees.",
+        "Dedicated non-upgradeable Tact smart contracts mirror Base functionality with full parity.",
+        "Contract code hashes and on-chain getters are publicly inspectable on Tonviewer."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what TON is"
+    },
+    "gharamah": {
+      "badge": "Islamic Finance Safeguard",
+      "title": "Gharamah (Charity-Only Late Deterrent)",
+      "summary": "Under AAOIFI Shariah standards, late-payment penalties cannot become extra profit for a lender or financier. Gharamah is a fixed/capped late deterrent routed 100% on-chain to an allowlisted charity.",
+      "bullets": [
+        "100% of late deterrents route automatically on-chain to segregated charity wallets—zero profit to the note holder.",
+        "Shake’s business wallet is explicitly blocked in smart-contract code from receiving Gharamah.",
+        "Deferred sale price or principal never compounds when a payment is late."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Gharamah means"
+    },
+    "bayAlDayn": {
+      "badge": "Islamic Finance Rule",
+      "title": "Bay' al-Dayn (Par-Only Debt Transfer)",
+      "summary": "Under AAOIFI standards, a Murabaha or Qard Hasan receivable is a monetary debt (Dayn) that cannot be sold for cash at a discount or premium—it may only be transferred at exact par value.",
+      "bullets": [
+        "Asking price is locked read-only on-chain to the exact remaining unpaid balance in the same currency.",
+        "Secondary transfers of Shariah-mode notes carry a 0% exchange fee (feePermille == 0).",
+        "Prevents disguised interest (Riba) when receivables change hands before maturity."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Bay' al-Dayn means"
+    },
+    "postQuantum": {
+      "badge": "Long-Term Cryptographic Security",
+      "title": "Post-Quantum Attestation (ML-DSA-87)",
+      "summary": "Why it matters: Classical digital signatures (such as ECDSA and Ed25519) rely on math that future quantum computers could break, creating a \"harvest now, forge later\" threat for multi-year legal contracts and ownership deeds.",
+      "bullets": [
+        "Shake attests every signed Murabaha PDF with a SHA-512 hash plus NIST FIPS 204 ML-DSA-87 (alongside Ed25519).",
+        "Prevents future quantum adversaries from forging or altering archived deal agreements and signatures years later.",
+        "Downloadable as an independently verifiable .attestation.json bundle alongside each Layer 2 PDF."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn why post-quantum attestation matters"
+    },
+    "aaoifi": {
+      "badge": "Shariah Standards Body",
+      "title": "AAOIFI (Islamic Finance Standards)",
+      "summary": "The Accounting and Auditing Organization for Islamic Financial Institutions (AAOIFI) publishes the global Shariah standards followed across the GCC, Central Asia, UK, US, and South Asia.",
+      "bullets": [
+        "Enforces strict rules against Bay' al-'Inah (same-party buybacks) and Riba (interest or percentage loan fees).",
+        "Governs charity-only Gharamah late deterrents, voluntary Ibra' rebates, and par-only Bay' al-Dayn transfers.",
+        "Shake’s Shariah Mode is engineered around AAOIFI standards (with independent formal scholar review pending)."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what AAOIFI is"
+    },
+    "rahn": {
+      "badge": "Islamic Finance Collateral",
+      "title": "Rahn (Collateral Pledge)",
+      "summary": "Rahn is a Shariah-compliant collateral pledge securing an obligation (such as a Murabaha deferred price or Qard Hasan loan) while the borrower or buyer keeps physical possession of the item.",
+      "bullets": [
+        "Your verified Ownership NFT stays locked in a non-custodial smart-contract vault until paid in full.",
+        "Includes ≥15-day grace, ≥21-day cure windows, up to 2 automatic cures per 365 days, and 48h timelocked actual-expense caps.",
+        "Enforces $0-deficiency and full surplus return if enforcement ever occurs."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Rahn means"
+    },
+    "grace": {
+      "badge": "Consumer Protection",
+      "title": "Grace Period (≥15 Days)",
+      "summary": "Every financing deal enforces at least a 15-day grace period after an installment due date before any late notice or default clock can begin.",
+      "bullets": [
+        "Provides a ≥15-day buffer so minor timing hiccups never trigger immediate default.",
+        "Enforced directly on-chain across Base and TON smart contracts (Conventional Debt Notes, Digital Murabaha, and Qard Hasan + Rahn).",
+        "In Shariah Mode, late charges never compound—any permitted Gharamah deterrent goes 100% to allowlisted charity."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what the Grace Period means"
+    },
+    "cure": {
+      "badge": "UCC Art. 9 & Rahn Protection",
+      "title": "Cure Window (≥21 Days)",
+      "summary": "After a recorded default notice is issued, the borrower or buyer has at least 21 days to cure overdue amounts and restore the agreement to good standing without losing their Ownership NFT.",
+      "bullets": [
+        "Includes up to 2 automatic cures per 365 days—paying the overdue amount automatically reinstates the deal.",
+        "48-hour timelocked, capped actual-expense limits prevent inflated enforcement fees.",
+        "Preserves full redemption up to finalization plus $0-deficiency and surplus return under UCC Article 9."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what the Cure Window means"
+    },
+    "tila": {
+      "badge": "Upfront Cost Disclosure",
+      "title": "TILA (Truth in Lending Act Disclosure)",
+      "summary": "A standardized U.S. Truth in Lending Act summary displayed upfront before wallet signing—clearly showing APR, finance charges, flat fees, total payments, and due dates.",
+      "bullets": [
+        "Shows exact APR (locked at 0.00% APR on Qard Hasan + Rahn) and any flat administrative cost recovery fee.",
+        "Displays total scheduled repayment amount and installment dates before you authorize any transaction.",
+        "Prevents hidden fees or surprise rate escalations."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what TILA means"
     }
   }
 }

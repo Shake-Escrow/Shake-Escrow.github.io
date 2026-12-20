@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Store } from 'lucide-react';
 import Button from '../common/button';
 import Section from '../common/section';
+import { GlossaryText } from '../common/glossary-text';
 import { useContent } from '../../hooks/useContent';
 
 const MarketplaceSpotlight: React.FC = () => {
@@ -20,7 +21,7 @@ const MarketplaceSpotlight: React.FC = () => {
               {content.eyebrow}
             </div>
             <h2 className="mt-5 font-display text-3xl md:text-4xl leading-tight">{content.headline}</h2>
-            <p className="mt-5 max-w-2xl font-body text-lg text-gray-200">{content.description}</p>
+            <p className="mt-5 max-w-2xl font-body text-lg text-gray-200"><GlossaryText text={content.description} /></p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/marketplace">
                 <Button size="lg">{content.learnMoreLabel}</Button>
@@ -30,10 +31,10 @@ const MarketplaceSpotlight: React.FC = () => {
           <div className="rounded-2xl bg-white p-6 text-secondary-dark shadow-xl">
             <MapPin className="text-accent" size={28} aria-hidden="true" />
             <p className="mt-4 font-display text-2xl">{content.sellerBenefitTitle}</p>
-            <p className="mt-2 font-body text-secondary">{content.sellerBenefit}</p>
+            <p className="mt-2 font-body text-secondary"><GlossaryText text={content.sellerBenefit} /></p>
             <div className="my-5 border-t border-gray-200" />
             <p className="font-display text-2xl">{content.buyerBenefitTitle}</p>
-            <p className="mt-2 font-body text-secondary">{content.buyerBenefit}</p>
+            <p className="mt-2 font-body text-secondary"><GlossaryText text={content.buyerBenefit} /></p>
           </div>
         </div>
       </div>

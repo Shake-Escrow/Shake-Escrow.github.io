@@ -3,16 +3,17 @@ import { Link } from 'react-router-dom';
 import Section from '../components/common/section';
 import Button from '../components/common/button';
 import SEO from '../components/common/seo';
+import { GlossaryText } from '../components/common/glossary-text';
 import { useContent } from '../hooks/useContent';
 
 const renderWithRubicLink = (text: string) => {
   const parts = text.split('Rubic');
-  if (parts.length === 1) return <>{text}</>;
+  if (parts.length === 1) return <GlossaryText text={text} />;
   return (
     <>
-      {parts[0]}
+      <GlossaryText text={parts[0]} />
       <a href="https://rubic.exchange" target="_blank" rel="noopener noreferrer" className="underline decoration-[#2d3440]/40 underline-offset-4 transition-opacity hover:opacity-75">Rubic</a>
-      {parts[1]}
+      <GlossaryText text={parts[1]} />
     </>
   );
 };
@@ -75,7 +76,7 @@ const GetPaid: React.FC = () => {
                 <div id={idx === 0 ? 'keep-more-of-what-you-earn' : undefined} key={section.headline} className={`bg-[#e6e9ed] rounded-2xl py-8 px-6 md:px-12 md:py-12 flex flex-col items-start text-left h-full ${idx === 0 ? ' md:mb-0' : 'mt-8 md:mt-0'}`}>
                   <img src={imageSrc} alt={section.headline} className="w-full h-43 object-cover rounded-2xl " />
                   <h3 className="font-display font-bold text-2xl md:text-3xl text-secondary-dark mb-4" style={{letterSpacing: '-0.03em'}}>{section.headline.split('\n').map((line, idx) => (<React.Fragment key={idx}>{line}{idx < section.headline.split('\n').length - 1 && <br />}</React.Fragment>))}</h3>
-                  <p className="text-description mb-6 text-[#2d3440] opacity-90" >{section.description}</p>
+                  <p className="text-description mb-6 text-[#2d3440] opacity-90" ><GlossaryText text={section.description} /></p>
                 </div>
               );
             })}
@@ -92,7 +93,7 @@ const GetPaid: React.FC = () => {
                 </div>
                 <div className="md:w-1/2 w-full text-left">
                   <h3 className="font-display font-bold text-2xl md:text-3xl text-secondary-dark mb-4" style={{letterSpacing: '-0.03em'}}>{section.headline.split('\n').map((line, idx) => (<React.Fragment key={idx}>{line}{idx < section.headline.split('\n').length - 1 && <br />}</React.Fragment>))}</h3>
-                  <p className="text-description mb-6 text-[#2d3440] opacity-90" >{section.description}</p>
+                  <p className="text-description mb-6 text-[#2d3440] opacity-90" ><GlossaryText text={section.description} /></p>
                 </div>
               </div>
             );
@@ -109,7 +110,7 @@ const GetPaid: React.FC = () => {
                 </div>
                 <div className="md:w-1/2 w-full text-left">
                   <h3 className="font-display font-bold text-2xl md:text-3xl text-secondary-dark mb-4" style={{letterSpacing: '-0.03em'}}>{section.headline.split('\n').map((line, idx) => (<React.Fragment key={idx}>{line}{idx < section.headline.split('\n').length - 1 && <br />}</React.Fragment>))}</h3>
-                  <p className="text-description mb-6 text-[#2d3440] opacity-90" >{section.description}</p>
+                  <p className="text-description mb-6 text-[#2d3440] opacity-90" ><GlossaryText text={section.description} /></p>
                 </div>
               </div>
             );

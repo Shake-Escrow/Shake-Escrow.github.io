@@ -1,7 +1,17 @@
 export interface MainnetContractEntry {
   id: string;
   name: string;
-  roleKey: 'loanVault' | 'dvpExchange' | 'assetCollection' | 'enforcementLib' | 'metadataRenderer';
+  roleKey:
+    | 'loanVault'
+    | 'murabahaVault'
+    | 'dvpExchange'
+    | 'assetCollection'
+    | 'enforcementLib'
+    | 'enforcementLibV1'
+    | 'metadataRenderer'
+    | 'murabahaRenderer'
+    | 'legacyLoanVault'
+    | 'legacyDvpExchange';
   address: string;
   explorerUrl: string;
   sourcifyUrl?: string;
@@ -12,20 +22,27 @@ export const BASE_MAINNET_CONTRACTS = {
   networkName: 'Base Mainnet',
   primary: [
     {
-      id: 'base-loan-vault',
-      name: 'ShakeCollateralLoans',
+      id: 'base-loan-vault-v2',
+      name: 'ShakeCollateralLoans (v2)',
       roleKey: 'loanVault',
-      address: '0x979D154d041A67ebcC833928359Cf9D08D741F61',
-      explorerUrl: 'https://basescan.org/address/0x979D154d041A67ebcC833928359Cf9D08D741F61',
-      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x979D154d041A67ebcC833928359Cf9D08D741F61',
+      address: '0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d',
+      explorerUrl: 'https://basescan.org/address/0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d',
     },
     {
-      id: 'base-dvp-exchange',
-      name: 'DebtNoteDirectExchange',
+      id: 'base-murabaha-vault',
+      name: 'ShakeMurabahaVault',
+      roleKey: 'murabahaVault',
+      address: '0x793415c0a2B774021bF2Fce342C9866312a786D0',
+      explorerUrl: 'https://basescan.org/address/0x793415c0a2B774021bF2Fce342C9866312a786D0',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x793415c0a2B774021bF2Fce342C9866312a786D0',
+    },
+    {
+      id: 'base-dvp-exchange-v2',
+      name: 'DebtNoteDirectExchangeV2',
       roleKey: 'dvpExchange',
-      address: '0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E',
-      explorerUrl: 'https://basescan.org/address/0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E',
-      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E',
+      address: '0xf0AEA3BE7E4AC8047Bf38be8edA6B48592cf81a0',
+      explorerUrl: 'https://basescan.org/address/0xf0AEA3BE7E4AC8047Bf38be8edA6B48592cf81a0',
     },
     {
       id: 'base-asset-nft',
@@ -37,20 +54,54 @@ export const BASE_MAINNET_CONTRACTS = {
   ] satisfies MainnetContractEntry[],
   supporting: [
     {
-      id: 'base-enforcement-lib',
-      name: 'LoanEnforcementLib',
+      id: 'base-enforcement-lib-v2',
+      name: 'LoanEnforcementLib (v2)',
       roleKey: 'enforcementLib',
+      address: '0xA08ea8217241Cd57e6cF941108cfA294D631546c',
+      explorerUrl: 'https://basescan.org/address/0xA08ea8217241Cd57e6cF941108cfA294D631546c',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0xA08ea8217241Cd57e6cF941108cfA294D631546c',
+    },
+    {
+      id: 'base-metadata-renderer-v2',
+      name: 'NoteMetadataRenderer (v2)',
+      roleKey: 'metadataRenderer',
+      address: '0x5Ff0f84598716fF23e3044a9191c2da4eC055544',
+      explorerUrl: 'https://basescan.org/address/0x5Ff0f84598716fF23e3044a9191c2da4eC055544',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x5Ff0f84598716fF23e3044a9191c2da4eC055544',
+    },
+    {
+      id: 'base-murabaha-renderer',
+      name: 'MurabahaNoteRenderer',
+      roleKey: 'murabahaRenderer',
+      address: '0xB392d380Fa9B8BcEA5be2CF1b62eF13c8dC28045',
+      explorerUrl: 'https://basescan.org/address/0xB392d380Fa9B8BcEA5be2CF1b62eF13c8dC28045',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0xB392d380Fa9B8BcEA5be2CF1b62eF13c8dC28045',
+    },
+    {
+      id: 'base-enforcement-lib-v1',
+      name: 'LoanEnforcementLib (v1 / Murabaha)',
+      roleKey: 'enforcementLibV1',
       address: '0xf13562FBd706A4B77bEA15312f376E02c8782B52',
       explorerUrl: 'https://basescan.org/address/0xf13562FBd706A4B77bEA15312f376E02c8782B52',
       sourcifyUrl: 'https://sourcify.dev/#/lookup/0xf13562FBd706A4B77bEA15312f376E02c8782B52',
     },
+  ] satisfies MainnetContractEntry[],
+  legacy: [
     {
-      id: 'base-metadata-renderer',
-      name: 'NoteMetadataRenderer',
-      roleKey: 'metadataRenderer',
-      address: '0xB3bEd4363fbb9f60db422422fA28184500acF80c',
-      explorerUrl: 'https://basescan.org/address/0xB3bEd4363fbb9f60db422422fA28184500acF80c',
-      sourcifyUrl: 'https://sourcify.dev/#/lookup/0xB3bEd4363fbb9f60db422422fA28184500acF80c',
+      id: 'base-loan-vault-v1',
+      name: 'ShakeCollateralLoans (v1)',
+      roleKey: 'legacyLoanVault',
+      address: '0x979D154d041A67ebcC833928359Cf9D08D741F61',
+      explorerUrl: 'https://basescan.org/address/0x979D154d041A67ebcC833928359Cf9D08D741F61',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x979D154d041A67ebcC833928359Cf9D08D741F61',
+    },
+    {
+      id: 'base-dvp-exchange-v1',
+      name: 'DebtNoteDirectExchange (v1)',
+      roleKey: 'legacyDvpExchange',
+      address: '0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E',
+      explorerUrl: 'https://basescan.org/address/0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E',
     },
   ] satisfies MainnetContractEntry[],
 } as const;
@@ -60,18 +111,25 @@ export const TON_MAINNET_CONTRACTS = {
   networkName: 'TON Mainnet',
   primary: [
     {
-      id: 'ton-loan-vault',
-      name: 'Shake Collateral Loans (TON)',
+      id: 'ton-loan-vault-v2',
+      name: 'ShakeLoanCollectionTON (v2)',
       roleKey: 'loanVault',
-      address: 'EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs',
-      explorerUrl: 'https://tonviewer.com/EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs',
+      address: 'EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc',
+      explorerUrl: 'https://tonviewer.com/EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc',
     },
     {
-      id: 'ton-dvp-exchange',
-      name: 'Debt Note Direct Exchange (TON)',
+      id: 'ton-murabaha-vault',
+      name: 'ShakeMurabahaCollectionTON',
+      roleKey: 'murabahaVault',
+      address: 'EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I',
+      explorerUrl: 'https://tonviewer.com/EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I',
+    },
+    {
+      id: 'ton-dvp-exchange-v2',
+      name: 'DebtNoteDirectExchangeTON',
       roleKey: 'dvpExchange',
-      address: 'EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH',
-      explorerUrl: 'https://tonviewer.com/EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH',
+      address: 'EQANy5b2h2KA9VWf1gfcxWR5fLrUtVG_ANkb9sCLIuoRzrmc',
+      explorerUrl: 'https://tonviewer.com/EQANy5b2h2KA9VWf1gfcxWR5fLrUtVG_ANkb9sCLIuoRzrmc',
     },
     {
       id: 'ton-asset-nft',
@@ -81,4 +139,37 @@ export const TON_MAINNET_CONTRACTS = {
       explorerUrl: 'https://tonviewer.com/EQAc6BN3CEa2AtKIe98fbn1cC9vKzhCvvsP9KuDyqt4W_cDt',
     },
   ] satisfies MainnetContractEntry[],
+  legacy: [
+    {
+      id: 'ton-loan-vault-v1',
+      name: 'Shake Collateral Loans (TON v1)',
+      roleKey: 'legacyLoanVault',
+      address: 'EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs',
+      explorerUrl: 'https://tonviewer.com/EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs',
+    },
+    {
+      id: 'ton-dvp-exchange-v1',
+      name: 'Debt Note Direct Exchange (TON v1)',
+      roleKey: 'legacyDvpExchange',
+      address: 'EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH',
+      explorerUrl: 'https://tonviewer.com/EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH',
+    },
+  ] satisfies MainnetContractEntry[],
+} as const;
+
+export const SHARIAH_CHARITY_WALLETS = {
+  beneficiaryName: 'Autism Speaks Inc.',
+  beneficiaryEin: '20-2329938',
+  base: {
+    id: 'shariah-charity-base',
+    network: 'Base Mainnet',
+    address: '0x7d6A2D9Aed98B6c206b3D5F4B131C8905eDC21e3',
+    explorerUrl: 'https://basescan.org/address/0x7d6A2D9Aed98B6c206b3D5F4B131C8905eDC21e3',
+  },
+  ton: {
+    id: 'shariah-charity-ton',
+    network: 'TON Mainnet',
+    address: 'UQDowSZrpX6Etv8-0GiADAT1JkgIuMNin6Oeu_sJNjJ1T9SE',
+    explorerUrl: 'https://tonviewer.com/UQDowSZrpX6Etv8-0GiADAT1JkgIuMNin6Oeu_sJNjJ1T9SE',
+  },
 } as const;

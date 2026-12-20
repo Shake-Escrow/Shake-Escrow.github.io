@@ -54,7 +54,7 @@ const Footer: React.FC<FooterProps> = ({ platform = 'browser' }) => {
               <ul className="space-y-1 mb-3">
                 {siteContent.footer.quickLinks.map((link: {label: string, url: string}, idx: number) => (
                   <li key={idx}>
-                    {link.url.endsWith('.pdf') ? (
+                    {link.url.endsWith('.pdf') || link.url.startsWith('/legal/') ? (
                       <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-[#2d3440] hover:text-accent text-sm font-body">{link.label}</a>
                     ) : (
                       <Link to={link.url} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-[#2d3440] hover:text-accent text-sm font-body">{link.label}</Link>
@@ -88,9 +88,27 @@ const Footer: React.FC<FooterProps> = ({ platform = 'browser' }) => {
             </div>
           </div>
         </div>
-        <div className="border-t border-gray-200 pt-6 mt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-gray-200 pt-6 mt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm font-body opacity-80">{siteContent.footer.copyright}</p>
-          <div className="flex items-center gap-2 mt-4 md:mt-0 pr-20 sm:pr-24">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-2 gap-y-1 mt-2 md:mt-0 pr-0 sm:pr-20">
+            <a
+              href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-body text-[#2d3440] hover:text-accent transition-colors"
+            >
+              {siteContent.footer.murabahaTermsLabel || 'Murabaha Terms'}
+            </a>
+            <span className="text-sm text-gray-400 select-none">|</span>
+            <a
+              href="/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-body text-[#2d3440] hover:text-accent transition-colors"
+            >
+              {siteContent.footer.qardHasanTermsLabel || 'Qard Hasan Terms'}
+            </a>
+            <span className="text-sm text-gray-400 select-none">|</span>
             <Link
               to="/privacy-policy"
               className="text-sm font-body text-[#2d3440] hover:text-accent transition-colors"

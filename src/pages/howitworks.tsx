@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   ArrowRight,
+  CheckCircle2,
   Landmark,
   Lock,
   Scale,
@@ -15,12 +16,14 @@ import { GoBrowser } from 'react-icons/go';
 import Section from '../components/common/section';
 import Button from '../components/common/button';
 import SEO from '../components/common/seo';
+import { GlossaryText } from '../components/common/glossary-text';
 import { useLocale } from '../context/LocaleContext';
 import { useContent } from '../hooks/useContent';
 import EscrowOptions from '../components/common/escrow-options';
 
-type HowItWorksTab = 'debt-notes' | 'escrow';
+type HowItWorksTab = 'debt-notes' | 'shariah' | 'escrow';
 
+const HOW_TAB_ORDER: HowItWorksTab[] = ['debt-notes', 'shariah', 'escrow'];
 const DEBT_NOTES_BOARD_URL_BASE = 'https://app.shakedefi.com/support/nftLoan?tab=board';
 const TELEGRAM_MINI_APP_URL = 'https://t.me/ShakeDefiBot/app';
 
@@ -30,19 +33,28 @@ const HowItWorks: React.FC = () => {
   const siteContent = useContent('sitecontent');
   const content = siteContent.howItWorks;
 
-  const activeTab: HowItWorksTab = searchParams.get('tab') === 'escrow' ? 'escrow' : 'debt-notes';
+  const rawTab = searchParams.get('tab');
+  const activeTab: HowItWorksTab =
+    rawTab === 'shariah' ? 'shariah' : rawTab === 'escrow' ? 'escrow' : 'debt-notes';
 
   const debtNotesTabRef = useRef<HTMLButtonElement>(null);
+  const shariahTabRef = useRef<HTMLButtonElement>(null);
   const escrowTabRef = useRef<HTMLButtonElement>(null);
   const debtNotesPanelRef = useRef<HTMLDivElement>(null);
+  const shariahPanelRef = useRef<HTMLDivElement>(null);
   const escrowPanelRef = useRef<HTMLDivElement>(null);
 
   const webAppBoardUrl = `${DEBT_NOTES_BOARD_URL_BASE}&lang=${encodeURIComponent(locale)}`;
 
   const selectTab = useCallback(
     (next: HowItWorksTab, options?: { scrollPageTop?: boolean }) => {
-      setSearchParams(next === 'escrow' ? { tab: 'escrow' } : {}, { replace: true });
-      const targetTabEl = next === 'debt-notes' ? debtNotesTabRef.current : escrowTabRef.current;
+      setSearchParams(next === 'debt-notes' ? {} : { tab: next }, { replace: true });
+      const targetTabEl =
+        next === 'shariah'
+          ? shariahTabRef.current
+          : next === 'escrow'
+            ? escrowTabRef.current
+            : debtNotesTabRef.current;
       targetTabEl?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (options?.scrollPageTop && typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -56,6 +68,7 @@ const HowItWorks: React.FC = () => {
   useLayoutEffect(() => {
     const panels: Array<{ el: HTMLDivElement | null; active: boolean }> = [
       { el: debtNotesPanelRef.current, active: activeTab === 'debt-notes' },
+      { el: shariahPanelRef.current, active: activeTab === 'shariah' },
       { el: escrowPanelRef.current, active: activeTab === 'escrow' },
     ];
     for (const { el, active } of panels) {
@@ -71,14 +84,18 @@ const HowItWorks: React.FC = () => {
   // Synchronize tab selection when browser Find-in-Page opens a hidden panel via `beforematch`.
   useEffect(() => {
     const dnPanel = debtNotesPanelRef.current;
+    const shPanel = shariahPanelRef.current;
     const escPanel = escrowPanelRef.current;
     const onDebtNotesMatch = () => selectTab('debt-notes');
+    const onShariahMatch = () => selectTab('shariah');
     const onEscrowMatch = () => selectTab('escrow');
 
     dnPanel?.addEventListener('beforematch', onDebtNotesMatch);
+    shPanel?.addEventListener('beforematch', onShariahMatch);
     escPanel?.addEventListener('beforematch', onEscrowMatch);
     return () => {
       dnPanel?.removeEventListener('beforematch', onDebtNotesMatch);
+      shPanel?.removeEventListener('beforematch', onShariahMatch);
       escPanel?.removeEventListener('beforematch', onEscrowMatch);
     };
   }, [selectTab]);
@@ -88,15 +105,23 @@ const HowItWorks: React.FC = () => {
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, current: HowItWorksTab) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
+      const idx = HOW_TAB_ORDER.indexOf(current);
       let target: HowItWorksTab = current;
       if (event.key === 'Home') {
-        target = 'debt-notes';
+        target = HOW_TAB_ORDER[0];
       } else if (event.key === 'End') {
-        target = 'escrow';
+        target = HOW_TAB_ORDER[HOW_TAB_ORDER.length - 1];
+      } else if (event.key === 'ArrowRight') {
+        target = HOW_TAB_ORDER[(idx + 1) % HOW_TAB_ORDER.length];
       } else {
-        target = current === 'debt-notes' ? 'escrow' : 'debt-notes';
+        target = HOW_TAB_ORDER[(idx - 1 + HOW_TAB_ORDER.length) % HOW_TAB_ORDER.length];
       }
-      const ref = target === 'debt-notes' ? debtNotesTabRef.current : escrowTabRef.current;
+      const ref =
+        target === 'shariah'
+          ? shariahTabRef.current
+          : target === 'escrow'
+            ? escrowTabRef.current
+            : debtNotesTabRef.current;
       ref?.focus();
     }
   };
@@ -107,6 +132,7 @@ const HowItWorks: React.FC = () => {
     '/images/lender-tradable-debt-note.jpg',
   ];
   const debtNotes = content.debtNotes;
+  const shariahGuide = content.shariah;
 
   return (
     <div className="pt-20 md:pt-24 bg-white">
@@ -126,14 +152,14 @@ const HowItWorks: React.FC = () => {
             {content.pageHeader?.title || 'How Shake Works'}
           </h1>
           <p className="mt-3 mx-auto max-w-2xl font-body text-sm sm:text-base md:text-lg text-secondary leading-relaxed">
-            {content.pageHeader?.subtitle ||
-              'Two ways to use Shake DeFi: tradable NFT-backed Debt Notes and smart-contract payment escrow.'}
+            <GlossaryText text={content.pageHeader?.subtitle ||
+              'Two ways to use Shake DeFi: tradable NFT-backed Debt Notes and smart-contract payment escrow.'} />
           </p>
 
           <div
             role="tablist"
             aria-label={content.pageHeader?.tablistLabel || 'Shake product guides'}
-            className="page-tablist mt-6 flex flex-nowrap items-stretch justify-center overflow-x-auto border-b border-gray-200 max-w-xl mx-auto"
+            className="page-tablist mt-6 flex flex-nowrap items-stretch justify-start sm:justify-center overflow-x-auto border-b border-gray-200 max-w-3xl mx-auto"
           >
             <button
               ref={debtNotesTabRef}
@@ -144,7 +170,7 @@ const HowItWorks: React.FC = () => {
               tabIndex={activeTab === 'debt-notes' ? 0 : -1}
               onClick={() => selectTab('debt-notes')}
               onKeyDown={(e) => handleTabKeyDown(e, 'debt-notes')}
-              className={`page-tab flex-1 shrink-0 min-h-[44px] px-3 sm:px-6 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+              className={`page-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-3 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
                 activeTab === 'debt-notes'
                   ? 'text-secondary-dark'
                   : 'text-secondary hover:text-secondary-dark'
@@ -152,6 +178,25 @@ const HowItWorks: React.FC = () => {
             >
               <Landmark size={16} aria-hidden="true" />
               <span>{content.tabs?.debtNotes || 'Tradable Debt Notes'}</span>
+            </button>
+
+            <button
+              ref={shariahTabRef}
+              id="tab-shariah"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'shariah'}
+              tabIndex={activeTab === 'shariah' ? 0 : -1}
+              onClick={() => selectTab('shariah')}
+              onKeyDown={(e) => handleTabKeyDown(e, 'shariah')}
+              className={`page-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-3 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+                activeTab === 'shariah'
+                  ? 'text-secondary-dark'
+                  : 'text-secondary hover:text-secondary-dark'
+              }`}
+            >
+              <Scale size={16} aria-hidden="true" />
+              <span>{content.tabs?.shariah || 'Shariah Financing'}</span>
             </button>
 
             <button
@@ -163,7 +208,7 @@ const HowItWorks: React.FC = () => {
               tabIndex={activeTab === 'escrow' ? 0 : -1}
               onClick={() => selectTab('escrow')}
               onKeyDown={(e) => handleTabKeyDown(e, 'escrow')}
-              className={`page-tab flex-1 shrink-0 min-h-[44px] px-3 sm:px-6 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+              className={`page-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-3 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
                 activeTab === 'escrow'
                   ? 'text-secondary-dark'
                   : 'text-secondary hover:text-secondary-dark'
@@ -199,7 +244,7 @@ const HowItWorks: React.FC = () => {
             </h2>
 
             <p className="mt-5 mx-auto max-w-3xl font-body text-base sm:text-lg text-secondary leading-relaxed">
-              {debtNotes.hero.description}
+              <GlossaryText text={debtNotes.hero.description} />
             </p>
 
             {/* Primary CTAs (stacked on mobile portrait) */}
@@ -239,7 +284,7 @@ const HowItWorks: React.FC = () => {
                 {debtNotes.distinction.title}
               </h3>
               <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                {debtNotes.distinction.body}
+                <GlossaryText text={debtNotes.distinction.body} />
               </p>
               <button
                 type="button"
@@ -261,7 +306,7 @@ const HowItWorks: React.FC = () => {
                   {debtNotes.availability.title}
                 </h3>
                 <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                  {debtNotes.availability.description}
+                  <GlossaryText text={debtNotes.availability.description} />
                 </p>
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold font-body text-secondary-dark">
@@ -272,6 +317,10 @@ const HowItWorks: React.FC = () => {
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
                   <FaTelegramPlane size={13} aria-hidden="true" />
                   <span>Telegram Mini App</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <img src="/images/farcaster-logo.svg" alt="" className="h-3.5 w-3.5 object-contain" aria-hidden="true" />
+                  <span>Farcaster</span>
                 </span>
               </div>
             </article>
@@ -301,7 +350,7 @@ const HowItWorks: React.FC = () => {
                   </span>
                   <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{step.title}</h3>
                   <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                    {step.description}
+                    <GlossaryText text={step.description} />
                   </p>
                 </li>
               ))}
@@ -396,9 +445,9 @@ const HowItWorks: React.FC = () => {
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/25 text-secondary-dark mb-4">
                       <Icon size={22} aria-hidden="true" />
                     </div>
-                    <h3 className="font-display text-lg sm:text-xl text-secondary-dark">{item.title}</h3>
+                    <h3 className="font-display text-lg sm:text-xl text-secondary-dark"><GlossaryText text={item.title} /></h3>
                     <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                      {item.description}
+                      <GlossaryText text={item.description} />
                     </p>
                   </article>
                 );
@@ -465,7 +514,147 @@ const HowItWorks: React.FC = () => {
       </div>
 
       {/* ========================================================= */}
-      {/* TAB 2: SMART-CONTRACT ESCROW (100% PRESERVED CONTENT)     */}
+      {/* TAB 2: SHARIAH FINANCING (MURABAHA & QARD HASAN + RAHN)   */}
+      {/* ========================================================= */}
+      <div
+        ref={shariahPanelRef}
+        id="panel-shariah"
+        role="tabpanel"
+        aria-labelledby="tab-shariah"
+        {...(activeTab !== 'shariah' ? ({ hidden: 'until-found' } as Record<string, unknown>) : {})}
+      >
+        <Section bgColor="bg-white" className="pt-8 pb-12 md:pt-12">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 border border-emerald-200 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-emerald-950 mb-5">
+              <Scale size={16} className="text-emerald-800" aria-hidden="true" />
+              <span>{shariahGuide.hero.badge}</span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl text-secondary-dark leading-tight tracking-tight">
+              {shariahGuide.hero.headline}
+            </h2>
+            <p className="mt-5 mx-auto max-w-3xl font-body text-base sm:text-lg text-secondary leading-relaxed">
+              <GlossaryText text={shariahGuide.hero.description} />
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+              <Link to="/shariah" className="w-full sm:w-auto">
+                <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  {shariahGuide.hero.fullGuideCta}
+                </Button>
+              </Link>
+              <Link to="/marketplace?tab=murabaha" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  {shariahGuide.hero.marketCta}
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </Section>
+
+        <Section bgColor="bg-primary-light" className="py-12 md:py-16">
+          <div className="max-w-5xl mx-auto">
+            <div className="max-w-2xl mx-auto text-center mb-10">
+              <h2 className="font-display text-2xl sm:text-3xl text-secondary-dark">
+                {shariahGuide.murabahaHeading}
+              </h2>
+              <p className="mt-2 font-body text-base text-secondary">{shariahGuide.murabahaSubhead}</p>
+            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {shariahGuide.murabahaSteps.map((step: { title: string; description: string }, index: number) => (
+                <li key={step.title} className="rounded-3xl bg-white p-6 sm:p-7 border border-gray-200/90 shadow-xs text-left">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xl font-bold text-secondary-dark">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{step.title}</h3>
+                  <p className="mt-2 font-body text-sm sm:text-base text-secondary leading-relaxed">
+                    <GlossaryText text={step.description} />
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Section>
+
+        <Section bgColor="bg-white" className="py-12 md:py-16">
+          <div className="max-w-5xl mx-auto">
+            <div className="max-w-2xl mx-auto text-center mb-10">
+              <h2 className="font-display text-2xl sm:text-3xl text-secondary-dark">
+                {shariahGuide.qardHeading}
+              </h2>
+              <p className="mt-2 font-body text-base text-secondary">{shariahGuide.qardSubhead}</p>
+            </div>
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {shariahGuide.qardSteps.map((step: { title: string; description: string }, index: number) => (
+                <li key={step.title} className="rounded-3xl bg-[#f7f9fb] p-6 border border-gray-200 text-left">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-secondary-dark font-display text-base font-bold text-accent">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg text-secondary-dark">{step.title}</h3>
+                  <p className="mt-2 font-body text-sm text-secondary leading-relaxed"><GlossaryText text={step.description} /></p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {shariahGuide.safeguards.map((item: { title: string; description: string }) => (
+                <div key={item.title} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 text-left flex items-start gap-3">
+                  <CheckCircle2 size={20} className="text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-display text-base text-secondary-dark"><GlossaryText text={item.title} /></h3>
+                    <p className="mt-1 font-body text-sm text-secondary leading-relaxed"><GlossaryText text={item.description} /></p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <Section bgColor="bg-secondary-dark" className="py-14 md:py-20 text-white">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-white">
+              {shariahGuide.cta.header}
+            </h2>
+            <p className="mt-4 font-body text-base sm:text-lg text-gray-200 leading-relaxed">
+              {shariahGuide.cta.subhead}
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+              <Link to="/shariah" className="w-full sm:w-auto">
+                <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  {shariahGuide.hero.fullGuideCta}
+                </Button>
+              </Link>
+              <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  fullWidth
+                  className="sm:w-auto min-h-[48px] border-white text-white hover:text-secondary-dark hover:bg-white"
+                >
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <GoBrowser aria-hidden="true" />
+                    <span>{debtNotes.cta.webAppButton}</span>
+                  </span>
+                </Button>
+              </a>
+              <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  fullWidth
+                  className="sm:w-auto min-h-[48px] border-white text-white hover:text-secondary-dark hover:bg-white"
+                >
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <FaTelegramPlane aria-hidden="true" />
+                    <span>{debtNotes.cta.telegramButton}</span>
+                  </span>
+                </Button>
+              </a>
+            </div>
+          </div>
+        </Section>
+      </div>
+
+      {/* ========================================================= */}
+      {/* TAB 3: SMART-CONTRACT ESCROW (100% PRESERVED CONTENT)     */}
       {/* ========================================================= */}
       <div
         ref={escrowPanelRef}
@@ -476,17 +665,27 @@ const HowItWorks: React.FC = () => {
       >
         <Section className="pt-8 pb-12 md:pt-12" bgColor="bg-white">
           <div className="max-w-4xl mx-auto text-center">
-            {/* Subtle platform availability & cross-link back to Tradable Debt Notes */}
+            {/* Subtle platform availability & cross-link back to Tradable Debt Notes & Shariah */}
             <div className="mb-8 rounded-2xl border border-gray-200 bg-primary-light/60 px-4 py-3 text-sm font-body text-secondary flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left">
               <span>{content.escrowTabNote.text}</span>
-              <button
-                type="button"
-                onClick={() => selectTab('debt-notes', { scrollPageTop: true })}
-                className="inline-flex items-center gap-1.5 font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 shrink-0 min-h-[44px]"
-              >
-                <span>{content.escrowTabNote.switchToDebtNotesCta}</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap items-center gap-4 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => selectTab('shariah', { scrollPageTop: true })}
+                  className="inline-flex items-center gap-1.5 font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"
+                >
+                  <span>{content.escrowTabNote.switchToShariahCta}</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => selectTab('debt-notes', { scrollPageTop: true })}
+                  className="inline-flex items-center gap-1.5 font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"
+                >
+                  <span>{content.escrowTabNote.switchToDebtNotesCta}</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <h2 className="font-display text-hero text-3xl sm:text-4xl md:text-5xl text-secondary-dark mb-6">
