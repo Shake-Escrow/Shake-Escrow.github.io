@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shake NFT Murabaha Financing Terms — shake-nft-murabaha-v2</title>
+<style>body{max-width:900px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#25292e}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}code{overflow-wrap:anywhere}a{color:#005fcc}</style></head>
+<body><h1>Shake NFT Murabaha V2 Financing Terms (Staged Draft)</h1><p><a href="terms.txt" download>Download exact terms snapshot</a></p>
+<p>SHA-256: <code>842b405de88d51003afe0a3dad400899e1701f6f89f6d86cdc6b434e4d79eff8</code></p><pre>SHAKE NFT MURABAHA V2 FINANCING TERMS AND AGREEMENT (STAGED SEQUENCING DRAFT)
+Document: shake-nft-murabaha
+Version: shake-nft-murabaha-v2
+Language: en
+Effective date: Draft — Pending Shariah Review &amp; V2 Deployment
+Shake Defi, Inc.
+
+NOTICE: Version shake-nft-murabaha-v2 governs planned staged Murabaha V2 smart contracts separating Financier acquisition, constructive possession (Qabd Hukmi), risk of loss (Daman), post-acquisition Murabaha offer and acceptance (Ijab &amp; Qabul), and subsequent Rahn collateral creation. Independent Shariah Advisory Board validation is pending. Live V1 Murabaha deployments remain governed by shake-nft-murabaha-v1 until V2 activation.
+
+1. Four-Stage Sequencing, Genuine Ownership and Parties
+
+1.1 Parties and Cost-Plus Trade Structure
+These Shake NFT Murabaha V2 Financing Terms govern Shariah-aligned, asset-backed deferred-sale transactions (&#x27;Murabaha to the Purchase Orderer&#x27;) originated through the Shake V2 protocol. The third-party vendor owning and selling the asset for spot cash is the Seller (or &#x27;Supplier&#x27;); the party acquiring ownership of the asset from the Seller for spot cash and subsequently reselling it on deferred installments is the Financier; the party requesting acquisition via a Promise to Purchase and subsequently purchasing the asset on deferred installments is the Buyer; and the lawful holder of the ERC-721 or TEP-62 Murabaha Receivable Note from time to time is the Note Holder. Shake Defi, Inc. (&#x27;Company&#x27; or &#x27;Shake&#x27;) provides software protocol infrastructure, smart contracts, and cryptographic attestation services. Shake is not a bank, lender, credit broker, financial advisor, debt collector, or repossession agent, and does not fund transactions, underwrite credit, guarantee payment, or purchase collateral.
+
+1.2 Chronological Four-Stage Execution (Wa&#x27;d -&gt; Acquisition -&gt; Ijab &amp; Qabul -&gt; Rahn)
+Every Murabaha V2 transaction strictly enforces the following chronological stages on-chain and in legal documentation:
+(a) Stage 0 — Non-Sale Promise to Purchase (Wa&#x27;d) and Optional Hamish Jiddiyyah: Prior to Financier acquisition, the Buyer executes a Promise to Purchase (&#x27;Wa&#x27;d&#x27;, committed as &#x27;wadHash&#x27;) requesting that the Financier acquire the identified Asset from the Seller and stating the contemplated deferred purchase terms. A Wa&#x27;d is strictly a bilateral or unilateral promise and is NOT a sale contract, creates no present ownership transfer, and creates no Rahn pledge. Where agreed at Stage 0, the Buyer may deposit refundable earnest security (&#x27;Hamish Jiddiyyah&#x27;) held in trust (&#x27;Amanah&#x27;) in the V2 contract: (i) if Stage 2 completes, the Hamish Jiddiyyah is applied toward the deferred price or refunded in full to the Buyer; (ii) if the Buyer unjustifiably refuses to complete Stage 2 after Stage 1 acquisition, the Financier may liquidate the acquired Asset and deduct solely the proved actual shortfall (&#x27;costPrice&#x27; minus net spot resale proceeds), returning any excess immediately to the Buyer without punitive forfeiture.
+(b) Stage 1 — Direct Third-Party Spot Acquisition, Constructive Possession (Qabd Hukmi), and Risk Transfer (Daman) (On-Chain Tx #1, Block N): Seller and Financier ONLY—the Buyer is not a contracting party to Stage 1, and no Buyer sale acceptance is executed prior to completion of Stage 1. The Financier remits the spot acquisition price (&#x27;costPrice&#x27;) directly to the Seller (less any agreed Seller-side marketplace commission), and the smart contract executes an on-chain transfer of the Asset NFT directly from the Seller to the Financier (&#x27;Seller -&gt; Financier&#x27;), establishing the Financier&#x27;s legal and on-chain ownership (&#x27;Milk&#x27;). Concurrently, the Seller issues an unconditional Delivery Order / Release Note (hashed on-chain as &#x27;deliveryOrderHash&#x27;) transferring full disposal and constructive possession (&#x27;Qabd Hukmi&#x27;) of the Asset to the Financier. Following Block N, the Financier genuinely bears risk of ownership and casualty loss (&#x27;Daman&#x27;) throughout the on-chain holding/possession window (&#x27;block.number &gt; acquiredBlock&#x27; and any configured &#x27;minPossessionSeconds&#x27; or possession confirmation milestone) prior to making a resale offer.
+(c) Stage 2 — Post-Acquisition Deferred Sale Offer (Ijab) and Acceptance (Qabul) (On-Chain Tx #2, Block M &gt; N): Strictly after Stage 1 acquisition confirms on-chain and the holding gate is satisfied, the Financier issues a fresh Murabaha Offer (&#x27;Ijab&#x27;) explicitly referencing the recorded &#x27;acquisitionId&#x27;, disclosing &#x27;costPrice&#x27;, fixed &#x27;profitMarkup&#x27;, and total &#x27;deferredSalePrice&#x27; (= &#x27;costPrice&#x27; + &#x27;profitMarkup&#x27;) over equal 0%-interest installments. The Buyer then executes fresh post-acquisition Acceptance (&#x27;Qabul&#x27;) referencing &#x27;acquisitionId&#x27;, whereupon ownership of the Asset NFT and underlying Asset passes from the Financier to the Buyer (&#x27;Financier -&gt; Buyer&#x27;), creating the Buyer&#x27;s deferred payment obligation.
+(d) Stage 3 — Subsequent Collateral Pledge (Rahn Creation): Only after title passes to the Buyer in Stage 2 does the Buyer execute the Rahn pledge locking the Buyer&#x27;s Asset NFT in the non-custodial vault (&#x27;Buyer -&gt; RahnVault&#x27;) to secure unpaid installments and minting the transferable Murabaha Receivable Note to the Financier. Depending on selected execution profile, Stage 2 resale and Stage 3 Rahn execute either sequentially in two explicit ordered transfers inside the Buyer&#x27;s settlement transaction (preventing unpledged collateral diversion while recording &#x27;Financier -&gt; Buyer&#x27; before &#x27;Buyer -&gt; Vault&#x27;) or across separate transactions in institutional mode.
+
+1.3 Prohibition of Bay&#x27; al-&#x27;Inah (Sale and Buyback)
+To preserve Shariah validity under AAOIFI Standard No. 8, the Seller, Buyer, and Financier must be three distinct parties (&#x27;supplier != buyer&#x27;, &#x27;supplier != financier&#x27;, and &#x27;buyer != financier&#x27;), enforced deterministically on-chain. Buying an asset from a party and reselling it to that same party on deferred terms (Bay&#x27; al-&#x27;Inah) is strictly prohibited.
+
+1.4 Genuine Asset Provenance and Anti-Double-Financing Warranty
+Before Stage 1 acquisition, the Seller warrants and provides verifiable provenance evidence showing that the Asset actually exists, matches its recorded unique identifier (&#x27;asset_identifier_hash&#x27;) and inspection/valuation records (&#x27;evidenceHash&#x27; / &#x27;appraisalHash&#x27;), is owned free and clear of undisclosed liens, and has not been pledged or financed elsewhere. Under permissionless P2P operation, certificate-of-title vehicles, vessels, aircraft, and real property remain excluded per Section 7.2; under licensed Institutional Registry Adapter mode, participating financial institutions anchor statutory title assignments or bonded warehouse receipts inside &#x27;deliveryOrderHash&#x27;.
+
+1.5 Seller-Side Marketplace Commission (Samsarah) and Zero Credit Origination Fee
+Upon completion of the Seller&#x27;s spot sale in Stage 1, the smart contract deducts a Seller-Side Marketplace Commission (default 0.5% / 50 basis points of &#x27;costPrice&#x27;, and never exceeding 5.0% / 500 basis points) from the Seller&#x27;s spot sale payout and remits it to the Company&#x27;s business wallet, disbursing net spot proceeds to the Seller. This commission is solely brokerage compensation for facilitating the Seller&#x27;s spot goods sale—NOT a credit origination fee on the Buyer&#x27;s deferred obligation. Installment payments, prepayments, and redemptions carry a 0% platform servicing fee.
+
+1.6 Testnet Transactions — Non-Binding Technology Demonstrations
+Any Murabaha request, Wa&#x27;d, acquisition, Ijab, Qabul, Rahn pledge, Receivable Note, payment, statutory notice, or electronic acceptance executed on a blockchain test network (including TON Testnet and Base Sepolia Testnet) is solely a non-binding technology demonstration with zero legal force or financial liability. Nothing in this Section 1.6 limits legal enforceability governing mainnet transactions once V2 contracts are activated.
+
+2. Cost-Plus Fixed Price, Schedule and Zero Interest (0% Riba)
+
+2.1 Explicit Cost-Plus Disclosure and Fixed Installments
+Before Stage 2 execution, the post-acquisition Exhibit C contract sheet and canonical acceptance digest explicitly disclose: (a) &#x27;costPrice&#x27; paid by the Financier in Stage 1; (b) fixed &#x27;profitMarkup&#x27; agreed between Financier and Buyer; and (c) total &#x27;deferredSalePrice&#x27; (= &#x27;costPrice&#x27; + &#x27;profitMarkup&#x27;). All transactions enforce 0% periodic interest (&#x27;periodicRateBps = 0&#x27;). The &#x27;deferredSalePrice&#x27; is divided into equal-length fixed installments (1 to 60 periods) using ceiling division across the agreed schedule. Under no circumstances may the agreed &#x27;deferredSalePrice&#x27; increase due to late payment or extension of time.
+
+2.2 Voluntary Prepayment and Discretionary Early Rebate (Ibra&#x27;)
+The Buyer may prepay any portion or the entirety of the remaining &#x27;deferredSalePrice&#x27; at any time without prepayment penalty. Overpayments reduce the remaining deferred balance immediately and recast remaining installments downward across remaining payment dates. At its sole discretion after Stage 2 completion, the current Note Holder may grant a voluntary early-settlement rebate (&#x27;Ibra&#x27;&#x27;) by calling grantIbraRebate() on-chain, permanently reducing the Buyer&#x27;s remaining deferred balance without any prior contractual obligation or pre-stipulation.
+
+2.3 Third-Party Payments
+The smart contract permits installment payments to be tendered by any blockchain address on behalf of the Buyer. Acceptance of a third-party payment reduces the Buyer&#x27;s deferred obligation, but does not make the paying third party a party to this Agreement, an owner of the Receivable Note, or a beneficial owner of the pledged Asset.
+
+3. Collateral Pledge (Rahn) and UCC Article 9/12 Perfection
+
+3.1 Rahn Vault Custody and Beneficial Ownership
+Upon Stage 2 transfer and subsequent Stage 3 Rahn pledge, beneficial ownership of the Asset and its Asset NFT belongs to the Buyer, while the Asset NFT remains locked in the non-upgradeable smart contract vault strictly as a collateral pledge (&#x27;Rahn&#x27;) securing the unpaid &#x27;deferredSalePrice&#x27;. Vault custody perfects control under UCC Article 12 and § 9-314A and does NOT grant the Note Holder beneficial ownership unless and until lawful disposition is completed under Section 5.
+
+3.2 Security Interest and UCC-1 Filing Authorization
+To secure the unpaid &#x27;deferredSalePrice&#x27; and allowable actual retaking expenses, the Buyer grants the Financier and subsequent Note Holders a continuing first-priority purchase-money security interest (&#x27;PMSI / Rahn&#x27;) in the pledged NFT, underlying asset, and proceeds thereof under UCC Articles 9 and 12. The Buyer authorizes UCC-1 financing statement filing where applicable and obligates the Note Holder to file a UCC-3 termination statement within statutory deadlines (one month, or 20 days after written demand) upon full payoff or redemption.
+
+3.3 Prohibition of Pactum Commissorium (Retention Barred)
+Under both Islamic Rahn jurisprudence and civil-law public policy, strict appropriation or forfeiture of pledged collateral in satisfaction of debt without valuation and sale (&#x27;pactum commissorium&#x27;) is strictly prohibited. Every Murabaha V2 transaction enforces &#x27;retentionAllowed = false&#x27; on-chain. Following lawful possession after uncured default, the Note Holder&#x27;s sole enforcement remedy is a commercially reasonable disposition sale under Section 5, with all surplus remitted to the Buyer.
+
+4. Default, Grace Period, Cure and Charity-Only Late Deterrent (Gharamah)
+
+4.1 Payment Default and First Late Cutoff
+A default occurs if the Buyer fails to pay any installment in full on or before its scheduled due date. Upon the first uncured overdue installment, the transaction enters Late status and records &#x27;firstLateAt&#x27; on-chain, freezing any new commercial exploitation or merchandise manufacture under digital-image collateral licenses as set forth in Section 7.2.
+
+4.2 Uniform Consumer Grace Period and Notice-Anchored Cure Window
+Every Murabaha V2 transaction enforces a pre-notice &#x27;gracePeriod&#x27; (at least 15 days for consumer purchases) and a notice-anchored &#x27;minimumCurePeriod&#x27; (at least 21 days for consumer purchases) following recordDefaultNotice(), limited to two (2) automatic cures per rolling 365 consecutive clean days of timely performance. During grace and cure windows, the Buyer may cure by paying past-due installments without acceleration. The Note Holder may grant discretionary cure extensions via grantCure().
+
+4.3 Charity-Only Late Deterrent (Gharamah) — Zero Profit to Note Holder
+Default configuration sets &#x27;lateCharityRateBps = 0&#x27; (0% late deterrent). Where an allowlisted charitable organization (&#x27;charityRecipient&#x27;) is designated and &#x27;lateCharityRateBps &gt; 0&#x27;, any late-payment deterrent calculated after expiration of the grace period is strictly non-compounding (simple linear calculation on the unpaid overdue installment only) and is routed 100% by the smart contract directly to the allowlisted &#x27;charityRecipient&#x27;. Under NO circumstances may the Financier, Note Holder, or Shake receive, retain, or claim tax or commercial benefit from late-payment deterrents.
+
+5. Sequential Enforcement, Redemption and Capped Actual Expenses
+
+5.1 Sequential Two-Step Enforcement and Turnover
+Following expiration of &#x27;cureDeadline&#x27; without cure or payoff, the Note Holder may call claimPossession() (locking note transfers, snapshotting the unpaid deferred balance, and triggering the Buyer&#x27;s 30-day physical turnover obligation for tangible goods). Risk of loss and foreign customs duties follow standard rules: Buyer bears domestic transit risk and transit insurance above $500 if shipping; risk shifts to Note Holder upon carrier pickup scan if Holder books pickup; foreign import duties/VAT are borne exclusively by a foreign Note Holder and never added to redemption expenses.
+
+5.2 Commercially Reasonable Disposition and Accounting (UCC §§ 9-610, 9-616)
+Because retention is barred on-chain (&#x27;retentionAllowed = false&#x27;), the Note Holder may enforce only by commercially reasonable disposition (initiateFinalization(..., Disposition), subject to a mandatory 5-day timelock) and must deliver a written UCC § 9-616 post-sale accounting showing gross proceeds, unpaid deferred balance, itemized actual retaking/sale expenses (within Section 5.4 caps), and surplus or deficiency. Any surplus proceeds must be remitted promptly to the Buyer; any shortfall is waived ($0 deficiency) conditioned upon the Buyer&#x27;s intact, timely turnover and compliance with asset eligibility warranties.
+
+5.3 Statutory Right of Redemption
+At any time prior to finalizeEnforcement(), the Buyer may redeem the pledged Asset NFT by calling redeem(), paying the unpaid deferred balance, any accrued charity deterrent (routed strictly to &#x27;charityRecipient&#x27;), and matured actual retaking expenses within the immutable on-chain cap.
+
+5.4 Six-Part Actual Expense Ceiling (maxRedemptionExpenses)
+Only actual, documented out-of-pocket retaking, holding, and disposition expenses may be declared on-chain, subject to: (1) hard immutable ceiling (0% for digital images; &lt;= 5% of deferredSalePrice for standard consumer parcel goods; &lt;= 10% for oversized or commercial goods); (2) $0 recoverable before physical possession milestones; (3) mandatory 48-hour maturation delay on declared expenses; (4) non-blocking release upon tender; (5) exclusion of consumer legal/attorney fees and foreign import duties/VAT; and (6) on-chain SHA-256 hashes of itemized receipts and waybills.
+
+6. Par-Only Secondary Assignment (Bay&#x27; al-Dayn / Hawalah Guard)
+
+6.1 Receivable Note Representation and Par Transfer Requirement
+The Buyer&#x27;s deferred payment obligation and accompanying Rahn security interest are represented by the transferable Murabaha Receivable Note. Under AAOIFI Shariah Standards governing monetary receivables (&#x27;Dayn&#x27;), a Murabaha Receivable Note may NOT be sold for cash at a discount or premium (&#x27;Bay&#x27; al-Dayn&#x27;). Secondary cash assignment of the Note via Shake&#x27;s direct exchange is restricted strictly to exact par value: the cash sale price must equal the live remaining unpaid deferred balance in the same payment currency (&#x27;saleAmount == remainingDeferredBalance&#x27;) at a 0% exchange fee (&#x27;feePermille = 0&#x27;).
+
+7. Halal Asset Eligibility, Exception Purification and Bankruptcy Stay
+
+7.1 Halal Asset Eligibility Warranty
+The Seller and Buyer represent and warrant that the underlying Asset is lawful, halal property and does NOT consist of or derive primarily from alcohol, pork products, gambling, adult media, interest-bearing debt instruments, or prohibited speculative derivatives.
+
+7.2 Excluded Collateral Regimes and Digital Image Cutoff
+Consistent with statutory limits, real property/fixtures, certificate-of-title vehicles/vessels/aircraft (outside authorized Institutional Registry Adapter flows), firearms/ammunition/weapons, and export-controlled, sanctioned, hazardous, or cultural-patrimony goods are strictly EXCLUDED. Breach of Section 1.4, 7.1, or 7.2 triggers default and forfeiture of the Section 5.2 deficiency shield. Where the Asset is a digital image NFT under shake-nft-digital-image-v2, &#x27;firstLateAt&#x27; freezes new commercial exploitation or merchandise manufacture until full payoff or disposition.
+
+7.3 Exception Resolution and Tainted-Income Purification
+If an operational or sequence breach occurs between Stage 0 and Stage 3 (including casualty to the Asset during the Financier&#x27;s Stage 1 Daman holding period prior to Stage 2 resale), planned resale obligations terminate without Buyer liability (or Takaful/loss claims apply exclusively to the owner during Daman). Any income derived from a transaction later determined by independent Shariah audit to have breached required sequencing shall be quarantined and purified 100% by transfer to an allowlisted charitable organization.
+
+7.4 Bankruptcy Automatic Stay Compliance
+Smart contract determinism does not override 11 U.S.C. § 362 or equivalent insolvency moratoria. Upon notice of an insolvency filing, the Note Holder must halt enforcement notices and repossession and call cancelFinalization() if a disposition countdown is pending until court relief from stay is granted.
+</pre></body></html>
