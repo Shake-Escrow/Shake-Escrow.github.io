@@ -142,7 +142,7 @@
       "baseSupportingToggle": "Sourcify’da tasdiqlangan Base kutubxonalari va rendererlari (LoanEnforcementLib, NoteMetadataRenderer, MurabahaNoteRenderer)",
       "contractRoles": {
         "loanVault": "Kredit Ombori v2 va Qarz-i Hasan + Rahn",
-        "murabahaVault": "Raqamli Murobaha Ombori va Debitorlik Veksellari",
+        "murabahaVault": "Raqamli Murobaha V2 Bosqichli Ombori va Veksellari",
         "dvpExchange": "Atomik DvP va Bay' ad-Dayn Nominal Birjasi",
         "assetCollection": "Egalik NFT Garov Kolleksiyasi",
         "enforcementLib": "Ijro va Amortizatsiya Kutubxonasi (v2)",
@@ -150,6 +150,7 @@
         "metadataRenderer": "Zanjirdagi Qarz Vekseli SVG/Metamaʼlumot Rendereri (v2)",
         "murabahaRenderer": "Zanjirdagi Murobaha Vekseli SVG/Metamaʼlumot Rendereri",
         "legacyLoanVault": "Avvalgi V1 Garov Kredit Ombori",
+        "legacyMurabahaVault": "Avvalgi V1 Bir Bosqichli Murobaha Ombori",
         "legacyDvpExchange": "Avvalgi V1 Atomik DvP Ikkilamchi Birjasi"
       },
       "baseLegacyToggle": "Avvalgi Base V1 kontraktlari (ShakeCollateralLoans v1 va DebtNoteDirectExchange v1)",
@@ -389,9 +390,9 @@
       },
       "distinction": {
         "badge": "Naqd qarz emas, haqiqiy savdo",
-        "title": "Rahn garovli to‘g‘ridan-to‘g‘ri 3 tomonlama savdo",
-        "body": "O‘zingizdagi buyum evaziga naqd qarz olishdan farqli ravishda, Raqamli Murobaha zanjirda spot narxni to‘g‘ridan-to‘g‘ri oluvchi uchinchi tomon sotuvchini talab qiladi. Egalik NFT’si to‘lovlar tugaguncha Rahn sifatida qulflanadi.",
-        "termsCta": "Murobaha v1 asosiy shartlarini o‘qish"
+        "title": "Rahn garovidan oldin Qabz Hukmi bilan bosqichli 3 tomonlama savdo",
+        "body": "O‘zingizdagi buyum evaziga moliyalashtirishdan farqli o‘laroq, Raqamli Murobaha V2 Xaridorning Vaʼdini (0-bosqich) Moliyachining bevosita spot xaridi va Qabz Hukmi egaligidan (1-bosqich) qatʼiy ajratadi, so‘ng Ijob/Qabul va Rahn qo‘yiladi.",
+        "termsCta": "Murobaha v2 asosiy shartlarini o‘qish"
       },
       "availabilityBody": "0% bo‘lib to‘lash Murobaha bozorlari va moliyalashtirish doskalari Shake Veb-ilovasi, Telegram Mini App va Farcaster’da mavjud (iOS yoki Android ilovalarida emas).",
       "stagesHeading": "Sotuvchi Eʼlonidan Faol Vekselgacha 3 Bosqich",
@@ -413,7 +414,7 @@
       "roles": [
         {
           "title": "Sotuvchilar uchun",
-          "description": "Moliyachi xaridor xaridini moliyalashtirganda darhol zanjirda spot kripto to‘lovini (0.5% savdo komissiyasidan tashqari) oling."
+          "description": "Institutsional Bank Yo‘nalishida spot tannarxning 100% ini oling (0% Sotuvchi To‘lovi (Institutsional Litsenziya)), yoki ochiq bozorda xaridor jalb qilinganda 0.5% Samsarah vositachiligidan tashqari spot to‘lovni oling."
         },
         {
           "title": "Xaridorlar uchun",
@@ -426,7 +427,7 @@
       ],
       "verifiedContracts": {
         "badge": "Tasdiqlangan Mainnet Murobaha Kontraktlari",
-        "summary": "Barcha Raqamli Murobaha savdolari to‘g‘ridan-to‘g‘ri ShakeMurabahaVault (Base Mainnet, Sourcify) va ShakeMurabahaCollectionTON (TON Mainnet) da bajariladi.",
+        "summary": "Barcha bosqichli Raqamli Murobaha V2 savdolari to‘g‘ridan-to‘g‘ri ShakeMurabahaVaultV2 (Base Mainnet, Sourcify) va ShakeMurabahaCollectionV2TON (TON Mainnet) da bajariladi.",
         "shariahLinkLabel": "To‘liq Shariat arxitekturasi"
       },
       "cta": {
@@ -965,7 +966,11 @@
       },
       {
         "question": "Shake DeFi rasmiy Shariat sertifikatiga egami?",
-        "answer": "Yo‘q — mustaqil Shariat maslahat kengashi tekshiruvidan o‘tmaguncha rasmiy sertifikat daʼvo qilmaymiz. Buning o‘rniga Shake Shariat rejimini **AAOIFI standartlariga mos, 0% ribosiz va Murobahaga tayyor arxitektura** sifatida ochiq taqdim etadi. Base va TON’dagi har bir smart-kontrakt, xayriya hamyoni hamda o‘zgarmas [Murobaha v1](/legal/nft-murabaha/shake-nft-murabaha-v1/en/) va [Qarz-i Hasan v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) shartlari [Shariat moliyasi sahifasida](/shariah) ochiq ko‘rsatilgan."
+        "answer": "Yo‘q — mustaqil Shariat maslahat kengashi tekshiruvidan o‘tmaguncha rasmiy sertifikat daʼvo qilmaymiz. Buning o‘rniga Shake Shariat rejimini **AAOIFI standartlariga mos, 0% ribosiz va Murobahaga tayyor arxitektura** sifatida ochiq taqdim etadi. Base va TON’dagi har bir smart-kontrakt, xayriya hamyoni hamda o‘zgarmas [Murobaha v2](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) va [Qarz-i Hasan v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) shartlari [Shariat moliyasi sahifasida](/shariah) ochiq ko‘rsatilgan."
+      },
+      {
+        "question": "Islom banklari sotuvchidan 0.5% komissiya olmasdan Shake Murobaha V2 dan qanday foydalanadi?",
+        "answer": "`ShakeMurabahaVaultV2` (Base) va `ShakeMurabahaCollectionV2TON` (TON) `sellerCommissionBps = 0` (`0% Sotuvchi To‘lovi (Institutsional Litsenziya)`) rejimini qo‘llab-quvvatlaydi, yaʼni `costPrice` ning 100% i uchinchi tomon sotuvchiga chegirmasiz to‘lanadi. Bank bilan off-chain tarzda dasturiy taʼminot litsenziyasi (**Ijora**) hamda aktiv toifasi bo‘yicha **har bir bajarilgan shartnoma uchun qatʼiy *Ujrah*** kelishiladi — AAOIFI SS No. 8 bo‘yicha xaridor tannarxiga (`ras al-mal`) qo‘shilmaydi va AAOIFI FAS 28 buxgalteriya eksporti hamda faqat o‘qish uchun Shariat Auditor Portali bilan taʼminlanadi."
       },
       {
         "question": "Raqamli Murobaha naqd qarzdan nimasi bilan farq qiladi (va nega Bay' al-Ina taqiqlangan)?",
@@ -1597,7 +1602,7 @@
         },
         {
           "feature": "Platforma to‘lovi",
-          "murabaha": "Uchinchi tomon sotuvchining spot to‘lovidan ushlab qolinadigan 0.5% (50 bps) savdo komissiyasi.",
+          "murabaha": "Bank yo‘nalishida 0% Sotuvchi To‘lovi (Institutsional Litsenziya) (off-chain Ijora + har bir shartnoma uchun qatʼiy Ujrah); ochiq bozor/POS da 0.5% (50 bps) Sotuvchi tomonidan Samsarah.",
           "qardHasan": "Faqat haqiqiy xarajatli qatʼiy maʼmuriy to‘lov (v2 kontraktlar foizli komissiyani bekor qilgan).",
           "conventional": "Moliyalashtirilgan asosiy summadan 0.5% (50 bps) protokol to‘lovi.",
           "escrow": "Muddatli eskrouda 0.1%; 2/3 hakamli eskrouda 1%."
@@ -1625,7 +1630,7 @@
         },
         {
           "feature": "Huquqiy shartlar",
-          "murabaha": "shake-nft-murabaha-v1 + 2-qatlam PDF + ML-DSA-87 post-kvant tasdiq.",
+          "murabaha": "shake-nft-murabaha-v2 (va v1) + 4-ilovadan iborat 2-qatlam PDF + ML-DSA-87 post-kvant tasdiq.",
           "qardHasan": "O‘zgarmas shake-nft-qard-hasan-v1 asosiy shartlari.",
           "conventional": "O‘zgarmas shake-nft-collateral-loan-v1 asosiy shartlari.",
           "escrow": "Ilovadagi imzolangan shartnoma + Foydalanish shartlari."
@@ -1638,23 +1643,23 @@
       "description": "Haqiqiy 3 tomonlama tannarx + ustama savdosi. Sotuvchi tasdiqlangan Egalik NFT’sini joylaydi, xaridor 0% bo‘lib to‘lash uchun qo‘shiladi va moliyachi aktivni blokcheynda bevosita sotuvchidan sotib olib, xaridorga ochiq belgilangan ustama bilan sotadi.",
       "antiInahBadge": "Bay' al-Ina yo‘q",
       "antiInahTitle": "Uchinchi Tomon Sotuvchiga Zanjirda Bevosita To‘lov",
-      "antiInahBody": "Qarz oluvchiga allaqachon tegishli buyum evaziga naqd qarzni qayta sotib olish bitimiga (Bay' al-Ina) aylantirish AAOIFI qoidalariga ziddir. ShakeMurabahaVault va ShakeMurabahaCollectionTON alohida uchinchi tomon Sotuvchi hamyonini (seller != buyer va seller != financier) talab qiladi hamda spot costPrice summasini bevosita Sotuvchiga yuboradi.",
+      "antiInahBody": "Mijozga allaqachon tegishli buyumni qayta sotib olish bitimiga (Bay' al-Ina) aylantirish AAOIFI qoidalariga ziddir. ShakeMurabahaVaultV2 va ShakeMurabahaCollectionV2TON uchta mustaqil tomonni (seller != buyer va seller != financier) hamda qatʼiy bosqichli ketma-ketlikni talab qiladi: sotuvsiz Vaʼd (0-bosqich) -> Moliyachining bevosita spot xaridi va Qabz Hukmi / Daman egaligi (1-bosqich) -> sotib olishdan keyingi Ijob/Qabul va keyingi Rahn garovi (2-bosqich).",
       "steps": [
         {
-          "title": "Sotuvchi Egalik NFT’sini joylaydi (Sotuvda)",
-          "description": "Do‘kon yoki sotuvchi tasdiqlangan Egalik NFT’sini naqd narx bilan Bozor → Sotuvda bo‘limiga yoki 3 so‘zli QR taklifi orqali joylaydi."
+          "title": "0-Bosqich: Sotuvchi eʼloni va Sotuvsiz Vaʼd",
+          "description": "Sotuvchi tasdiqlangan Egalik NFT’sini kelib chiqish hujjatlari bilan joylaydi. Xaridor sotuv shartnomasi bo‘lmagan Vaʼd (Sotib olish vaʼdasi) va ixtiyoriy Hamish Jiddiyyah (1-to‘lovga tabiiy qo‘shiladi) imzolaydi."
         },
         {
-          "title": "Xaridor 0% bo‘lib to‘lashga qo‘shiladi",
-          "description": "Xaridor aktiv hujjati va suratlarini ko‘rib Xaridor rolini oladi, shundan so‘ng bitim \"Bitimlarni moliyalashtirish\" bosqichiga o‘tadi."
+          "title": "1-Bosqich: Moliyachining Bevosita Xaridi va Qabz Hukmi",
+          "description": "Sotuvchi va Moliyachi (Xaridorning sotib olish imzosisiz) acquireAsset ni bajaradi: Sotuvchi costPrice ni bevosita zanjirda oladi va aktiv mulki Moliyachiga o‘tib, majburiy egalik va Daman xavfi oynasi boshlanadi."
         },
         {
-          "title": "Moliyachi ustama taklif qiladi va 3 tomon imzolaydi",
-          "description": "Moliyachi qatʼiy foyda ustamasi va to‘lov jadvalini yuboradi. Sotuvchi, Xaridor va Tasdiqlovchi Murobaha PDF shartnomasini ketma-ket imzolaydi."
+          "title": "2-Bosqich: Xariddan Keyingi Ijob, Qabul va 4-Ilovali PDF",
+          "description": "1-bosqich va Qabz tasdiqlangachgina Moliyachi va Xaridor zanjirdagi acquisitionId ga bog‘langan Ijob va Qabul imzolaydi hamda FIPS 204 ML-DSA-87 bilan muhrlangan 4-ilovali Audit Dossesi yaratiladi."
         },
         {
-          "title": "Sotuvchiga to‘lov, Rahn qulfi va bo‘lib to‘lash",
-          "description": "Moliyachi sotuvchiga costPrice ni zanjirda to‘laydi (50 bps savdo komissiyasidan tashqari). NFT Rahn sifatida qulflanadi va xaridor 0% foizli qatʼiy to‘lovlarni amalga oshiradi (ixtiyoriy Ibro chegirmasi bilan)."
+          "title": "Rahn Garovidan Oldingi Mulk va 0% To‘lovlar",
+          "description": "Egalik Rahn garovidan qatʼiy ravishda oldin Moliyachi -> Xaridorga o‘tadi (ketma-ket 2-Tx yoki alohida blokli Institutsional 3-Tx), xaridor esa ixtiyoriy Ibro chegirmalari bilan 0% qatʼiy to‘lovlarni to‘laydi."
         }
       ],
       "highlights": [
@@ -1667,12 +1672,64 @@
           "description": "Xaridor istalgan vaqtda muddatidan oldin yopishi mumkin, veksel egasi esa grantIbraRebate orqali ixtiyoriy Ibro chegirmasini bera oladi."
         },
         {
-          "title": "Sotuvchi Tomonidan Savdo Komissiyasi",
-          "description": "Protokol komissiyasi (0.5% / 50 bps) uchinchi tomon sotuvchining to‘lovidan chegiriladi — hech qachon xaridorga foiz sifatida qo‘shilmaydi."
+          "title": "Ikki Yo‘nalishli Sotuvchi To‘lovi Boshqaruvi",
+          "description": "Bank yo‘nalishida 0% Sotuvchi To‘lovi (Institutsional Litsenziya) sotuvchiga spot costPrice ning 100% ini yetkazadi (off-chain Ijora + Ujrah ras al-mal ga kirmaydi); ochiq bozor/POS da 0.5% (50 bps) Samsarah qo‘llanadi."
         }
       ],
       "ctaMarket": "0% Bo‘lib to‘lash eʼlonlarini ko‘rish",
-      "ctaTerms": "Murobaha v1 shartlarini o‘qish"
+      "ctaTerms": "Murobaha v2 shartlarini o‘qish"
+    },
+    "institutional": {
+      "badge": "Islom Banklari, Kredit Admini va Shariat Kengashlari Uchun",
+      "headline": "Shariah-by-Design Institutsional Infratuzilma va Ikki Yo‘nalishli Narxlash",
+      "subhead": "Ko‘chmas mulk, avto dilerlar, asbob-uskunalar va tijorat aktivlari bo‘yicha kechiktirilgan tannarx + ustama savdosini olib boruvchi islom banklari uchun qurilgan — sotuvchiga 100% spot to‘lov, isbotlangan Qabz Hukmi xronologiyasi va AAOIFI FAS 28 hisoboti (mustaqil Fatvo tekshiruvi kutilmoqda).",
+      "safeExplorerLabel": "BaseScan’da 2/2 Safe Multisig’ni tekshirish",
+      "feeTracks": [
+        {
+          "badge": "A Yo‘nalish • Institutsional Bank Kanali",
+          "title": "0% Sotuvchi To‘lovi (Institutsional Litsenziya)",
+          "summary": "Institutsional profillarda zanjirdagi sellerCommissionBps sukut bo‘yicha 0 bps bo‘lib, uchinchi tomon sotuvchiga spot costPrice ning 100% i hech qanday chegirmasiz to‘g‘ridan-to‘g‘ri to‘lanadi.",
+          "bullets": [
+            "Aktiv Toifasi Bo‘yicha Qatʼiy To‘lovlar (Ijora + Qatʼiy Ujrah): Bank uchun off-chain SaaS dasturiy litsenziyasi (Ijora) hamda aktiv sinfiga ko‘ra har bir bajarilgan shartnoma uchun qatʼiy dollar to‘lovi (Ujrah) — asosiy summaga bog‘langan foizli Ujrah eʼtirozlarisiz.",
+            "Shartnoma Ijrosi Asosi: Moliyalashtirish hajmidan kelib chiqadigan muvaffaqiyat komissiyasi (Ju'alah) emas, balki platformada Murobaha hayotiy siklini bajarish va qayd etish xizmati sifatida rasmiylashtiriladi.",
+            "Tannarxdan (Ras al-Mal) Ajratish: AAOIFI SS No. 8 ga binoan bankning SaaS xarajatlari operatsion xarajat bo‘lib, xaridorga ko‘rsatiladigan tannarxga hech qachon qo‘shilmaydi.",
+            "Yashirin Chegirmalar Yo‘q: Spot costPrice ning 100% i bankka hech qanday qaytarimsiz sotuvchiga yuboriladi."
+          ]
+        },
+        {
+          "badge": "B Yo‘nalish • Ochiq Bozor va Savdo POS",
+          "title": "Sotuvchi Tomonidan 0.5% Samsarah Vositachiligi",
+          "summary": "Shake yangi xaridorlarni olib keladigan POS, B2B uskunalar, quyosh panellari va ochiq aktiv bozorlarida 0.5% (50 bps) Samsarah anʼanaviy 2.5%–6% karta va BNPL tariflaridan ancha tejamkor.",
+          "bullets": [
+            "Faqat 1-bosqichda sotuvchining spot to‘lovidan chegiriladi — xaridorga hech qachon foiz yoki kredit to‘lovi sifatida qo‘shilmaydi.",
+            "Faqat mustaqil texnologiya provayderi Shake’ga yo‘naltiriladi — hech qachon moliyachi bank bilan bo‘lishilmaydi.",
+            "Aynan shu joylashtirilgan ShakeMurabahaVaultV2 va ShakeMurabahaCollectionV2TON kontraktlari 0 bps hamda 50 bps rejimlarini qo‘shimcha o‘zgartirishsiz qo‘llaydi.",
+            "Institutsional Reyestr Adapteri ko‘chmas mulk hujjatlari, VIN/texpasport yoki ombor kvitansiyalarini deliveryOrderHash ga muhrlaydi."
+          ]
+        }
+      ],
+      "pillars": [
+        {
+          "title": "Majburiy Shartnoma Ketma-Ketligi va Hamish Nazorati",
+          "description": "Bay' al-Ina’ni bloklaydi, 0-bosqich Vaʼd -> 1-bosqich Moliyachi Qabz Hukmi / Daman (minPossessionSeconds > 0 va qo‘lda tasdiqlash) -> 2-bosqich Ijob/Qabul -> Rahn ketma-ketligini tekshiradi va Hamishni 1-to‘lovga yo‘naltiradi yoki faqat isbotlangan haqiqiy zararni qoplaydi.",
+          "linkSafe": false
+        },
+        {
+          "title": "Mahalliy AAOIFI FAS 28 Ikki Yoqlama Buxgalteriya Eksporti",
+          "description": "Murobaha Zaxirasi (1210), Kechiktirilgan Foyda (2220), proporsional Foyda Tan Olish (4110), ixtiyoriy Ibro va P&G dan tashqari Xayriya Majburiyati (2210, gharamah_pnl_impact_atomic == 0) bo‘yicha JSON/CSV jurnallar eksport qiladi.",
+          "linkSafe": false
+        },
+        {
+          "title": "Faqat O‘qish Uchun Auditor Portali va Jonli Qadamma-Qadam Tekshiruv",
+          "description": "Token bilan himoyalangan read-only API (/api/shariah/audit/*) xronologiya, 4-ilovali FIPS 204 ML-DSA-87 PDF tekshiruvi, xayriya solishtirmasi, Desktop Live E2E Stepper (Play/Pause/Step +1) va namuna dalillar paketini taqdim etadi.",
+          "linkSafe": false
+        },
+        {
+          "title": "2/2 Safe Multisig va Bay' ad-Dayn Nominal Nazorati",
+          "description": "Base’dagi barcha kontraktlar 2/2 SafeL2 v1.4.1 multisig’iga qarashli; xayriya hamyonlari Shake biznes hamyonini rad etadi; DebtNoteDirectExchangeV2 esa ikkilamchi o‘tkazmalarni 0% komissiyali aniq nominal narxda majburiy bajaradi.",
+          "linkSafe": true
+        }
+      ]
     },
     "qardHasan": {
       "badge": "0% Foizli Garov Moliyalashtiruvi",
@@ -1732,7 +1789,11 @@
           "description": "shakedefi.com da joylashtirilgan, har bir bitimda tekshiriladigan SHA-256 xeshiga ega statik huquqiy hujjatlar.",
           "links": [
             {
-              "label": "Murobaha Asosiy Shartlari (shake-nft-murabaha-v1)",
+              "label": "Murobaha Asosiy Shartlari v2 (shake-nft-murabaha-v2)",
+              "href": "/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
+            },
+            {
+              "label": "Murobaha Asosiy Shartlari v1 (shake-nft-murabaha-v1)",
               "href": "/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
             },
             {
@@ -1743,8 +1804,8 @@
         },
         {
           "layerLabel": "2-Qatlam",
-          "title": "3 Tomonlama Imzolangan Deterministik PDF",
-          "description": "Har bir Murobaha bitimi costPrice, profitMarkup, xayriya manzili va ketma-ket hamyon imzolarini (Base EIP-712 / Tonkeeper signData) o‘z ichiga olgan PDF yaratadi.",
+          "title": "3 Tomonlama Imzolangan 4-Ilovali Dosse PDF",
+          "description": "Har bir Murobaha V2 bitimi costPrice, profitMarkup, xayriya manzili va ketma-ket hamyon imzolari bilan (Base EIP-712 / Tonkeeper signData) 4-ilovali Audit Dossesini (Vaʼd/Hamish, Qabz Hukmi/Daman, Ijob/Qabul, Rahn) yaratadi.",
           "links": []
         },
         {
@@ -1757,9 +1818,9 @@
     },
     "contractsStrip": {
       "badge": "Jonli Yangilanmaydigan Mainnet Kontraktlari",
-      "summary": "Raqamli Murobaha va Qarz-i Hasan + Rahn tizimini quvvatlovchi Base Mainnet (Sourcify) va TON Mainnet omborlarini tekshiring.",
-      "murabahaBaseLabel": "Base MurabahaVault",
-      "murabahaTonLabel": "TON MurabahaCollection",
+      "summary": "Raqamli Murobaha V2 va Qarz-i Hasan + Rahn tizimini quvvatlovchi Base Mainnet (Sourcify) va TON Mainnet omborlarini tekshiring.",
+      "murabahaBaseLabel": "Base MurabahaVaultV2",
+      "murabahaTonLabel": "TON MurabahaCollectionV2",
       "qardBaseLabel": "Base Loans v2",
       "qardTonLabel": "TON Loans v2",
       "viewAllLabel": "Barcha Mainnet Kontraktlari"

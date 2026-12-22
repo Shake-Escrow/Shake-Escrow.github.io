@@ -291,7 +291,7 @@ const Marketplace: React.FC = () => {
                 <GlossaryText text={murabaha.distinction.body} />
               </p>
               <a
-                href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+                href="/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"

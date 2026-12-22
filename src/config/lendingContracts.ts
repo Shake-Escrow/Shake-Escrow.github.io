@@ -11,6 +11,7 @@ export interface MainnetContractEntry {
     | 'metadataRenderer'
     | 'murabahaRenderer'
     | 'legacyLoanVault'
+    | 'legacyMurabahaVault'
     | 'legacyDvpExchange';
   address: string;
   explorerUrl: string;
@@ -30,19 +31,20 @@ export const BASE_MAINNET_CONTRACTS = {
       sourcifyUrl: 'https://sourcify.dev/#/lookup/0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d',
     },
     {
-      id: 'base-murabaha-vault',
-      name: 'ShakeMurabahaVault',
+      id: 'base-murabaha-vault-v2',
+      name: 'ShakeMurabahaVaultV2',
       roleKey: 'murabahaVault',
-      address: '0x793415c0a2B774021bF2Fce342C9866312a786D0',
-      explorerUrl: 'https://basescan.org/address/0x793415c0a2B774021bF2Fce342C9866312a786D0',
-      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x793415c0a2B774021bF2Fce342C9866312a786D0',
+      address: '0x6F0a7dcC4d5a6Fb36dcb523C8Ac0277280C48FE3',
+      explorerUrl: 'https://basescan.org/address/0x6F0a7dcC4d5a6Fb36dcb523C8Ac0277280C48FE3',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x6F0a7dcC4d5a6Fb36dcb523C8Ac0277280C48FE3',
     },
     {
       id: 'base-dvp-exchange-v2',
       name: 'DebtNoteDirectExchangeV2',
       roleKey: 'dvpExchange',
-      address: '0xf0AEA3BE7E4AC8047Bf38be8edA6B48592cf81a0',
-      explorerUrl: 'https://basescan.org/address/0xf0AEA3BE7E4AC8047Bf38be8edA6B48592cf81a0',
+      address: '0xf8152b1bb73EE29A8C7573F630735BDefcf53AD9',
+      explorerUrl: 'https://basescan.org/address/0xf8152b1bb73EE29A8C7573F630735BDefcf53AD9',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0xf8152b1bb73EE29A8C7573F630735BDefcf53AD9',
     },
     {
       id: 'base-asset-nft',
@@ -96,6 +98,14 @@ export const BASE_MAINNET_CONTRACTS = {
       sourcifyUrl: 'https://sourcify.dev/#/lookup/0x979D154d041A67ebcC833928359Cf9D08D741F61',
     },
     {
+      id: 'base-murabaha-vault-v1',
+      name: 'ShakeMurabahaVault (v1)',
+      roleKey: 'legacyMurabahaVault',
+      address: '0x793415c0a2B774021bF2Fce342C9866312a786D0',
+      explorerUrl: 'https://basescan.org/address/0x793415c0a2B774021bF2Fce342C9866312a786D0',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x793415c0a2B774021bF2Fce342C9866312a786D0',
+    },
+    {
       id: 'base-dvp-exchange-v1',
       name: 'DebtNoteDirectExchange (v1)',
       roleKey: 'legacyDvpExchange',
@@ -118,11 +128,11 @@ export const TON_MAINNET_CONTRACTS = {
       explorerUrl: 'https://tonviewer.com/EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc',
     },
     {
-      id: 'ton-murabaha-vault',
-      name: 'ShakeMurabahaCollectionTON',
+      id: 'ton-murabaha-vault-v2',
+      name: 'ShakeMurabahaCollectionV2TON',
       roleKey: 'murabahaVault',
-      address: 'EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I',
-      explorerUrl: 'https://tonviewer.com/EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I',
+      address: 'EQAZc8j4WKxmrMsYMH383nxX4sC7OU4Ct_nJn7zVxxZa4DFk',
+      explorerUrl: 'https://tonviewer.com/EQAZc8j4WKxmrMsYMH383nxX4sC7OU4Ct_nJn7zVxxZa4DFk',
     },
     {
       id: 'ton-dvp-exchange-v2',
@@ -148,6 +158,13 @@ export const TON_MAINNET_CONTRACTS = {
       explorerUrl: 'https://tonviewer.com/EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs',
     },
     {
+      id: 'ton-murabaha-vault-v1',
+      name: 'ShakeMurabahaCollectionTON (v1)',
+      roleKey: 'legacyMurabahaVault',
+      address: 'EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I',
+      explorerUrl: 'https://tonviewer.com/EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I',
+    },
+    {
       id: 'ton-dvp-exchange-v1',
       name: 'Debt Note Direct Exchange (TON v1)',
       roleKey: 'legacyDvpExchange',
@@ -155,6 +172,12 @@ export const TON_MAINNET_CONTRACTS = {
       explorerUrl: 'https://tonviewer.com/EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH',
     },
   ] satisfies MainnetContractEntry[],
+} as const;
+
+export const SHARIAH_SAFE_GOVERNANCE = {
+  name: '2-of-2 Safe Multisig (Base Mainnet & Sepolia)',
+  address: '0xF99Ca5421f525680ad8B6D8394C0258a6C2A8eDc',
+  explorerUrl: 'https://basescan.org/address/0xF99Ca5421f525680ad8B6D8394C0258a6C2A8eDc',
 } as const;
 
 export const SHARIAH_CHARITY_WALLETS = {

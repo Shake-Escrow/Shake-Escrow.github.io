@@ -142,7 +142,7 @@
       "baseSupportingToggle": "Bibliotecas auxiliares y renderizadores en Base verificados en Sourcify (LoanEnforcementLib, NoteMetadataRenderer, MurabahaNoteRenderer)",
       "contractRoles": {
         "loanVault": "Bóveda de Préstamos v2 y Qard Hasan + Rahn",
-        "murabahaVault": "Bóveda Murabaha Digital y Cuentas por Cobrar",
+        "murabahaVault": "Bóveda Murabaha Digital V2 por Etapas y Pagarés",
         "dvpExchange": "Intercambio DvP y Bay' al-Dayn a la Par",
         "assetCollection": "Colección de NFTs de Propiedad",
         "enforcementLib": "Biblioteca de Ejecución y Amortización (v2)",
@@ -150,6 +150,7 @@
         "metadataRenderer": "Renderizador SVG/Metadatos de Pagarés (v2)",
         "murabahaRenderer": "Renderizador SVG/Metadatos Murabaha",
         "legacyLoanVault": "Bóveda de Préstamos V1 Anterior",
+        "legacyMurabahaVault": "Bóveda Murabaha V1 Anterior (1 Paso)",
         "legacyDvpExchange": "Intercambio Secundario Atómico DvP V1 Anterior"
       },
       "baseLegacyToggle": "Contratos Base V1 anteriores (ShakeCollateralLoans v1 y DebtNoteDirectExchange v1)",
@@ -389,9 +390,9 @@
       },
       "distinction": {
         "badge": "Compraventa Real, No Préstamo en Efectivo",
-        "title": "Venta tripartita directa con prenda Rahn",
-        "body": "A diferencia de un préstamo sobre un bien propio, Murabaha Digital exige un vendedor tercero que recibe el precio al contado directamente en cadena. El NFT permanece bloqueado como Rahn hasta completar las cuotas.",
-        "termsCta": "Leer Términos Maestros Murabaha v1"
+        "title": "Venta tripartita por etapas con Qabd Hukmi previo al Rahn",
+        "body": "A diferencia de financiarse sobre un bien propio, Murabaha Digital V2 separa la promesa Wa'd del Comprador (Etapa 0) de la adquisición al contado y posesión Qabd Hukmi del Financiador (Etapa 1), antes de Ijab/Qabul y la prenda Rahn.",
+        "termsCta": "Leer Términos Maestros Murabaha v2"
       },
       "availabilityBody": "Los mercados Murabaha al 0% y tableros de financiación están disponibles en la App Web de Shake, Telegram Mini App y Farcaster (no en iOS ni Android).",
       "stagesHeading": "De Publicación del Vendedor a Crédito Activo en 3 Etapas",
@@ -413,7 +414,7 @@
       "roles": [
         {
           "title": "Para Vendedores",
-          "description": "Recibe pago al contado inmediato en cripto (menos 0.5% de comisión comercial) cuando un financiador cubre la compra a plazos."
+          "description": "Recibe el 100% del Precio al Contado en rieles bancarios institucionales (0% Tarifa al Vendedor (Licencia Institucional)), o pago cripto inmediato (menos 0.5% Samsarah) en listados de mercado abierto."
         },
         {
           "title": "Para Compradores",
@@ -426,7 +427,7 @@
       ],
       "verifiedContracts": {
         "badge": "Contratos Mainnet Murabaha Verificados",
-        "summary": "Todas las ventas Murabaha Digital liquidan directamente en ShakeMurabahaVault (Base Mainnet, Sourcify) y ShakeMurabahaCollectionTON (TON Mainnet).",
+        "summary": "Todas las ventas Murabaha Digital V2 por etapas liquidan directamente en ShakeMurabahaVaultV2 (Base Mainnet, Sourcify) y ShakeMurabahaCollectionV2TON (TON Mainnet).",
         "shariahLinkLabel": "Arquitectura Shariah Completa"
       },
       "cta": {
@@ -965,7 +966,11 @@
       },
       {
         "question": "¿Shake DeFi cuenta con certificación Shariah formal?",
-        "answer": "No—no afirmamos tener una certificación formal de un consejo Shariah hasta completar una revisión independiente. Presentamos el Modo Shariah con transparencia como **arquitectura alineada con AAOIFI, 0% Riba y lista para Murabaha**. Cada contrato en Base y TON, cartera benéfica autorizada y los términos inmutables [Murabaha v1](/legal/nft-murabaha/shake-nft-murabaha-v1/en/) y [Qard Hasan v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) son públicos en [la página de Finanzas Shariah](/shariah)."
+        "answer": "No—no afirmamos tener una certificación formal de un consejo Shariah hasta completar una revisión independiente. Presentamos el Modo Shariah con transparencia como **arquitectura alineada con AAOIFI, 0% Riba y lista para Murabaha**. Cada contrato en Base y TON, cartera benéfica autorizada y los términos inmutables [Murabaha v2](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) y [Qard Hasan v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) son públicos en [la página de Finanzas Shariah](/shariah)."
+      },
+      {
+        "question": "¿Cómo usan los bancos islámicos Shake Murabaha V2 sin cobrar el 0.5% al vendedor?",
+        "answer": "`ShakeMurabahaVaultV2` (Base) y `ShakeMurabahaCollectionV2TON` (TON) admiten `sellerCommissionBps = 0` (`0% Tarifa al Vendedor (Licencia Institucional)`), pagando el 100% de `costPrice` directamente al vendedor tercero sin deducciones ni rebajas encubiertas al banco. La institución contrata fuera de cadena una licencia de software **Ijarah** y un **Ujrah plano por contrato ejecutado** por clase de activo—excluido del *ras al-mal* divulgado al comprador—junto con asientos contables AAOIFI FAS 28 y un Portal Auditor Shariah de solo lectura."
       },
       {
         "question": "¿En qué se diferencia Murabaha Digital de un préstamo en efectivo y por qué se bloquea Bay' al-'Inah?",
@@ -1597,7 +1602,7 @@
         },
         {
           "feature": "Tarifa de Plataforma",
-          "murabaha": "Comisión comercial del 0.5% (50 bps) deducida del pago al vendedor tercero.",
+          "murabaha": "0% Tarifa al Vendedor (Licencia Institucional) en rieles bancarios (Ijarah + Ujrah plano por contrato); 0.5% (50 bps) Samsarah del vendedor en mercado abierto/POS.",
           "qardHasan": "Solo tarifa administrativa plana de costo real (los contratos v2 eliminan tarifas porcentuales).",
           "conventional": "Comisión de originación del 0.5% (50 bps) sobre el capital financiado.",
           "escrow": "0.1% en escrow con plazo; 1% en escrow 2 de 3 con árbitro elegido."
@@ -1625,7 +1630,7 @@
         },
         {
           "feature": "Términos Legales",
-          "murabaha": "shake-nft-murabaha-v1 + PDF Capa 2 + atestación poscuántica ML-DSA-87.",
+          "murabaha": "shake-nft-murabaha-v2 (y v1) + PDF Capa 2 de 4 Exhibiciones + atestación poscuántica ML-DSA-87.",
           "qardHasan": "Términos maestros inmutables shake-nft-qard-hasan-v1.",
           "conventional": "Términos maestros inmutables shake-nft-collateral-loan-v1.",
           "escrow": "Acuerdo firmado en la app + Términos de Servicio."
@@ -1638,41 +1643,93 @@
       "description": "Una compraventa genuina tripartita costo-más-margen. Un vendedor publica un NFT de Propiedad verificado, un comprador se une para pagar en cuotas al 0% y un financiador compra el activo directamente al vendedor en cadena para revenderlo al comprador con un margen fijo transparente.",
       "antiInahBadge": "Sin Bay' al-'Inah",
       "antiInahTitle": "Pago Directo al Vendedor Tercero en Cadena",
-      "antiInahBody": "Convertir un préstamo en efectivo sobre un bien que el prestatario ya posee en una recompra (Bay' al-'Inah) incumple las reglas AAOIFI. ShakeMurabahaVault y ShakeMurabahaCollectionTON exigen una cartera de Vendedor tercera distinta (seller != buyer y seller != financier) y envían el costPrice al contado directamente al Vendedor.",
+      "antiInahBody": "Convertir un activo ya poseído por el cliente en una recompra financiada (Bay' al-'Inah) incumple las reglas AAOIFI. ShakeMurabahaVaultV2 y ShakeMurabahaCollectionV2TON exigen tres partes distintas (seller != buyer y seller != financier) y secuencia en etapas: Wa'd sin venta (Etapa 0) -> adquisición al contado y posesión constructiva Qabd Hukmi / Daman del Financiador (Etapa 1) -> Ijab y Qabul posteriores y prenda Rahn (Etapa 2).",
       "steps": [
         {
-          "title": "El Vendedor Publica el NFT de Propiedad",
-          "description": "El comercio o vendedor lista un NFT verificado con precio al contado y lo comparte en Mercado → En Venta o mediante invitación QR de 3 palabras."
+          "title": "Etapa 0: Listado y Promesa Wa'd No Contractual",
+          "description": "El Vendedor publica un NFT verificado con procedencia (factura, registro/serie y garantía halal). El Comprador firma un Wa'd explícitamente no contractual con Hamish Jiddiyyah opcional en Amanah aplicado naturalmente a la Cuota #1."
         },
         {
-          "title": "El Comprador Se Une a Cuotas al 0%",
-          "description": "El comprador revisa el título y las fotos del activo y reclama el rol de Comprador, pasando la operación a Financiar Tratos."
+          "title": "Etapa 1: Adquisición Directa del Financiador y Qabd Hukmi",
+          "description": "Vendedor y Financiador (sin firma de compra del Comprador) ejecutan acquireAsset: el Vendedor cobra el costPrice al contado y transfiere el NFT al Financiador bajo una ventana obligatoria de posesión y riesgo Daman."
         },
         {
-          "title": "El Financiador Propone Margen y las 3 Partes Firman",
-          "description": "El financiador propone un margen fijo de beneficio y calendario. Vendedor, Comprador y Atestador firman secuencialmente el PDF determinista Murabaha."
+          "title": "Etapa 2: Ijab y Qabul Post-Adquisición y PDF de 4 Exhibiciones",
+          "description": "Solo tras confirmarse la Etapa 1 y la posesión Qabd, Financiador y Comprador firman Ijab y Qabul vinculados al acquisitionId en cadena, generando un Dossier de 4 Exhibiciones sellado con FIPS 204 ML-DSA-87."
         },
         {
-          "title": "Pago Directo al Vendedor, Bloqueo Rahn y Cuotas",
-          "description": "El financiador paga el costPrice al vendedor en cadena (menos 50 bps de comisión comercial). El NFT queda bloqueado como Rahn hasta completar las cuotas al 0%, con rebajas voluntarias Ibra' opcionales."
+          "title": "Título Antes del Rahn y Cuotas al 0%",
+          "description": "La propiedad pasa Financiador -> Comprador estrictamente antes de la prenda Comprador -> Bóveda Rahn (modo secuencial 2-Tx o institucional 3-Tx en bloques separados), con cuotas al 0% y rebajas Ibra' discrecionales."
         }
       ],
       "highlights": [
         {
           "title": "Costo + Margen Fijo Divulgado",
-          "description": "costPrice + profitMarkup = deferredSalePrice se fija por adelantado. La deuda total jamás sube por retrasos."
+          "description": "costPrice + profitMarkup = deferredSalePrice se fija por adelantado. La obligación aplazada jamás sube por retrasos."
         },
         {
           "title": "Rebajas Voluntarias Ibra'",
           "description": "El comprador puede prepagar en cualquier momento y el titular del crédito puede otorgar una rebaja discrecional Ibra' vía grantIbraRebate."
         },
         {
-          "title": "Comisión del Lado del Vendedor",
-          "description": "La comisión del protocolo (0.5% / 50 bps) se descuenta del pago al vendedor tercero—nunca se cobra como interés al comprador."
+          "title": "Gobernanza de Tarifas de Doble Vía",
+          "description": "0% Tarifa al Vendedor (Licencia Institucional) entrega el 100% del costPrice al vendedor en rieles bancarios (Ijarah + Ujrah plano fuera del ras al-mal); el mercado POS aplica 0.5% (50 bps) Samsarah al vendedor."
         }
       ],
       "ctaMarket": "Explorar Listados al 0%",
-      "ctaTerms": "Leer Términos Maestros Murabaha v1"
+      "ctaTerms": "Leer Términos Maestros Murabaha v2"
+    },
+    "institutional": {
+      "badge": "Para Bancos Islámicos, Riesgo Crediticio y Consejos Shariah",
+      "headline": "Infraestructura Institucional Shariah-by-Design y Tarifación de Doble Vía",
+      "subhead": "Diseñada para instituciones islámicas que originan compraventas aplazadas costo-más-margen de bienes raíces, vehículos de concesionarios, maquinaria y flotas comerciales—con pago al contado del 100% al vendedor, cronología verificable de Qabd Hukmi y contabilidad AAOIFI FAS 28 (revisión Fatwa independiente pendiente).",
+      "safeExplorerLabel": "Inspeccionar Safe Multisig 2 de 2 en BaseScan",
+      "feeTracks": [
+        {
+          "badge": "Vía A • Riel Bancario Institucional",
+          "title": "0% Tarifa al Vendedor (Licencia Institucional)",
+          "summary": "sellerCommissionBps se fija por defecto en 0 bps en perfiles institucionales, entregando el 100% del Precio al Contado al vendedor tercero sin deducciones ni fricción en cierre.",
+          "bullets": [
+            "Tramos Fijos por Clase de Activo (Ijarah + Ujrah Plano): Licencia SaaS bancaria (Ijarah) más tarifa fija en dólares por contrato ejecutado (Ujrah) según clase de activo—evitando objeciones por Ujrah porcentual sobre el capital.",
+            "Enfoque de Ejecución Contractual: Se factura al ejecutar y registrar el ciclo Murabaha en la plataforma, evitando comisiones por volumen financiado (Ju'alah).",
+            "Exclusión de Base de Costo (Ras al-Mal): Conforme a AAOIFI SS No. 8, los costos SaaS quedan como gasto operativo del banco y nunca se suman al precio de costo divulgado al comprador.",
+            "Cero Rebajas Encubiertas: El 100% del costPrice llega al vendedor sin repartos ni retornos hacia el banco."
+          ]
+        },
+        {
+          "badge": "Vía B • Mercado Abierto y POS Comercial",
+          "title": "0.5% Comisión de Corretaje Samsarah al Vendedor",
+          "summary": "Para comercio B2B, equipos, energía solar y mercados abiertos donde Shake aporta demanda de compradores, el 0.5% (50 bps) compite muy por debajo de tarjetas y BNPL (2.5%–6%).",
+          "bullets": [
+            "Se descuenta únicamente del pago al contado del vendedor en la Etapa 1—jamás se añade como interés ni cargo al comprador.",
+            "Se envía exclusivamente a Shake como proveedor tecnológico tercero independiente—nunca se comparte ni rebaja al financiador.",
+            "Los mismos contratos inmutables ShakeMurabahaVaultV2 y ShakeMurabahaCollectionV2TON operan ambas modalidades (0 bps y 50 bps) sin cambios.",
+            "El Adaptador de Registro Institucional ancla escrituras, títulos vehiculares o certificados de almacén en deliveryOrderHash."
+          ]
+        }
+      ],
+      "pillars": [
+        {
+          "title": "Secuencia Contractual Estricta y Control de Hamish",
+          "description": "Bloquea Bay' al-'Inah, exige Etapa 0 Wa'd -> Etapa 1 Qabd Hukmi / Daman del Financiador (minPossessionSeconds > 0 y confirmación opcional) -> Etapa 2 Ijab/Qabul -> Rahn, aplicando Hamish a la Cuota #1 o limitando incumplimientos solo a pérdida real demostrada.",
+          "linkSafe": false
+        },
+        {
+          "title": "Exportación Contable AAOIFI FAS 28",
+          "description": "Genera asientos de partida doble balanceados en JSON y CSV para Inventario Murabaha (1210), Ganancia Diferida (2220), reconocimiento proporcional (4110), Ibra' voluntario y Pasivo de Caridad fuera de P&G (2210, gharamah_pnl_impact_atomic == 0).",
+          "linkSafe": false
+        },
+        {
+          "title": "Portal Auditor de Solo Lectura y Paso a Paso en Vivo",
+          "description": "Endpoints autenticados de solo lectura (/api/shariah/audit/*) exponen líneas de tiempo, verificación ML-DSA-87 del Dossier de 4 Exhibiciones, conciliación benéfica, Módulo Paso a Paso E2E de escritorio (Play/Pause/Step +1) y paquete de evidencia reproducible.",
+          "linkSafe": false
+        },
+        {
+          "title": "Gobernanza Safe 2 de 2 y Transferencia Bay' al-Dayn a la Par",
+          "description": "Todos los contratos en Base son propiedad de un SafeL2 v1.4.1 2 de 2; las carteras benéficas bloquean carteras comerciales de Shake; y DebtNoteDirectExchangeV2 exige cesión secundaria a la par exacta con 0% de comisión.",
+          "linkSafe": true
+        }
+      ]
     },
     "qardHasan": {
       "badge": "Financiación Colateral al 0% de Interés",
@@ -1732,7 +1789,11 @@
           "description": "Instantáneas legales estáticas alojadas en shakedefi.com con hashes SHA-256 verificables referenciados en cada contrato.",
           "links": [
             {
-              "label": "Términos Maestros Murabaha (shake-nft-murabaha-v1)",
+              "label": "Términos Maestros Murabaha v2 (shake-nft-murabaha-v2)",
+              "href": "/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
+            },
+            {
+              "label": "Términos Maestros Murabaha v1 (shake-nft-murabaha-v1)",
               "href": "/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
             },
             {
@@ -1743,8 +1804,8 @@
         },
         {
           "layerLabel": "Capa 2",
-          "title": "PDF Determinista Firmado por 3 Partes",
-          "description": "Cada trato Murabaha genera un PDF determinista con costPrice, profitMarkup, cartera benéfica y firmas secuenciales (EIP-712 en Base / signData en Tonkeeper).",
+          "title": "Dossier PDF Determinista de 4 Exhibiciones",
+          "description": "Cada operación Murabaha V2 genera un Dossier de Auditoría determinista de 4 Exhibiciones (Wa'd/Hamish, Qabd Hukmi/Daman, Ijab/Qabul post-adquisición y Rahn) firmado secuencialmente (EIP-712 en Base / signData en Tonkeeper).",
           "links": []
         },
         {
@@ -1757,9 +1818,9 @@
     },
     "contractsStrip": {
       "badge": "Contratos Mainnet No Actualizables en Vivo",
-      "summary": "Inspecciona las bóvedas en vivo de Base Mainnet (Sourcify) y TON Mainnet que impulsan Murabaha Digital y Qard Hasan + Rahn.",
-      "murabahaBaseLabel": "Base MurabahaVault",
-      "murabahaTonLabel": "TON MurabahaCollection",
+      "summary": "Inspecciona las bóvedas en vivo de Base Mainnet (Sourcify) y TON Mainnet que impulsan Murabaha Digital V2 y Qard Hasan + Rahn.",
+      "murabahaBaseLabel": "Base MurabahaVaultV2",
+      "murabahaTonLabel": "TON MurabahaCollectionV2",
       "qardBaseLabel": "Base Loans v2",
       "qardTonLabel": "TON Loans v2",
       "viewAllLabel": "Todos los Contratos Mainnet"

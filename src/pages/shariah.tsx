@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Building2,
   CheckCircle2,
   ExternalLink,
   FileCheck2,
@@ -24,6 +25,7 @@ import { GlossaryText } from '../components/common/glossary-text';
 import {
   BASE_MAINNET_CONTRACTS,
   SHARIAH_CHARITY_WALLETS,
+  SHARIAH_SAFE_GOVERNANCE,
   TON_MAINNET_CONTRACTS,
 } from '../config/lendingContracts';
 import { useLocale } from '../context/LocaleContext';
@@ -34,10 +36,10 @@ const TELEGRAM_MINI_APP_URL = 'https://t.me/ShakeDefiBot/app';
 const SHARIAH_JSON_LD: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Shake DeFi Shariah Finance — Digital Murabaha & Qard Hasan + Rahn',
+  name: 'Shake DeFi Shariah Finance — Digital Murabaha V2 & Qard Hasan + Rahn',
   url: 'https://shakedefi.com/shariah',
   description:
-    'AAOIFI-aligned 0% Riba on-chain financing on Base and TON: Digital Murabaha cost-plus installments, Qard Hasan + Rahn 0% loans, charity-routed Gharamah, Bay al-Dayn par-only secondary transfers, and ML-DSA-87 post-quantum legal PDF attestations.',
+    'AAOIFI-aligned 0% Riba institutional and marketplace financing on Base and TON: staged Digital Murabaha V2 (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee Institutional Bank Rail, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
 };
 
 const Shariah: React.FC = () => {
@@ -321,7 +323,7 @@ const Shariah: React.FC = () => {
               </Button>
             </Link>
             <a
-              href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+              href="/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto"
@@ -333,6 +335,104 @@ const Shariah: React.FC = () => {
                 </span>
               </Button>
             </a>
+          </div>
+        </div>
+      </Section>
+
+      {/* ========================================================= */}
+      {/* INSTITUTIONAL BANK RAIL & DUAL-TRACK FEE GOVERNANCE       */}
+      {/* ========================================================= */}
+      <Section id="institutional" bgColor="bg-primary-light" className="py-14 md:py-20 border-t border-gray-200/70">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-secondary-dark mb-4">
+              <Building2 size={15} className="text-emerald-700 shrink-0" aria-hidden="true" />
+              <span>{content.institutional.badge}</span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
+              {content.institutional.headline}
+            </h2>
+            <p className="mt-4 font-body text-base sm:text-lg text-secondary leading-relaxed">
+              <GlossaryText text={content.institutional.subhead} />
+            </p>
+          </div>
+
+          {/* Dual-Track Commercial Fee Architecture Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {content.institutional.feeTracks.map(
+              (
+                track: {
+                  badge: string;
+                  title: string;
+                  summary: string;
+                  bullets: string[];
+                },
+                idx: number,
+              ) => (
+                <article
+                  key={track.title}
+                  className={
+                    idx === 0
+                      ? 'rounded-3xl border-2 border-emerald-400 bg-white p-6 sm:p-8 shadow-sm text-left flex flex-col justify-between'
+                      : 'rounded-3xl border border-gray-200 bg-white p-6 sm:p-8 shadow-xs text-left flex flex-col justify-between'
+                  }
+                >
+                  <div>
+                    <span
+                      className={
+                        idx === 0
+                          ? 'inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 font-body text-xs font-semibold text-emerald-950'
+                          : 'inline-flex items-center rounded-full bg-accent/30 px-3 py-1 font-body text-xs font-semibold text-secondary-dark'
+                      }
+                    >
+                      {track.badge}
+                    </span>
+                    <h3 className="mt-4 font-display text-xl sm:text-2xl text-secondary-dark">
+                      {track.title}
+                    </h3>
+                    <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
+                      <GlossaryText text={track.summary} />
+                    </p>
+                  </div>
+                  <ul className="mt-5 space-y-2.5 pt-4 border-t border-gray-100">
+                    {track.bullets.map((bullet: string) => (
+                      <li key={bullet} className="flex items-start gap-2.5 font-body text-sm text-secondary-dark">
+                        <CheckCircle2 size={17} className="text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span><GlossaryText text={bullet} /></span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ),
+            )}
+          </div>
+
+          {/* 4 Institutional Control, GL & Governance Pillars */}
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {content.institutional.pillars.map(
+              (pillar: { title: string; description: string; linkSafe?: boolean }) => (
+                <article
+                  key={pillar.title}
+                  className="rounded-3xl border border-gray-200 bg-white p-6 shadow-xs text-left"
+                >
+                  <h3 className="font-display text-lg text-secondary-dark">{pillar.title}</h3>
+                  <p className="mt-2 font-body text-sm text-secondary leading-relaxed">
+                    <GlossaryText text={pillar.description} />
+                  </p>
+                  {pillar.linkSafe && (
+                    <a
+                      href={SHARIAH_SAFE_GOVERNANCE.explorerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-75"
+                    >
+                      <span>{content.institutional.safeExplorerLabel}</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              ),
+            )}
           </div>
         </div>
       </Section>
