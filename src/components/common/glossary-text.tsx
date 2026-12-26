@@ -4,13 +4,29 @@ import { ArrowUpRight, CheckCircle2, Info, X } from 'lucide-react';
 import { useContent } from '../../hooks/useContent';
 
 export type GlossaryTermKey =
+  | 'fourExhibitDossier'
+  | 'escrow2of3'
   | 'atomicDvp'
   | 'bayAlDayn'
+  | 'bayAlInah'
+  | 'qabdHukmi'
+  | 'hamishJiddiyyah'
+  | 'rasAlMal'
   | 'postQuantum'
   | 'gharamah'
   | 'aaoifi'
   | 'qardHasan'
   | 'murabaha'
+  | 'wad'
+  | 'daman'
+  | 'ijab'
+  | 'qabul'
+  | 'samsarah'
+  | 'ibra'
+  | 'riba'
+  | 'ijarah'
+  | 'ujrah'
+  | 'amanah'
   | 'rahn'
   | 'grace'
   | 'cure'
@@ -22,12 +38,38 @@ type PopoverTermKey = Exclude<GlossaryTermKey, 'murabaha' | 'qardHasan'>;
 
 const TERM_DEFINITIONS: Array<{ key: GlossaryTermKey; pattern: string }> = [
   {
+    key: 'fourExhibitDossier',
+    pattern:
+      '(?:4-Exhibit\\s+(?:ML-DSA-87\\s+PDF\\s+Dossier|ReportLab\\s+Audit\\s+Dossier|FIPS\\s+204\\s+ML-DSA-87\\s+PDF|Audit\\s+Dossier\\s+PDF|Audit\\s+Dossier|Dossier\\s+PDF|Layer\\s+2\\s+PDF|Dossier|PDF)|Dossier\\s+(?:PDF\\s+de\\s+Auditor[ií]a\\s+de\\s+4\\s+Exhibiciones|PDF\\s+Determinista\\s+de\\s+4\\s+Exhibiciones|PDF\\s+de\\s+4\\s+Exhibiciones\\s+ML-DSA-87|de\\s+Auditor[ií]a\\s+determinista\\s+de\\s+4\\s+Exhibiciones|de\\s+4\\s+Exhibiciones)|PDF\\s+(?:Capa\\s+2\\s+)?de\\s+4\\s+Exhibiciones|4-[Ii]lovali\\s+(?:ML-DSA-87\\s+PDF\\s+Dossesi(?:ni)?|FIPS\\s+204\\s+ML-DSA-87\\s+PDF|Audit\\s+Dossesi(?:\\s+PDF|ni)?|Dosse(?:\\s+PDF)?|PDF)|4-ilovadan\\s+iborat\\s+2-qatlam\\s+PDF)',
+  },
+  {
+    key: 'escrow2of3',
+    pattern:
+      '(?:(?:chosen\\s+)?2-of-3(?:\\s+(?:chosen-arbiter\\s+escrow|smart-contract\\s+escrow|arbiter|arbitration|escrow|eskrou|hakamlik(?:ka)?))?|[Ee]scrow\\s+2\\s+de\\s+3(?:\\s+con\\s+[áa]rbitro\\s+elegido)?|(?:[áa]rbitro|arbitraje)\\s+2\\s+de\\s+3|2-de-3|2\\s+de\\s+3|3\\s+tadan\\s+2\\s+tasdiqli\\s+eskrou(?:da)?|(?:tanlangan\\s+)?2/3\\s+(?:hakamli\\s+eskrou(?:da)?|hakamlik(?:ka)?|hakam|smart-kontrakt\\s+eskrou))',
+  },
+  {
     key: 'atomicDvp',
     pattern: '(?:[Aa]tomic\\s+DvP|[Aa]tomik\\s+DvP|DvP\\s+[Aa]t[oó]mico|[Aa]t[oó]mic[oa]s?\\s+DvP|DvP)',
   },
   {
     key: 'bayAlDayn',
-    pattern: "Bay['’]\\s+(?:al|ad)-Dayn",
+    pattern: "Bay[\u0027\u2019\u2018\u02bb\u02bc]?\\s+(?:al|ad)-Dayn",
+  },
+  {
+    key: 'bayAlInah',
+    pattern: "Bay[\u0027\u2019\u2018\u02bb\u02bc]?\\s+(?:al|ad)-[\u0027\u2019\u2018\u02bb\u02bc]?Inah?",
+  },
+  {
+    key: 'qabdHukmi',
+    pattern: '(?:Qabd\\s+Hukmi|Qabz\\s+Hukmi|Qabd|Qabz)',
+  },
+  {
+    key: 'hamishJiddiyyah',
+    pattern: '(?:Hamish\\s+Jiddiyyah|Hamish)',
+  },
+  {
+    key: 'rasAlMal',
+    pattern: '[Rr]as\\s+al-[Mm]al',
   },
   {
     key: 'postQuantum',
@@ -35,7 +77,7 @@ const TERM_DEFINITIONS: Array<{ key: GlossaryTermKey; pattern: string }> = [
   },
   {
     key: 'gharamah',
-    pattern: "(?:Gharamah|G[ʻ'’]aroma(?:si|sini|ga|da|dan)?)",
+    pattern: "(?:Gharamah|G[\u0027\u2019\u2018\u02bb\u02bc]aroma(?:si|sini|ga|da|dan)?)",
   },
   {
     key: 'aaoifi',
@@ -48,6 +90,46 @@ const TERM_DEFINITIONS: Array<{ key: GlossaryTermKey; pattern: string }> = [
   {
     key: 'murabaha',
     pattern: '(?:Digital\\s+Murabaha|Murabaha\\s+Digital|Raqamli\\s+Murobaha|Murabaha|Murobaha(?:da|ga|ning|dan)?)',
+  },
+  {
+    key: 'wad',
+    pattern: "(?:Wa[\u0027\u2019\u2018\u02bb\u02bc]d|Va[\u0027\u2019\u2018\u02bb\u02bc]da(?:sini|si|ni|ga|da|dan)?|Va[\u0027\u2019\u2018\u02bb\u02bc]d)",
+  },
+  {
+    key: 'daman',
+    pattern: 'Daman(?:i|ga|da|dan)?',
+  },
+  {
+    key: 'ijab',
+    pattern: '(?:Ijab|Ijob)(?:ga|da|ni|ning)?',
+  },
+  {
+    key: 'qabul',
+    pattern: 'Qabul(?:ga|da|ni|ning)?',
+  },
+  {
+    key: 'samsarah',
+    pattern: 'Samsarah',
+  },
+  {
+    key: 'ibra',
+    pattern: "(?:Ibra[\u0027\u2019\u2018\u02bb\u02bc]?|Ibro(?:si|ga|da|ni)?)",
+  },
+  {
+    key: 'riba',
+    pattern: '(?:Riba|Ribo(?:si|ga|da|dan)?)',
+  },
+  {
+    key: 'ijarah',
+    pattern: '(?:Ijarah|Ijora(?:si|ga|da|ni)?)',
+  },
+  {
+    key: 'ujrah',
+    pattern: 'Ujrah',
+  },
+  {
+    key: 'amanah',
+    pattern: '(?:Amanah|Omonat(?:ga|da|ni)?)',
   },
   {
     key: 'rahn',
@@ -95,6 +177,10 @@ export const GlossaryPopoverTerm: React.FC<GlossaryPopoverTermProps> = ({ termKe
 
   const siteContent = useContent('sitecontent');
   const entry = siteContent.glossary[termKey];
+
+  if (!entry) {
+    return <>{label}</>;
+  }
 
   const supportsNativePopover =
     typeof HTMLElement !== 'undefined' &&

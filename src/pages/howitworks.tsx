@@ -527,10 +527,10 @@ const HowItWorks: React.FC = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 border border-emerald-200 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-emerald-950 mb-5">
               <Scale size={16} className="text-emerald-800" aria-hidden="true" />
-              <span>{shariahGuide.hero.badge}</span>
+              <span><GlossaryText text={shariahGuide.hero.badge} /></span>
             </div>
             <h2 className="font-display text-2xl sm:text-4xl md:text-5xl text-secondary-dark leading-tight tracking-tight">
-              {shariahGuide.hero.headline}
+              <GlossaryText text={shariahGuide.hero.headline} />
             </h2>
             <p className="mt-5 mx-auto max-w-3xl font-body text-base sm:text-lg text-secondary leading-relaxed">
               <GlossaryText text={shariahGuide.hero.description} />
@@ -554,9 +554,9 @@ const HowItWorks: React.FC = () => {
           <div className="max-w-5xl mx-auto">
             <div className="max-w-2xl mx-auto text-center mb-10">
               <h2 className="font-display text-2xl sm:text-3xl text-secondary-dark">
-                {shariahGuide.murabahaHeading}
+                <GlossaryText text={shariahGuide.murabahaHeading} />
               </h2>
-              <p className="mt-2 font-body text-base text-secondary">{shariahGuide.murabahaSubhead}</p>
+              <p className="mt-2 font-body text-base text-secondary"><GlossaryText text={shariahGuide.murabahaSubhead} /></p>
             </div>
             <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {shariahGuide.murabahaSteps.map((step: { title: string; description: string }, index: number) => (
@@ -564,7 +564,7 @@ const HowItWorks: React.FC = () => {
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xl font-bold text-secondary-dark">
                     {index + 1}
                   </span>
-                  <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{step.title}</h3>
+                  <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark"><GlossaryText text={step.title} /></h3>
                   <p className="mt-2 font-body text-sm sm:text-base text-secondary leading-relaxed">
                     <GlossaryText text={step.description} />
                   </p>
@@ -578,9 +578,9 @@ const HowItWorks: React.FC = () => {
           <div className="max-w-5xl mx-auto">
             <div className="max-w-2xl mx-auto text-center mb-10">
               <h2 className="font-display text-2xl sm:text-3xl text-secondary-dark">
-                {shariahGuide.qardHeading}
+                <GlossaryText text={shariahGuide.qardHeading} />
               </h2>
-              <p className="mt-2 font-body text-base text-secondary">{shariahGuide.qardSubhead}</p>
+              <p className="mt-2 font-body text-base text-secondary"><GlossaryText text={shariahGuide.qardSubhead} /></p>
             </div>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {shariahGuide.qardSteps.map((step: { title: string; description: string }, index: number) => (
@@ -588,7 +588,7 @@ const HowItWorks: React.FC = () => {
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-secondary-dark font-display text-base font-bold text-accent">
                     {index + 1}
                   </span>
-                  <h3 className="mt-4 font-display text-lg text-secondary-dark">{step.title}</h3>
+                  <h3 className="mt-4 font-display text-lg text-secondary-dark"><GlossaryText text={step.title} /></h3>
                   <p className="mt-2 font-body text-sm text-secondary leading-relaxed"><GlossaryText text={step.description} /></p>
                 </li>
               ))}
@@ -614,7 +614,7 @@ const HowItWorks: React.FC = () => {
               {shariahGuide.cta.header}
             </h2>
             <p className="mt-4 font-body text-base sm:text-lg text-gray-200 leading-relaxed">
-              {shariahGuide.cta.subhead}
+              <GlossaryText text={shariahGuide.cta.subhead} />
             </p>
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               <Link to="/shariah" className="w-full sm:w-auto">

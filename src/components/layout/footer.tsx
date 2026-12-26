@@ -92,7 +92,7 @@ const Footer: React.FC<FooterProps> = ({ platform = 'browser' }) => {
           <p className="text-sm font-body opacity-80">{siteContent.footer.copyright}</p>
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-2 gap-y-1 mt-2 md:mt-0 pr-0 sm:pr-20">
             <a
-              href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+              href="/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-body text-[#2d3440] hover:text-accent transition-colors"

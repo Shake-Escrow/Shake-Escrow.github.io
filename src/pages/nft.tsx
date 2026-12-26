@@ -754,7 +754,7 @@ const Nft: React.FC = () => {
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                   <a
-                    href="/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
+                    href="/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-secondary hover:text-secondary-dark underline underline-offset-4"

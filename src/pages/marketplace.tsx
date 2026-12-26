@@ -348,7 +348,7 @@ const Marketplace: React.FC = () => {
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xl font-bold text-secondary-dark">
                     {index + 1}
                   </span>
-                  <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{stage.title}</h3>
+                  <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark"><GlossaryText text={stage.title} /></h3>
                   <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
                     <GlossaryText text={stage.description} />
                   </p>

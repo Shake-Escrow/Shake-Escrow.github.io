@@ -24,7 +24,7 @@ export const BASE_MAINNET_CONTRACTS = {
   primary: [
     {
       id: 'base-loan-vault-v2',
-      name: 'ShakeCollateralLoans (v2)',
+      name: 'ShakeCollateralLoans',
       roleKey: 'loanVault',
       address: '0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d',
       explorerUrl: 'https://basescan.org/address/0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d',
@@ -57,7 +57,7 @@ export const BASE_MAINNET_CONTRACTS = {
   supporting: [
     {
       id: 'base-enforcement-lib-v2',
-      name: 'LoanEnforcementLib (v2)',
+      name: 'LoanEnforcementLib',
       roleKey: 'enforcementLib',
       address: '0xA08ea8217241Cd57e6cF941108cfA294D631546c',
       explorerUrl: 'https://basescan.org/address/0xA08ea8217241Cd57e6cF941108cfA294D631546c',
@@ -65,7 +65,7 @@ export const BASE_MAINNET_CONTRACTS = {
     },
     {
       id: 'base-metadata-renderer-v2',
-      name: 'NoteMetadataRenderer (v2)',
+      name: 'NoteMetadataRenderer',
       roleKey: 'metadataRenderer',
       address: '0x5Ff0f84598716fF23e3044a9191c2da4eC055544',
       explorerUrl: 'https://basescan.org/address/0x5Ff0f84598716fF23e3044a9191c2da4eC055544',
@@ -122,7 +122,7 @@ export const TON_MAINNET_CONTRACTS = {
   primary: [
     {
       id: 'ton-loan-vault-v2',
-      name: 'ShakeLoanCollectionTON (v2)',
+      name: 'ShakeLoanCollectionTON',
       roleKey: 'loanVault',
       address: 'EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc',
       explorerUrl: 'https://tonviewer.com/EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc',

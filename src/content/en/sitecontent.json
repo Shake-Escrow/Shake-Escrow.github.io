@@ -118,7 +118,7 @@
       "pillars": [
         {
           "title": "Verified Non-Upgradeable Mainnet Vaults",
-          "description": "ShakeCollateralLoans v2 (Sourcify-verified), ShakeMurabahaVault (Sourcify-verified), and their TON Mainnet counterparts hold pledged Ownership NFTs and route every payment on-chain without admin custody."
+          "description": "ShakeCollateralLoans (Sourcify-verified), ShakeMurabahaVault (Sourcify-verified), and their TON Mainnet counterparts hold pledged Ownership NFTs and route every payment on-chain without admin custody."
         },
         {
           "title": "UCC Art. 9/12 & Shariah Safeguards",
@@ -141,13 +141,13 @@
       "copyFailedLabel": "Copy failed",
       "baseSupportingToggle": "Supporting Sourcify-verified Base libraries & renderers (LoanEnforcementLib, NoteMetadataRenderer, MurabahaNoteRenderer)",
       "contractRoles": {
-        "loanVault": "Collateral Loans v2 & Qard Hasan + Rahn Vault",
-        "murabahaVault": "Digital Murabaha V2 Staged Vault & Receivable Notes",
+        "loanVault": "Collateral Loans & Qard Hasan + Rahn Vault",
+        "murabahaVault": "Digital Murabaha Staged Vault & Receivable Notes",
         "dvpExchange": "Atomic DvP & Bay' al-Dayn Par-Only Exchange",
         "assetCollection": "Ownership NFT Collateral Collection",
-        "enforcementLib": "Enforcement & Amortization Library (v2)",
+        "enforcementLib": "Enforcement & Amortization Library",
         "enforcementLibV1": "Enforcement Library (v1 / Murabaha)",
-        "metadataRenderer": "On-Chain Debt Note SVG/Metadata Renderer (v2)",
+        "metadataRenderer": "On-Chain Debt Note SVG/Metadata Renderer",
         "murabahaRenderer": "On-Chain Murabaha Note SVG/Metadata Renderer",
         "legacyLoanVault": "Legacy V1 Collateral Loan Vault",
         "legacyMurabahaVault": "Legacy V1 Murabaha Single-Step Vault",
@@ -310,7 +310,7 @@
       },
       "verifiedContracts": {
         "badge": "Verified Mainnet Settlement",
-        "summary": "All originations, Qard Hasan + Rahn loans, cure windows, and secondary DvP / par-only fills execute directly on Base Mainnet v2 (Sourcify-verified) and TON Mainnet v2.",
+        "summary": "All originations, Qard Hasan + Rahn loans, cure windows, and secondary DvP / par-only fills execute directly on Base Mainnet (Sourcify-verified) and TON Mainnet.",
         "viewAllLabel": "All Verified Contracts"
       },
       "trust": {
@@ -391,8 +391,8 @@
       "distinction": {
         "badge": "True Trade, Not a Cash Loan",
         "title": "Staged 3-party sale with Qabd Hukmi before Rahn",
-        "body": "Unlike financing against an item you already own, Digital Murabaha V2 separates Buyer Wa'd (Stage 0) from direct Financier spot acquisition and constructive possession Qabd Hukmi (Stage 1), before post-acquisition Ijab/Qabul and Rahn collateral pledge.",
-        "termsCta": "Read Murabaha Master Terms v2"
+        "body": "Unlike financing against an item you already own, Digital Murabaha separates the Buyer's non-sale Promise to Purchase (Wa'd) from direct Financier spot acquisition and constructive possession (Qabd Hukmi) from the Seller, before post-acquisition Ijab/Qabul resale and Rahn collateral pledge.",
+        "termsCta": "Read Murabaha Master Terms"
       },
       "availabilityBody": "0% Installment Murabaha markets and financing boards are available in the Shake Web App, Telegram Mini App, and Farcaster (not on iOS or Android native apps).",
       "stagesHeading": "From Seller Listing to Active Receivable in 3 Stages",
@@ -403,12 +403,12 @@
           "description": "Seller lists a verified Ownership NFT with a spot cost price and shares to the open board or via a 3-keyword QR invite."
         },
         {
-          "title": "2. Fund Deals (Buyer & Financier Match)",
-          "description": "A buyer claims the listing for 0% installments; a financier proposes a fixed markup and schedule; all 3 parties sign the Layer 2 PDF."
+          "title": "2. Wa'd & Financier Spot Acquisition (Qabd Hukmi)",
+          "description": "Buyer signs a non-binding Wa'd (optional refundable Hamish Jiddiyyah), Financier proposes a fixed markup (0% Institutional Bank Rail or 0.5% POS Samsarah), and Financier pays the Seller directly on-chain to acquire ownership and bear Daman risk."
         },
         {
-          "title": "3. Active Murabaha Receivable",
-          "description": "Financier pays the seller on-chain, the NFT locks as Rahn, and the buyer pays fixed 0%-interest installments (with optional Ibra' rebates or 0%-fee par transfers)."
+          "title": "3. Post-Acquisition Sale, Rahn & Repayment",
+          "description": "Only after Financier spot acquisition finality & Qabd Hukmi do Financier and Buyer sign Ijab/Qabul (finalizing the 4-Exhibit ML-DSA-87 PDF Dossier), followed by Buyer Rahn pledge and fixed 0%-interest installments (with optional Ibra' rebates or 0%-fee par transfers)."
         }
       ],
       "roles": [
@@ -427,7 +427,7 @@
       ],
       "verifiedContracts": {
         "badge": "Verified Mainnet Murabaha Contracts",
-        "summary": "All staged Digital Murabaha V2 sales settle directly on ShakeMurabahaVaultV2 (Base Mainnet, Sourcify-verified) and ShakeMurabahaCollectionV2TON (TON Mainnet).",
+        "summary": "All staged Digital Murabaha sales settle directly on ShakeMurabahaVaultV2 (Base Mainnet, Sourcify-verified) and ShakeMurabahaCollectionV2TON (TON Mainnet).",
         "shariahLinkLabel": "Full Shariah Architecture"
       },
       "cta": {
@@ -583,24 +583,24 @@
         "fullGuideCta": "Open Full Shariah Architecture",
         "marketCta": "Browse 0% Installments (Murabaha)"
       },
-      "murabahaHeading": "Digital Murabaha in 4 Steps",
-      "murabahaSubhead": "3-party cost-plus deferred sale with direct third-party seller payout.",
+      "murabahaHeading": "Digital Murabaha in 4 Staged Steps",
+      "murabahaSubhead": "Sequenced Wa'd, Financier spot acquisition (Qabd Hukmi / Daman), post-acquisition Ijab/Qabul, and Rahn.",
       "murabahaSteps": [
         {
           "title": "Seller lists a verified Ownership NFT",
           "description": "The seller sets a spot cost price and publishes the item to Market → For Sale or invites a buyer directly with a 3-keyword QR link."
         },
         {
-          "title": "Buyer joins & Financier submits markup",
-          "description": "The buyer opts for 0% installment buying, and a financier proposes a fixed disclosed profit markup and installment schedule."
+          "title": "Buyer signs Wa'd & Financier submits markup",
+          "description": "Buyer signs a non-binding Promise to Purchase (Wa'd, with optional refundable Hamish Jiddiyyah) and Financier proposes a fixed disclosed profit markup (0% Institutional Bank Rail or 0.5% POS Samsarah)."
         },
         {
-          "title": "3-party PDF & PQC attestation signing",
-          "description": "Seller, Buyer, and Attestor sign the deterministic Layer 2 Murabaha PDF (with SHA-512 + ML-DSA-87 post-quantum attestation)."
+          "title": "Financier Spot Acquisition & Qabd Hukmi",
+          "description": "Financier pays the third-party Seller directly on-chain and acquires verifiable ownership, constructive possession (Qabd Hukmi), and ownership risk (Daman) before offering sale."
         },
         {
-          "title": "Direct vendor payout & Rahn repayment",
-          "description": "Financier pays the seller directly on-chain (minus 0.5% seller commission), the NFT locks as Rahn, and the buyer pays fixed 0% installments."
+          "title": "Post-Acquisition Ijab/Qabul, 4-Exhibit Dossier & Rahn",
+          "description": "Only after Qabd Hukmi do Financier and Buyer sign Ijab/Qabul and the deterministic 4-Exhibit ML-DSA-87 PDF Dossier; only then is Rahn pledged while Buyer pays fixed 0% installments."
         }
       ],
       "qardHeading": "Qard Hasan + Rahn in 3 Steps",
@@ -612,7 +612,7 @@
         },
         {
           "title": "Lock Rahn & Receive Funds",
-          "description": "Accept a lender's 0% offer (with allowlisted charity Gharamah rail), lock your Ownership NFT as Rahn in the v2 vault, and receive funds."
+          "description": "Accept a lender's 0% offer (with allowlisted charity Gharamah rail), lock your Ownership NFT as Rahn in the smart-contract vault, and receive funds."
         },
         {
           "title": "Repay Principal & Reclaim NFT",
@@ -966,10 +966,10 @@
       },
       {
         "question": "Is Shake DeFi formally Shariah-certified?",
-        "answer": "No—we do not claim formal Shariah-board certification until an independent Shariah advisory review is completed. Instead, Shake transparently positions Shariah Mode as **AAOIFI-aligned, 0% Riba & Murabaha-ready architecture**. Every smart contract on Base and TON, charity allowlist address, and immutable [Murabaha Master Terms v2](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) and [Qard Hasan Terms v1](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) is publicly inspectable on [the Shariah Finance page](/shariah)."
+        "answer": "No—we do not claim formal Shariah-board certification until an independent Shariah advisory review is completed. Instead, Shake transparently positions Shariah Mode as **AAOIFI-aligned, 0% Riba & Murabaha-ready architecture**. Every smart contract on Base and TON, charity allowlist address, and immutable [Murabaha Master Terms](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) and [Qard Hasan Terms](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) is publicly inspectable on [the Shariah Finance page](/shariah)."
       },
       {
-        "question": "How do Islamic banks use Shake Murabaha V2 without charging sellers a 0.5% closing fee?",
+        "question": "How do Islamic banks use Shake Murabaha without charging sellers a 0.5% closing fee?",
         "answer": "Deployed `ShakeMurabahaVaultV2` (Base) and `ShakeMurabahaCollectionV2TON` (TON) support `sellerCommissionBps = 0` (`0% Seller Fee (Institutional License)`), routing 100% of `costPrice` directly to the third-party seller with zero seller closing friction or disguised bank rebates. Partner institutions are billed off-chain via an **Ijarah** platform license plus a **flat per-executed-contract *Ujrah*** tiered by asset class—kept strictly as bank operating expense outside the customer's disclosed *ras al-mal* cost basis, alongside AAOIFI FAS 28 double-entry GL feeds and a Read-Only Shariah Auditor Portal."
       },
       {
@@ -977,8 +977,8 @@
         "answer": "Under AAOIFI Shariah standards, buying an item from a borrower and immediately reselling it back to the same borrower on installments is *Bay' al-'Inah* (prohibited disguised interest). In Shake Shariah Mode, **Digital Murabaha** enforces a genuine 3-party trade on-chain: a third-party **Seller** lists a verified Ownership NFT, a **Buyer** joins for 0% installments, and a **Financier** pays the Seller's spot `costPrice` directly on-chain (`seller != buyer && seller != financier`) before reselling to the Buyer at `costPrice + fixedProfitMarkup`. If you already own an item and need liquidity, use **Qard Hasan + Rahn** (0% interest) instead."
       },
       {
-        "question": "What is Qard Hasan + Rahn, and how do v2 fees stay Shariah-compliant?",
-        "answer": "**Qard Hasan + Rahn** in Shake Shariah Mode is a 0.00% APR loan (`periodicRateBps == 0` enforced on-chain) secured by locking your verified Ownership NFT as *Rahn* (pledge). Under AAOIFI rules, percentage origination fees on a loan are treated as *Riba*, so Shake's v2 Base and TON contracts charge only a fixed, flat actual-cost administrative fee on Qard Hasan deals—never a percentage fee tied to loan principal."
+        "question": "What is Qard Hasan + Rahn, and how do its fees stay Shariah-compliant?",
+        "answer": "**Qard Hasan + Rahn** in Shake Shariah Mode is a 0.00% APR loan (`periodicRateBps == 0` enforced on-chain) secured by locking your verified Ownership NFT as *Rahn* (pledge). Under AAOIFI rules, percentage origination fees on a loan are treated as *Riba*, so Shake's Base and TON smart contracts charge only a fixed, flat actual-cost administrative fee on Qard Hasan deals—never a percentage fee tied to loan principal."
       },
       {
         "question": "Where do late-payment deterrents (Gharamah) go in Shariah Mode?",
@@ -994,7 +994,7 @@
       },
       {
         "question": "What are the 3-layer legal archives and ML-DSA-87 post-quantum PDF attestations in Shariah Mode?",
-        "answer": "Every Shariah Mode Digital Murabaha deal binds three verification layers: (1) immutable Layer 1 master terms published on shakedefi.com, (2) a deterministic Layer 2 deal PDF signed sequentially by Seller, Buyer, and Attestor with wallet signatures (EIP-712 on Base or Tonkeeper `signData` on TON), and (3) a SHA-512 digest + **FIPS 204 ML-DSA-87** (with Ed25519) post-quantum cryptographic attestation downloadable as a `.attestation.json` file."
+        "answer": "Every Shariah Mode Digital Murabaha deal binds three verification layers: (1) immutable Layer 1 [Murabaha Master Terms](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) hosted on shakedefi.com, (2) a deterministic Layer 2 **4-Exhibit Audit Dossier PDF** (Exhibits A–D: Wa'd/Hamish, Qabd Hukmi/Daman, post-acquisition Ijab/Qabul, and Rahn, with Exhibits C & D locked until Financier spot acquisition finality) signed sequentially by Seller, Financier, Buyer, and Attestor (EIP-712 on Base or Tonkeeper `signData` on TON), and (3) a SHA-512 digest + **FIPS 204 ML-DSA-87** (with Ed25519) post-quantum cryptographic attestation downloadable as `.attestation.json` (plus full Audit Bundle `.zip`)."
       }
     ],
     "cta": {
@@ -1541,9 +1541,9 @@
       "murabaha": {
         "badge": "Digital Murabaha",
         "title": "Sell Your Asset NFT on 0% Installments",
-        "description": "List any verified Ownership NFT in Market → For Sale with a spot price. A financier pays you immediately on-chain while the buyer repays the financier in fixed 0%-interest cost-plus installments.",
+        "description": "List any verified Ownership NFT in Market → For Sale with a spot price. A financier pays you immediately on-chain during Financier spot acquisition (0% Institutional Bank Rail or 0.5% POS Samsarah) before selling on fixed 0%-interest cost-plus installments to the buyer.",
         "guideCta": "How Digital Murabaha Works",
-        "termsCta": "Murabaha Master Terms v1"
+        "termsCta": "Murabaha Master Terms"
       },
       "rahn": {
         "badge": "Qard Hasan + Rahn & Debt Notes",
@@ -1603,7 +1603,7 @@
         {
           "feature": "Platform Fee",
           "murabaha": "0% Seller Fee (Institutional License) on bank rails (off-chain Ijarah + flat per-contract Ujrah); 0.5% (50 bps) Seller-side Samsarah on marketplace/POS.",
-          "qardHasan": "Flat actual-cost administrative fee only (v2 contracts eliminate percentage origination fees).",
+          "qardHasan": "Flat actual-cost administrative fee only (zero percentage origination fees).",
           "conventional": "0.5% (50 bps) protocol origination fee on funded principal.",
           "escrow": "0.1% timed escrow; 1% for 2-of-3 chosen-arbiter escrow."
         },
@@ -1630,7 +1630,7 @@
         },
         {
           "feature": "Governing Legal Terms",
-          "murabaha": "shake-nft-murabaha-v2 (and v1) + 4-Exhibit Layer 2 PDF + ML-DSA-87 attestation.",
+          "murabaha": "Immutable Layer 1 Murabaha Master Terms + 4-Exhibit Layer 2 PDF + ML-DSA-87 attestation.",
           "qardHasan": "shake-nft-qard-hasan-v1 immutable master terms.",
           "conventional": "shake-nft-collateral-loan-v1 immutable master terms.",
           "escrow": "In-app signed transaction agreement + Terms of Service."
@@ -1643,19 +1643,19 @@
       "description": "A genuine 3-party cost-plus deferred sale. A seller lists a verified Ownership NFT, a buyer joins to buy on 0% installments, and a financier purchases the asset directly from the seller on-chain and resells it to the buyer at a fixed, transparently disclosed markup.",
       "antiInahBadge": "No Bay' al-'Inah",
       "antiInahTitle": "Enforced Third-Party Seller Payout On-Chain",
-      "antiInahBody": "Turning an already-owned asset into a cash-back repurchase (Bay' al-'Inah) violates AAOIFI rules. ShakeMurabahaVaultV2 and ShakeMurabahaCollectionV2TON enforce three strictly distinct parties (seller != buyer and seller != financier) and staged sequencing: non-sale Wa'd (Stage 0) -> direct spot acquisition & constructive possession Qabd Hukmi / Daman by the Financier (Stage 1) -> post-acquisition Ijab & Qabul and subsequent Rahn (Stage 2).",
+      "antiInahBody": "Turning an already-owned asset into a cash-back repurchase (Bay' al-'Inah) violates AAOIFI rules. ShakeMurabahaVaultV2 and ShakeMurabahaCollectionV2TON enforce three strictly distinct parties (seller != buyer and seller != financier) and staged sequencing: non-sale Wa'd -> direct spot acquisition & constructive possession Qabd Hukmi / Daman by the Financier -> post-acquisition Ijab & Qabul and subsequent Rahn.",
       "steps": [
         {
-          "title": "Stage 0: Seller Listing & Buyer Non-Sale Wa'd",
+          "title": "Seller Listing & Buyer Non-Sale Wa'd",
           "description": "Seller lists a verified Ownership NFT with provenance (invoice, serial/registry ref, halal warranty). Buyer signs an explicitly non-sale Promise to Purchase (Wa'd) with optional Amanah Hamish Jiddiyyah applied naturally to Installment #1 at closing."
         },
         {
-          "title": "Stage 1: Direct Financier Acquisition & Qabd Hukmi",
+          "title": "Direct Financier Acquisition & Qabd Hukmi",
           "description": "Seller and Financier (without any Buyer sale signature) execute acquireAsset: the Seller receives spot costPrice directly on-chain and transfers Asset Ownership to the Financier under a mandatory holding & Daman risk window."
         },
         {
-          "title": "Stage 2: Post-Acquisition Ijab, Qabul & 4-Exhibit PDF",
-          "description": "Only after Stage 1 finality and Qabd confirmation do Financier and Buyer sign fresh Ijab & Qabul digests bound to the on-chain acquisitionId, generating a 4-Exhibit Audit Dossier sealed by FIPS 204 ML-DSA-87."
+          "title": "Post-Acquisition Ijab, Qabul & 4-Exhibit PDF",
+          "description": "Only after Financier spot acquisition finality and Qabd confirmation do Financier and Buyer sign fresh Ijab & Qabul digests bound to the on-chain acquisitionId, generating a 4-Exhibit Audit Dossier sealed by FIPS 204 ML-DSA-87."
         },
         {
           "title": "Title-Before-Rahn Lock & 0% Installments",
@@ -1677,7 +1677,7 @@
         }
       ],
       "ctaMarket": "Browse 0% Installment Listings",
-      "ctaTerms": "Read Murabaha Master Terms v2"
+      "ctaTerms": "Read Murabaha Master Terms"
     },
     "institutional": {
       "badge": "For Islamic Banks, Credit Admin & Shariah Boards",
@@ -1701,7 +1701,7 @@
           "title": "0.5% Seller-Side Samsarah Brokerage",
           "summary": "For embedded retail POS, B2B equipment, solar, or direct asset marketplaces where Shake brings buyer demand, 50 bps Seller-side Samsarah undercuts 2.5%–6% card and BNPL rates.",
           "bullets": [
-            "Deducted strictly from the Seller's spot proceeds on Stage 1—never charged to the Buyer as interest or origination cost.",
+            "Deducted strictly from the Seller's spot proceeds upon Financier acquisition—never charged to the Buyer as interest or origination cost.",
             "Routed solely to independent third-party service vendor Shake (never rebated or shared back to the Financier).",
             "Same deployed non-upgradeable ShakeMurabahaVaultV2 and ShakeMurabahaCollectionV2TON contracts handle both 0 bps and 50 bps rails natively.",
             "Optional Institutional Registry Adapter anchors DMV titles, real-estate deeds, or bonded warehouse receipts into deliveryOrderHash."
@@ -1711,7 +1711,7 @@
       "pillars": [
         {
           "title": "Enforced Contractual Sequencing & Hamish Controls",
-          "description": "Blocks Bay' al-'Inah self-dealing, enforces Stage 0 Wa'd -> Stage 1 Financier Qabd Hukmi / Daman (minPossessionSeconds > 0 + optional manual confirm) -> Stage 2 Ijab/Qabul -> Rahn, applies Hamish toward Installment #1 or caps walk-away recovery to proved shortfall only.",
+          "description": "Blocks Bay' al-'Inah self-dealing, enforces Wa'd -> Financier Qabd Hukmi / Daman (minPossessionSeconds > 0 + optional manual confirm) -> post-acquisition Ijab/Qabul -> Rahn, applies Hamish toward Installment #1 or caps walk-away recovery to proved shortfall only.",
           "linkSafe": false
         },
         {
@@ -1733,10 +1733,10 @@
     },
     "qardHasan": {
       "badge": "0% Interest Collateral Financing",
-      "headline": "Qard Hasan + Rahn on V2 Vaults",
+      "headline": "Qard Hasan + Rahn Financing",
       "description": "Need crypto liquidity against a verified Ownership NFT you already own? Qard Hasan + Rahn gives borrowers 0.00% interest financing while locking the Ownership NFT in a non-custodial vault as Rahn (pledge).",
-      "v2UpgradeTitle": "Why V2 Eliminated Percentage Origination Fees",
-      "v2UpgradeBody": "Under AAOIFI standards, Qard Hasan permits only an actual-cost-only flat administrative fee—never a percentage fee scaled by loan principal. Shake's v2 Base and TON contracts replace percentage origination fees on Qard Hasan deals with a transparent flat administrative cost recovery fee.",
+      "v2UpgradeTitle": "Why Shake Uses Flat Fees Instead of Percentage Origination Fees",
+      "v2UpgradeBody": "Under AAOIFI standards, Qard Hasan permits only an actual-cost-only flat administrative fee—never a percentage fee scaled by loan principal. Shake's Base and TON smart contracts replace percentage origination fees on Qard Hasan deals with a transparent flat administrative cost recovery fee.",
       "points": [
         {
           "title": "Hard-Enforced 0.00% Interest",
@@ -1789,15 +1789,11 @@
           "description": "Published static legal snapshots hosted on shakedefi.com with verifiable SHA-256 hashes referenced by every deal.",
           "links": [
             {
-              "label": "Murabaha Master Terms v2 (shake-nft-murabaha-v2)",
+              "label": "Murabaha Master Terms",
               "href": "/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
             },
             {
-              "label": "Murabaha Master Terms v1 (shake-nft-murabaha-v1)",
-              "href": "/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
-            },
-            {
-              "label": "Qard Hasan + Rahn Terms (shake-nft-qard-hasan-v1)",
+              "label": "Qard Hasan + Rahn Terms",
               "href": "/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/"
             }
           ]
@@ -1805,7 +1801,7 @@
         {
           "layerLabel": "Layer 2",
           "title": "Deterministic Signed 4-Exhibit Dossier PDF",
-          "description": "Each Murabaha V2 deal generates a deterministic 4-Exhibit ReportLab Audit Dossier (Exhibits A–D: Wa'd/Hamish, Qabd Hukmi/Daman, post-acquisition Ijab/Qabul, and Rahn) with sequenced wallet signatures (EIP-712 / Tonkeeper signData).",
+          "description": "Each Digital Murabaha deal generates a deterministic 4-Exhibit ReportLab Audit Dossier (Exhibits A–D: Wa'd/Hamish, Qabd Hukmi/Daman, post-acquisition Ijab/Qabul, and Rahn) with sequenced wallet signatures (EIP-712 / Tonkeeper signData).",
           "links": []
         },
         {
@@ -1818,11 +1814,11 @@
     },
     "contractsStrip": {
       "badge": "Live Non-Upgradeable Mainnet Contracts",
-      "summary": "Inspect the live Base Mainnet (Sourcify-verified) and TON Mainnet vaults powering Digital Murabaha V2 and Qard Hasan + Rahn.",
-      "murabahaBaseLabel": "Base MurabahaVaultV2",
-      "murabahaTonLabel": "TON MurabahaCollectionV2",
-      "qardBaseLabel": "Base Loans v2",
-      "qardTonLabel": "TON Loans v2",
+      "summary": "Inspect the live Base Mainnet (Sourcify-verified) and TON Mainnet vaults powering Digital Murabaha and Qard Hasan + Rahn.",
+      "murabahaBaseLabel": "Base Murabaha Vault",
+      "murabahaTonLabel": "TON Murabaha Vault",
+      "qardBaseLabel": "Base Loans Vault",
+      "qardTonLabel": "TON Loans Vault",
       "viewAllLabel": "All Mainnet Contracts"
     },
     "cta": {
@@ -1966,6 +1962,200 @@
       ],
       "closeLabel": "Close definition",
       "triggerAriaHint": "Learn what TILA means"
+    },
+    "qabdHukmi": {
+      "badge": "Murabaha Ownership Step",
+      "title": "Qabd Hukmi (Constructive Possession)",
+      "summary": "Qabd Hukmi means constructive or legal possession of the asset by the Financier—achieved upon on-chain spot acquisition from the Seller, deliveryOrderHash confirmation, and risk-bearing custody before offering a Murabaha sale to the Buyer.",
+      "bullets": [
+        "Establishes verifiable Financier ownership and possession before Murabaha resale (Ijab/Qabul) can be signed or executed.",
+        "Requires non-zero on-chain acquisitionId, deliveryOrderHash, and an enforced holding period.",
+        "Ensures the Financier sells an asset it genuinely owns rather than extending a disguised cash loan."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Qabd Hukmi means"
+    },
+    "daman": {
+      "badge": "Islamic Finance Risk Rule",
+      "title": "Daman (Ownership Risk Bearing)",
+      "summary": "Daman is the ownership risk of asset loss, damage, or casualty borne by the Financier after buying the asset from the Seller and before reselling it to the Buyer under Murabaha.",
+      "bullets": [
+        "While holding the asset during Qabd Hukmi, the Financier bears 100% of ownership risk.",
+        "If the asset suffers a casualty before the Murabaha resale to the Buyer executes, the Buyer has zero liability and any Hamish Jiddiyyah refunds 100%.",
+        "Justifies the disclosed Murabaha profit markup as genuine commercial trade rather than interest."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Daman means"
+    },
+    "wad": {
+      "badge": "Promise to Purchase",
+      "title": "Wa'd (Promise to Purchase)",
+      "summary": "Wa'd is the Buyer's unilateral, non-binding request asking a Financier to acquire an asset from a third-party Seller at its spot cost price—expressly NOT a binding sale contract.",
+      "bullets": [
+        "Does not create a debt obligation or lock Rahn collateral.",
+        "Gives the Financier a clear signal before paying the Seller on-chain during spot acquisition.",
+        "Only after Financier spot acquisition & Qabd Hukmi can the actual Murabaha resale (Ijab/Qabul) occur."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Wa'd means"
+    },
+    "hamishJiddiyyah": {
+      "badge": "Earnest Security Deposit",
+      "title": "Hamish Jiddiyyah (Refundable Earnest Deposit)",
+      "summary": "Hamish Jiddiyyah is an optional earnest security deposit placed by the Buyer in Amanah trust custody alongside a Wa'd to demonstrate seriousness.",
+      "bullets": [
+        "Held strictly in Amanah escrow—never treated as Financier revenue or income.",
+        "Refunds 100% if the deal is cancelled pre-acquisition, if the acquisition offer is released unaccepted, or if asset casualty occurs under Daman.",
+        "Applies toward Installment #1 upon closing, or may only offset documented actual resale loss (never punitive forfeiture) if Buyer walks away post-acquisition."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Hamish Jiddiyyah means"
+    },
+    "ijab": {
+      "badge": "Murabaha Sale Offer",
+      "title": "Ijab (Formal Murabaha Sale Offer)",
+      "summary": "Ijab is the Financier's formal Murabaha sale offer issued only after Financier spot acquisition from the Seller and Qabd Hukmi, stating the disclosed cost price, fixed profit markup, and total deferred price.",
+      "bullets": [
+        "Cannot be signed or submitted on-chain until Financier acquisition finality and holding window pass.",
+        "Binds explicitly to the on-chain acquisitionId and immutable Layer 1 legal terms.",
+        "Locks fixed 0%-interest repayment terms with zero compounding."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Ijab means"
+    },
+    "qabul": {
+      "badge": "Murabaha Sale Acceptance",
+      "title": "Qabul (Formal Sale Acceptance)",
+      "summary": "Qabul is the Buyer's formal acceptance of the Financier's post-acquisition Ijab, transferring Ownership NFT title to the Buyer immediately before the Rahn pledge secures the deferred balance.",
+      "bullets": [
+        "Executed only after Financier signs post-acquisition Ijab and Qabd Hukmi is confirmed.",
+        "Transfers beneficial ownership to the Buyer simultaneously with creating the fixed Murabaha receivable.",
+        "Only after Qabul completes does Rahn collateral lock in the smart-contract vault."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Qabul means"
+    },
+    "samsarah": {
+      "badge": "Marketplace Brokerage Fee",
+      "title": "Samsarah (Seller-Side Brokerage Commission)",
+      "summary": "Samsarah is a disclosed marketplace brokerage commission charged strictly to the Seller (0.5% / 50 bps on open marketplace POS listings, or 0% on the Institutional Bank Rail).",
+      "bullets": [
+        "Deducted solely from the Seller's spot proceeds on POS listings—never added to the Buyer's disclosed cost price (ras al-mal).",
+        "Zero Seller closing commission (sellerCommissionBps = 0) when institutions originate via the Institutional Bank Rail.",
+        "Settled transparently on-chain inside the Financier spot acquisition transaction."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Samsarah means"
+    },
+    "ibra": {
+      "badge": "Early Settlement Rebate",
+      "title": "Ibra' (Voluntary Early-Payoff Rebate)",
+      "summary": "Ibra' is a discretionary, voluntary waiver of part of the remaining deferred Murabaha profit granted by the note holder when a Buyer settles early.",
+      "bullets": [
+        "Under AAOIFI standards, early-settlement rebates cannot be pre-stipulated in the contract—only granted voluntarily afterward.",
+        "Executed directly on-chain via grantIbraRebate to reduce the Buyer's remaining payoff balance.",
+        "Reflected automatically in AAOIFI FAS 28 double-entry GL exports."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Ibra' means"
+    },
+    "bayAlInah": {
+      "badge": "Prohibited Practice",
+      "title": "Bay' al-'Inah (Prohibited Same-Party Buyback)",
+      "summary": "Bay' al-'Inah is a prohibited disguised-interest financing structure in which a party buys an item from a borrower and immediately resells it back to that same person on deferred credit.",
+      "bullets": [
+        "Strictly blocked in Shake's Murabaha smart contracts (seller != buyer && seller != financier on-chain).",
+        "Murabaha requires a genuine third-party Seller selling an Ownership NFT to an unrelated Financier before resale to the Buyer.",
+        "Borrowers seeking liquidity on an item they already own use 0% Qard Hasan + Rahn instead."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Bay' al-'Inah means"
+    },
+    "riba": {
+      "badge": "Prohibited Interest",
+      "title": "Riba (Interest / Usury)",
+      "summary": "Riba encompasses any contractual interest rate, compounding late penalty, percentage fee on a cash loan (Qard), or discounted sale of monetary debt.",
+      "bullets": [
+        "Enforced at 0.00% on-chain in Shariah Mode across both Digital Murabaha and Qard Hasan + Rahn.",
+        "Percentage loan origination fees are replaced by actual-cost-only flat administrative recovery fees on Qard Hasan.",
+        "Late deterrents (Gharamah) never compound and route 100% off-P&L to allowlisted charity."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Riba means"
+    },
+    "ijarah": {
+      "badge": "Institutional Software License",
+      "title": "Ijarah (Permissible Software Lease)",
+      "summary": "Ijarah is an Islamic lease contract for usufruct (software or equipment access). Partner banks license Shake's infrastructure off-chain via Ijarah rather than taking commissions from Murabaha cost basis.",
+      "bullets": [
+        "Billed off-chain as an enterprise technology subscription/license fee to partner institutions.",
+        "Never passed through on-chain or capitalized into the Buyer's Murabaha ras al-mal cost price.",
+        "Enables 0% Seller Fee Institutional Bank Rail originations without POS brokerage deductions."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Ijarah means"
+    },
+    "ujrah": {
+      "badge": "Institutional Operations Fee",
+      "title": "Ujrah (Fixed Per-Contract Service Fee)",
+      "summary": "Ujrah is a fixed fee for a specific service or operational task. In Shake's Institutional Bank Rail, institutions may pay a flat per-executed-contract Ujrah by asset class off-chain.",
+      "bullets": [
+        "Quoted strictly as a flat operational fee—never scaled as a percentage of financing principal.",
+        "Kept off-chain as bank operating expense outside the customer's Murabaha cost basis.",
+        "Supports 100% spot payout to Sellers on bank-funded transactions."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Ujrah means"
+    },
+    "amanah": {
+      "badge": "Fiduciary Safekeeping",
+      "title": "Amanah (Trust Custody)",
+      "summary": "Amanah is a fiduciary trust arrangement where funds or assets are safeguarded for a specific purpose without conferring ownership profit or speculative use on the custodian.",
+      "bullets": [
+        "Refundable pre-acquisition Hamish Jiddiyyah deposits are held on-chain in Amanah escrow.",
+        "Booked off-P&L under Amanah liability accounts in AAOIFI FAS 28 GL exports.",
+        "Returned 100% to the Buyer if Financier spot acquisition is never completed or is released."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Amanah means"
+    },
+    "rasAlMal": {
+      "badge": "Murabaha Cost Basis",
+      "title": "Ras al-Mal (Disclosed Spot Cost Price)",
+      "summary": "Ras al-Mal is the exact verified spot purchase price paid by the Financier to acquire the asset from the third-party Seller, disclosed transparently before adding fixed profit markup.",
+      "bullets": [
+        "Recorded immutably on-chain and in the Layer 2 Audit Dossier alongside profitMarkup.",
+        "Separating ras al-mal from markup lets Buyers verify exact financing cost upfront.",
+        "Off-chain institutional Ijarah/Ujrah costs never inflate the Buyer's disclosed ras al-mal."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what Ras al-Mal means"
+    },
+    "fourExhibitDossier": {
+      "badge": "Audit-Ready Legal Record",
+      "title": "4-Exhibit ML-DSA-87 PDF Dossier",
+      "summary": "A deterministic, tamper-evident PDF generated for every Digital Murabaha deal—proving the exact chronological sequence of ownership and sealed with a NIST FIPS 204 ML-DSA-87 post-quantum signature (.attestation.json).",
+      "bullets": [
+        "Exhibit A (Wa'd & Hamish): Buyer's non-sale Promise to Purchase and refundable Amanah deposit receipt.",
+        "Exhibit B (Spot Acquisition & Qabd Hukmi): Direct Seller payout, delivery order hash, and Financier ownership/Daman proof (Buyer sale signature excluded).",
+        "Exhibit C (Post-Acquisition Ijab & Qabul): Locked until Exhibit B completes; binds cost price, fixed 0%-interest markup, and fresh Financier/Buyer sale signatures.",
+        "Exhibit D (Rahn & Protections): Locked until Buyer owns the asset; records the Rahn pledge, ≥15d grace / ≥21d cure rights, charity-only Gharamah, and 0%-fee par transfers."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what the 4-Exhibit ML-DSA-87 PDF Dossier is"
+    },
+    "escrow2of3": {
+      "badge": "Non-Custodial Arbitration",
+      "title": "2-of-3 Chosen-Arbiter Escrow",
+      "summary": "A three-party smart-contract escrow on Base or TON where Buyer, Seller, and a mutually chosen human Arbiter each hold one vote—requiring any 2-of-3 signatures to release payment or issue a refund.",
+      "bullets": [
+        "Normal checkout needs no arbiter intervention: Buyer + Seller agreeing releases funds immediately.",
+        "If a dispute arises, the pre-agreed Arbiter reviews off-chain evidence and casts the tie-breaking 2-of-3 vote to either pay the Seller or refund the Buyer.",
+        "Total fee is 1% deducted at settlement (0.5% to the chosen Arbiter and 0.5% to the protocol); no party—including Shake or the Arbiter—can seize funds alone.",
+        "Contract-enforced safeguard: the chosen Arbiter approves participants upfront before signing, preventing unilateral lockouts."
+      ],
+      "closeLabel": "Close definition",
+      "triggerAriaHint": "Learn what 2-of-3 Chosen-Arbiter Escrow means"
     }
   }
 }

@@ -36,10 +36,10 @@ const TELEGRAM_MINI_APP_URL = 'https://t.me/ShakeDefiBot/app';
 const SHARIAH_JSON_LD: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Shake DeFi Shariah Finance — Digital Murabaha V2 & Qard Hasan + Rahn',
+  name: 'Shake DeFi Shariah Finance — Digital Murabaha & Qard Hasan + Rahn',
   url: 'https://shakedefi.com/shariah',
   description:
-    'AAOIFI-aligned 0% Riba institutional and marketplace financing on Base and TON: staged Digital Murabaha V2 (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee Institutional Bank Rail, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
+    'AAOIFI-aligned 0% Riba institutional and marketplace financing on Base and TON: staged Digital Murabaha (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee Institutional Bank Rail, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
 };
 
 const Shariah: React.FC = () => {
@@ -264,7 +264,7 @@ const Shariah: React.FC = () => {
               <span>{content.murabaha.badge}</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
-              {content.murabaha.headline}
+              <GlossaryText text={content.murabaha.headline} />
             </h2>
             <p className="mt-4 font-body text-base sm:text-lg text-secondary leading-relaxed">
               <GlossaryText text={content.murabaha.description} />
@@ -275,10 +275,10 @@ const Shariah: React.FC = () => {
           <div className="mt-8 rounded-3xl border-2 border-emerald-300 bg-emerald-50/60 p-6 sm:p-8 text-left">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-200/70 px-3 py-1 font-body text-xs font-semibold text-emerald-950">
               <CheckCircle2 size={14} aria-hidden="true" />
-              <span>{content.murabaha.antiInahBadge}</span>
+              <span><GlossaryText text={content.murabaha.antiInahBadge} /></span>
             </div>
             <h3 className="mt-3 font-display text-lg sm:text-xl text-secondary-dark">
-              {content.murabaha.antiInahTitle}
+              <GlossaryText text={content.murabaha.antiInahTitle} />
             </h3>
             <p className="mt-2 font-body text-sm sm:text-base text-secondary leading-relaxed">
               <GlossaryText text={content.murabaha.antiInahBody} />
@@ -295,7 +295,7 @@ const Shariah: React.FC = () => {
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-xl font-bold text-secondary-dark">
                   {index + 1}
                 </span>
-                <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark">{step.title}</h3>
+                <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark"><GlossaryText text={step.title} /></h3>
                 <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
                   <GlossaryText text={step.description} />
                 </p>
@@ -310,7 +310,7 @@ const Shariah: React.FC = () => {
                 key={item.title}
                 className="rounded-2xl bg-[#f7f9fb] border border-gray-200/80 p-5 text-left"
               >
-                <h3 className="font-display text-base sm:text-lg text-secondary-dark">{item.title}</h3>
+                <h3 className="font-display text-base sm:text-lg text-secondary-dark"><GlossaryText text={item.title} /></h3>
                 <p className="mt-2 font-body text-sm text-secondary leading-relaxed"><GlossaryText text={item.description} /></p>
               </article>
             ))}
@@ -448,7 +448,7 @@ const Shariah: React.FC = () => {
               <span>{content.qardHasan.badge}</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
-              {content.qardHasan.headline}
+              <GlossaryText text={content.qardHasan.headline} />
             </h2>
             <p className="mt-4 font-body text-base sm:text-lg text-secondary leading-relaxed">
               <GlossaryText text={content.qardHasan.description} />
@@ -456,7 +456,7 @@ const Shariah: React.FC = () => {
           </div>
 
           <div className="mt-8 rounded-3xl bg-secondary-dark text-white p-6 sm:p-8 text-left">
-            <h3 className="font-display text-lg sm:text-xl text-accent">{content.qardHasan.v2UpgradeTitle}</h3>
+            <h3 className="font-display text-lg sm:text-xl text-accent"><GlossaryText text={content.qardHasan.v2UpgradeTitle} /></h3>
             <p className="mt-2 font-body text-sm sm:text-base text-gray-200 leading-relaxed">
               <GlossaryText text={content.qardHasan.v2UpgradeBody} />
             </p>
@@ -512,7 +512,7 @@ const Shariah: React.FC = () => {
               <span>{content.safeguards.badge}</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
-              {content.safeguards.headline}
+              <GlossaryText text={content.safeguards.headline} />
             </h2>
             <p className="mt-3 font-body text-base sm:text-lg text-secondary">
               {content.safeguards.subhead}
@@ -584,7 +584,7 @@ const Shariah: React.FC = () => {
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-accent/30 px-3 py-1 font-body text-xs font-semibold text-secondary-dark">
                   <Scale size={14} aria-hidden="true" />
-                  <span>{content.safeguards.parOnly.badge}</span>
+                  <span><GlossaryText text={content.safeguards.parOnly.badge} /></span>
                 </div>
                 <h3 className="mt-4 font-display text-xl sm:text-2xl text-secondary-dark">
                   {content.safeguards.parOnly.title}
