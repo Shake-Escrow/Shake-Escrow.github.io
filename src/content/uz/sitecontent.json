@@ -1789,15 +1789,11 @@
           "description": "shakedefi.com da joylashtirilgan, har bir bitimda tekshiriladigan SHA-256 xeshiga ega statik huquqiy hujjatlar.",
           "links": [
             {
-              "label": "Murobaha Asosiy Shartlari v2 (shake-nft-murabaha-v2)",
+              "label": "Murobaha Asosiy Shartlari",
               "href": "/legal/nft-murabaha/shake-nft-murabaha-v2/en/"
             },
             {
-              "label": "Murobaha Asosiy Shartlari v1 (shake-nft-murabaha-v1)",
-              "href": "/legal/nft-murabaha/shake-nft-murabaha-v1/en/"
-            },
-            {
-              "label": "Qarz-i Hasan + Rahn Shartlari (shake-nft-qard-hasan-v1)",
+              "label": "Qarz-i Hasan + Rahn Shartlari",
               "href": "/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/"
             }
           ]
