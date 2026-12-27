@@ -39,7 +39,7 @@ const SHARIAH_JSON_LD: Record<string, unknown> = {
   name: 'Shake DeFi Shariah Finance — Digital Murabaha & Qard Hasan + Rahn',
   url: 'https://shakedefi.com/shariah',
   description:
-    'AAOIFI-aligned 0% Riba institutional and marketplace financing on Base and TON: staged Digital Murabaha (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee Institutional Bank Rail, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
+    'AAOIFI-aligned 0% Riba financing on Base and TON: staged Digital Murabaha (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee + $20 flat Financier Ujrah, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
 };
 
 const Shariah: React.FC = () => {
@@ -340,7 +340,7 @@ const Shariah: React.FC = () => {
       </Section>
 
       {/* ========================================================= */}
-      {/* INSTITUTIONAL BANK RAIL & DUAL-TRACK FEE GOVERNANCE       */}
+      {/* INSTITUTIONAL INFRASTRUCTURE & FLAT FINANCIER FEE GOVERNANCE */}
       {/* ========================================================= */}
       <Section id="institutional" bgColor="bg-primary-light" className="py-14 md:py-20 border-t border-gray-200/70">
         <div className="max-w-6xl mx-auto">
@@ -357,7 +357,7 @@ const Shariah: React.FC = () => {
             </p>
           </div>
 
-          {/* Dual-Track Commercial Fee Architecture Cards */}
+          {/* Commercial Fee Architecture Cards (0% Seller Fee + $20 Flat Financier Ujrah) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {content.institutional.feeTracks.map(
               (

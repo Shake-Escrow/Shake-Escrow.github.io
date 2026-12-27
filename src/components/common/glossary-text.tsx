@@ -21,7 +21,6 @@ export type GlossaryTermKey =
   | 'daman'
   | 'ijab'
   | 'qabul'
-  | 'samsarah'
   | 'ibra'
   | 'riba'
   | 'ijarah'
@@ -106,10 +105,6 @@ const TERM_DEFINITIONS: Array<{ key: GlossaryTermKey; pattern: string }> = [
   {
     key: 'qabul',
     pattern: 'Qabul(?:ga|da|ni|ning)?',
-  },
-  {
-    key: 'samsarah',
-    pattern: 'Samsarah',
   },
   {
     key: 'ibra',

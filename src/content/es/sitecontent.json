@@ -404,7 +404,7 @@
         },
         {
           "title": "2. Wa'd y Adquisición del Financiador (Qabd Hukmi)",
-          "description": "El comprador firma un Wa'd no vinculante (con Hamish Jiddiyyah reembolsable opcional), el financiador propone margen fijo (0% Riel Bancario Institucional o 0.5% Samsarah POS) y paga al vendedor en cadena asumiendo propiedad y riesgo Daman."
+          "description": "El comprador firma un Wa'd no vinculante (con Hamish Jiddiyyah reembolsable opcional), el financiador propone margen fijo (0% Tarifa al Vendedor) y paga el 100% del Precio al Contado directamente al vendedor en cadena asumiendo propiedad y riesgo Daman."
         },
         {
           "title": "3. Venta Post-Adquisición, Rahn y Cuotas",
@@ -414,7 +414,7 @@
       "roles": [
         {
           "title": "Para Vendedores",
-          "description": "Recibe el 100% del Precio al Contado en rieles bancarios institucionales (0% Tarifa al Vendedor (Licencia Institucional)), o pago cripto inmediato (menos 0.5% Samsarah) en listados de mercado abierto."
+          "description": "Recibe el 100% del Precio al Contado directamente en el cierre con 0% Tarifa al Vendedor y sin deducciones."
         },
         {
           "title": "Para Compradores",
@@ -422,7 +422,7 @@
         },
         {
           "title": "Para Financiadores",
-          "description": "Financia compraventas reales con margen fijo divulgado, rebajas voluntarias Ibra' y liquidez secundaria a la par con 0% de comisión."
+          "description": "Financia compraventas reales con margen fijo divulgado, tarifa plana de $20/operación en Ujrah fuera de cadena (o licencia institucional Ijarah), rebajas voluntarias Ibra' y liquidez secundaria a la par al 0%."
         }
       ],
       "verifiedContracts": {
@@ -592,7 +592,7 @@
         },
         {
           "title": "El comprador firma Wa'd y el financiador propone margen",
-          "description": "El comprador firma la Promesa de Compra no vinculante (Wa'd, con Hamish Jiddiyyah reembolsable opcional) y el financiador propone un margen fijo (0% Riel Bancario Institucional o 0.5% Samsarah POS)."
+          "description": "El comprador firma la Promesa de Compra no vinculante (Wa'd, con Hamish Jiddiyyah reembolsable opcional) y el financiador propone un margen fijo divulgado (0% Tarifa al Vendedor)."
         },
         {
           "title": "Adquisición al Contado del Financiador y Qabd Hukmi",
@@ -969,8 +969,8 @@
         "answer": "No—no afirmamos tener una certificación formal de un consejo Shariah hasta completar una revisión independiente. Presentamos el Modo Shariah con transparencia como **arquitectura alineada con AAOIFI, 0% Riba y lista para Murabaha**. Cada contrato en Base y TON, cartera benéfica autorizada y los términos inmutables [Términos Maestros Murabaha](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) y [Términos Qard Hasan](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) son públicos en [la página de Finanzas Shariah](/shariah)."
       },
       {
-        "question": "¿Cómo usan los bancos islámicos Shake Murabaha sin cobrar el 0.5% al vendedor?",
-        "answer": "`ShakeMurabahaVaultV2` (Base) y `ShakeMurabahaCollectionV2TON` (TON) admiten `sellerCommissionBps = 0` (`0% Tarifa al Vendedor (Licencia Institucional)`), pagando el 100% de `costPrice` directamente al vendedor tercero sin deducciones ni rebajas encubiertas al banco. La institución contrata fuera de cadena una licencia de software **Ijarah** y un **Ujrah plano por contrato ejecutado** por clase de activo—excluido del *ras al-mal* divulgado al comprador—junto con asientos contables AAOIFI FAS 28 y un Portal Auditor Shariah de solo lectura."
+        "question": "¿Qué tarifas cobra Shake en Murabaha Digital?",
+        "answer": "Los vendedores pagan **0% Tarifa al Vendedor** (`sellerCommissionBps = 0`), recibiendo el 100% de `costPrice` directamente en cadena en `ShakeMurabahaVaultV2` (Base) y `ShakeMurabahaCollectionV2TON` (TON), y los compradores pagan 0% de comisión de originación. Shake cobra al Financiador fuera de cadena una tarifa plana predeterminada de **$20 USD por transacción ejecutada (*Ujrah*)**—con licencias empresariales **Ijarah** y tramos MSA opcionales para instituciones—estrictamente fuera del *ras al-mal* divulgado al comprador, junto con exportaciones AAOIFI FAS 28 y un Portal Auditor Shariah de solo lectura."
       },
       {
         "question": "¿En qué se diferencia Murabaha Digital de un préstamo en efectivo y por qué se bloquea Bay' al-'Inah?",
@@ -1541,7 +1541,7 @@
       "murabaha": {
         "badge": "Murabaha Digital",
         "title": "Vende tu Activo NFT en Cuotas al 0%",
-        "description": "Publica cualquier NFT de Propiedad verificado en Mercado → En Venta con precio al contado. Un financiador te paga en cadena durante la adquisición al contado del Financiador (0% Riel Bancario Institucional o 0.5% Samsarah POS) antes de revender en cuotas fijas al 0% al comprador.",
+        "description": "Publica cualquier NFT de Propiedad verificado en Mercado → En Venta con precio al contado. Un financiador te paga el 100% de tu precio al contado en cadena (0% Tarifa al Vendedor) durante la adquisición del Financiador antes de revender en cuotas fijas al 0% al comprador.",
         "guideCta": "Cómo Funciona Murabaha Digital",
         "termsCta": "Términos Maestros Murabaha"
       },
@@ -1602,7 +1602,7 @@
         },
         {
           "feature": "Tarifa de Plataforma",
-          "murabaha": "0% Tarifa al Vendedor (Licencia Institucional) en rieles bancarios (Ijarah + Ujrah plano por contrato); 0.5% (50 bps) Samsarah del vendedor en mercado abierto/POS.",
+          "murabaha": "0% Tarifa al Vendedor (100% al contado al vendedor) y 0% originación al comprador; tarifa plana de $20/operación al Financiador (Ujrah fuera de cadena; opciones institucionales Ijarah/MSA).",
           "qardHasan": "Solo tarifa administrativa plana de costo real (cero comisiones porcentuales de originación).",
           "conventional": "Comisión de originación del 0.5% (50 bps) sobre el capital financiado.",
           "escrow": "0.1% en escrow con plazo; 1% en escrow 2 de 3 con árbitro elegido."
@@ -1672,8 +1672,8 @@
           "description": "El comprador puede prepagar en cualquier momento y el titular del crédito puede otorgar una rebaja discrecional Ibra' vía grantIbraRebate."
         },
         {
-          "title": "Gobernanza de Tarifas de Doble Vía",
-          "description": "0% Tarifa al Vendedor (Licencia Institucional) entrega el 100% del costPrice al vendedor en rieles bancarios (Ijarah + Ujrah plano fuera del ras al-mal); el mercado POS aplica 0.5% (50 bps) Samsarah al vendedor."
+          "title": "0% Tarifa al Vendedor y Ujrah Plano de $20 al Financiador",
+          "description": "0% Tarifa al Vendedor entrega el 100% del costPrice al vendedor sin deducciones; los financiadores pagan una tarifa plana predeterminada de $20/transacción en Ujrah fuera de cadena (o licencia Ijarah institucional), excluida del ras al-mal del comprador."
         }
       ],
       "ctaMarket": "Explorar Listados al 0%",
@@ -1681,30 +1681,30 @@
     },
     "institutional": {
       "badge": "Para Bancos Islámicos, Riesgo Crediticio y Consejos Shariah",
-      "headline": "Infraestructura Institucional Shariah-by-Design y Tarifación de Doble Vía",
-      "subhead": "Diseñada para instituciones islámicas que originan compraventas aplazadas costo-más-margen de bienes raíces, vehículos de concesionarios, maquinaria y flotas comerciales—con pago al contado del 100% al vendedor, cronología verificable de Qabd Hukmi y contabilidad AAOIFI FAS 28 (revisión Fatwa independiente pendiente).",
+      "headline": "Infraestructura Institucional Shariah-by-Design y Tarifa Plana al Financiador",
+      "subhead": "Diseñada para bancos islámicos y financiadores que originan compraventas aplazadas costo-más-margen—con pago al contado del 100% al vendedor (0% Tarifa al Vendedor), tarifa plana de $20/transacción al Financiador, cronología verificable de Qabd Hukmi y contabilidad AAOIFI FAS 28 (revisión Fatwa independiente pendiente).",
       "safeExplorerLabel": "Inspeccionar Safe Multisig 2 de 2 en BaseScan",
       "feeTracks": [
         {
-          "badge": "Vía A • Riel Bancario Institucional",
-          "title": "0% Tarifa al Vendedor (Licencia Institucional)",
-          "summary": "sellerCommissionBps se fija por defecto en 0 bps en perfiles institucionales, entregando el 100% del Precio al Contado al vendedor tercero sin deducciones ni fricción en cierre.",
+          "badge": "Cero Deducciones a Vendedor y Comprador",
+          "title": "0% Tarifa al Vendedor y 0% Tarifa al Comprador",
+          "summary": "sellerCommissionBps se fija por defecto en 0 en cada operación de ShakeMurabahaVaultV2 y ShakeMurabahaCollectionV2TON, entregando el 100% del Precio al Contado directamente al vendedor tercero sin deducciones.",
           "bullets": [
-            "Tramos Fijos por Clase de Activo (Ijarah + Ujrah Plano): Licencia SaaS bancaria (Ijarah) más tarifa fija en dólares por contrato ejecutado (Ujrah) según clase de activo—evitando objeciones por Ujrah porcentual sobre el capital.",
-            "Enfoque de Ejecución Contractual: Se factura al ejecutar y registrar el ciclo Murabaha en la plataforma, evitando comisiones por volumen financiado (Ju'alah).",
-            "Exclusión de Base de Costo (Ras al-Mal): Conforme a AAOIFI SS No. 8, los costos SaaS quedan como gasto operativo del banco y nunca se suman al precio de costo divulgado al comprador.",
-            "Cero Rebajas Encubiertas: El 100% del costPrice llega al vendedor sin repartos ni retornos hacia el banco."
+            "100% del Precio al Contado al Vendedor: Vendedores y proveedores terceros reciben el monto íntegro en el cierre de Etapa 1 sin comisión al vendedor.",
+            "0% Tarifa de Originación o Servicio al Comprador: El comprador jamás paga comisiones porcentuales de originación ni penalidades por prepago.",
+            "Contratos Inmutables Nativos: ShakeMurabahaVaultV2 (Base) y ShakeMurabahaCollectionV2TON (TON) ejecutan pagos con 0 bps al vendedor de forma nativa.",
+            "Adaptador de Registro Institucional Opcional: Ancla escrituras, títulos vehiculares o certificados de almacén directamente en deliveryOrderHash."
           ]
         },
         {
-          "badge": "Vía B • Mercado Abierto y POS Comercial",
-          "title": "0.5% Comisión de Corretaje Samsarah al Vendedor",
-          "summary": "Para comercio B2B, equipos, energía solar y mercados abiertos donde Shake aporta demanda de compradores, el 0.5% (50 bps) compite muy por debajo de tarjetas y BNPL (2.5%–6%).",
+          "badge": "Facturación de Infraestructura Fuera de Cadena",
+          "title": "Tarifa Plana de $20 al Financiador (Ujrah) e Ijarah Institucional",
+          "summary": "Shake factura al Financiador fuera de cadena mediante una tarifa plana predeterminada de $20 USD por transacción ejecutada (Ujrah)—o licencias SaaS Ijarah y tramos MSA para bancos—sin descontar fondos en cadena.",
           "bullets": [
-            "Se descuenta únicamente del pago al contado del vendedor durante la adquisición del Financiador—jamás se añade como interés ni cargo al comprador.",
-            "Se envía exclusivamente a Shake como proveedor tecnológico tercero independiente—nunca se comparte ni rebaja al financiador.",
-            "Los mismos contratos inmutables ShakeMurabahaVaultV2 y ShakeMurabahaCollectionV2TON operan ambas modalidades (0 bps y 50 bps) sin cambios.",
-            "El Adaptador de Registro Institucional ancla escrituras, títulos vehiculares o certificados de almacén en deliveryOrderHash."
+            "Tarifa Plana Predeterminada de $20 / Transacción (Ujrah): Monto operativo fijo por contrato ejecutado, evitando tarifas porcentuales sobre el capital o comisiones por volumen (Ju'alah).",
+            "Licencias Empresariales Ijarah Disponibles: Bancos y financiadores autorizados pueden contratar licencias SaaS fijas (Ijarah) y tramos Ujrah por clase de activo mediante MSA.",
+            "Exclusión de Base de Costo (Ras al-Mal): Conforme a AAOIFI SS No. 8, los costos de Ujrah e Ijarah quedan en gasto operativo del financiador y nunca se suman al precio de costo divulgado al comprador.",
+            "Cero Conflictos de Rebajas: La facturación al financiador permanece estrictamente fuera de cadena sin repartos ni deducciones al vendedor en cadena."
           ]
         }
       ],
@@ -2035,18 +2035,6 @@
       "closeLabel": "Cerrar definición",
       "triggerAriaHint": "Aprende qué significa Qabul"
     },
-    "samsarah": {
-      "badge": "Comisión de Intermediación",
-      "title": "Samsarah (Comisión Comercial del Vendedor)",
-      "summary": "Samsarah es una comisión de corretaje aplicada estrictamente al Vendedor en el mercado abierto (0.5% / 50 bps en ventas POS, o 0% en el Riel Bancario Institucional).",
-      "bullets": [
-        "Se descuenta únicamente del pago al Vendedor en POS—jamás se suma al ras al-mal del Comprador.",
-        "Comisión cero al Vendedor (sellerCommissionBps = 0) en operaciones por Riel Bancario Institucional.",
-        "Se liquida con transparencia en cadena dentro de la transacción de adquisición al contado del Financiador."
-      ],
-      "closeLabel": "Cerrar definición",
-      "triggerAriaHint": "Aprende qué significa Samsarah"
-    },
     "ibra": {
       "badge": "Descuento por Liquidación Anticipada",
       "title": "Ibra' (Descuento Voluntario)",
@@ -2086,23 +2074,23 @@
     "ijarah": {
       "badge": "Licencia Institucional de Software",
       "title": "Ijarah (Arrendamiento de Software)",
-      "summary": "Ijarah es un contrato islámico de arrendamiento de uso. Los bancos asociados licencian la infraestructura de Shake fuera de cadena vía Ijarah sin cargar comisiones al costo Murabaha.",
+      "summary": "Ijarah es un contrato islámico de arrendamiento de uso. Las instituciones asociadas pueden licenciar la infraestructura de Shake fuera de cadena vía Ijarah junto con o en lugar de la Ujrah por transacción.",
       "bullets": [
         "Facturado fuera de cadena como licencia empresarial de software a instituciones.",
         "Nunca se traslada en cadena ni se suma al costo ras al-mal del Comprador.",
-        "Permite operar el Riel Bancario Institucional con 0% comisión al Vendedor."
+        "Se combina con originaciones con 0% Tarifa al Vendedor (100% al contado al Vendedor)."
       ],
       "closeLabel": "Cerrar definición",
       "triggerAriaHint": "Aprende qué significa Ijarah"
     },
     "ujrah": {
-      "badge": "Tarifa Operativa Institucional",
-      "title": "Ujrah (Tarifa Fija por Contrato)",
-      "summary": "Ujrah es una tarifa fija por un servicio u operación concreta. En el Riel Bancario Institucional, los bancos pagan una Ujrah fija por contrato ejecutado según clase de activo fuera de cadena.",
+      "badge": "Tarifa al Financiador",
+      "title": "Ujrah (Tarifa Plana por Transacción al Financiador)",
+      "summary": "Ujrah es una tarifa fija por un servicio u operación concreta. En Shake Murabaha, los financiadores pagan por defecto $20 USD planos por transacción ejecutada fuera de cadena (o tramos MSA por clase de activo).",
       "bullets": [
-        "Fijada estrictamente como monto operativo plano—nunca escalada como porcentaje del capital.",
-        "Permanece como gasto operativo bancario fuera de la base de costo del cliente.",
-        "Permite liquidar el 100% del precio al contado al Vendedor."
+        "Fijada estrictamente en $20/transacción por defecto—nunca escalada como porcentaje del capital.",
+        "Permanece fuera de cadena como gasto operativo del financiador fuera de la base de costo del Comprador.",
+        "Entrega el 100% del Precio al Contado al Vendedor sin deducciones."
       ],
       "closeLabel": "Cerrar definición",
       "triggerAriaHint": "Aprende qué significa Ujrah"
@@ -2126,7 +2114,7 @@
       "bullets": [
         "Registrado de forma inmutable en cadena y en el Dossier de Auditoría junto con el profitMarkup.",
         "Separar ras al-mal y margen permite verificar el costo exacto por adelantado.",
-        "Las tarifas institucionales Ijarah/Ujrah fuera de cadena nunca inflan el ras al-mal del cliente."
+        "Las tarifas Ujrah ($20/transacción por defecto) e Ijarah fuera de cadena nunca inflan el ras al-mal divulgado al Comprador."
       ],
       "closeLabel": "Cerrar definición",
       "triggerAriaHint": "Aprende qué significa Ras al-Mal"

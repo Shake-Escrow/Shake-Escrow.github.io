@@ -404,7 +404,7 @@
         },
         {
           "title": "2. Wa'd & Financier Spot Acquisition (Qabd Hukmi)",
-          "description": "Buyer signs a non-binding Wa'd (optional refundable Hamish Jiddiyyah), Financier proposes a fixed markup (0% Institutional Bank Rail or 0.5% POS Samsarah), and Financier pays the Seller directly on-chain to acquire ownership and bear Daman risk."
+          "description": "Buyer signs a non-binding Wa'd (optional refundable Hamish Jiddiyyah), Financier proposes a fixed markup (0% Seller Fee), and Financier pays 100% of Spot Cost Price directly to the Seller on-chain to acquire ownership and bear Daman risk."
         },
         {
           "title": "3. Post-Acquisition Sale, Rahn & Repayment",
@@ -414,7 +414,7 @@
       "roles": [
         {
           "title": "For Sellers",
-          "description": "Receive 100% of your Spot Cost Price on Institutional Bank Rail deals (0% Seller Fee (Institutional License)), or an immediate spot payout minus 0.5% Samsarah brokerage on open-marketplace POS listings."
+          "description": "Receive 100% of your Spot Cost Price directly at Stage 1 closing with a 0% Seller Fee and zero seller deductions."
         },
         {
           "title": "For Buyers",
@@ -422,7 +422,7 @@
         },
         {
           "title": "For Financiers",
-          "description": "Finance real-world asset trades with fixed disclosed markup, voluntary Ibra' rebate controls, and 0%-fee par-only secondary liquidity."
+          "description": "Finance real-world asset trades with fixed disclosed markup, flat $20/tx off-chain Ujrah (or institutional Ijarah license), voluntary Ibra' rebates, and 0%-fee par-only secondary liquidity."
         }
       ],
       "verifiedContracts": {
@@ -592,7 +592,7 @@
         },
         {
           "title": "Buyer signs Wa'd & Financier submits markup",
-          "description": "Buyer signs a non-binding Promise to Purchase (Wa'd, with optional refundable Hamish Jiddiyyah) and Financier proposes a fixed disclosed profit markup (0% Institutional Bank Rail or 0.5% POS Samsarah)."
+          "description": "Buyer signs a non-binding Promise to Purchase (Wa'd, with optional refundable Hamish Jiddiyyah) and Financier proposes a fixed disclosed profit markup (0% Seller Fee)."
         },
         {
           "title": "Financier Spot Acquisition & Qabd Hukmi",
@@ -969,8 +969,8 @@
         "answer": "No—we do not claim formal Shariah-board certification until an independent Shariah advisory review is completed. Instead, Shake transparently positions Shariah Mode as **AAOIFI-aligned, 0% Riba & Murabaha-ready architecture**. Every smart contract on Base and TON, charity allowlist address, and immutable [Murabaha Master Terms](/legal/nft-murabaha/shake-nft-murabaha-v2/en/) and [Qard Hasan Terms](/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/) is publicly inspectable on [the Shariah Finance page](/shariah)."
       },
       {
-        "question": "How do Islamic banks use Shake Murabaha without charging sellers a 0.5% closing fee?",
-        "answer": "Deployed `ShakeMurabahaVaultV2` (Base) and `ShakeMurabahaCollectionV2TON` (TON) support `sellerCommissionBps = 0` (`0% Seller Fee (Institutional License)`), routing 100% of `costPrice` directly to the third-party seller with zero seller closing friction or disguised bank rebates. Partner institutions are billed off-chain via an **Ijarah** platform license plus a **flat per-executed-contract *Ujrah*** tiered by asset class—kept strictly as bank operating expense outside the customer's disclosed *ras al-mal* cost basis, alongside AAOIFI FAS 28 double-entry GL feeds and a Read-Only Shariah Auditor Portal."
+        "question": "What fees does Shake charge on Digital Murabaha?",
+        "answer": "Sellers pay a **0% Seller Fee** (`sellerCommissionBps = 0`), receiving 100% of `costPrice` directly on-chain on `ShakeMurabahaVaultV2` (Base) and `ShakeMurabahaCollectionV2TON` (TON), and Buyers pay 0% credit origination fees. Shake charges the Financier off-chain via a flat **$20 per executed transaction (*Ujrah*)** default fee—with optional enterprise **Ijarah** SaaS software licenses and asset-class MSA tiers for institutions—kept strictly outside the Buyer's disclosed *ras al-mal* cost basis alongside AAOIFI FAS 28 double-entry GL feeds and a Read-Only Shariah Auditor Portal."
       },
       {
         "question": "How does Digital Murabaha differ from a cash loan (and why is Bay' al-'Inah blocked)?",
@@ -1541,7 +1541,7 @@
       "murabaha": {
         "badge": "Digital Murabaha",
         "title": "Sell Your Asset NFT on 0% Installments",
-        "description": "List any verified Ownership NFT in Market → For Sale with a spot price. A financier pays you immediately on-chain during Financier spot acquisition (0% Institutional Bank Rail or 0.5% POS Samsarah) before selling on fixed 0%-interest cost-plus installments to the buyer.",
+        "description": "List any verified Ownership NFT in Market → For Sale with a spot price. A financier pays 100% of your spot price immediately on-chain (0% Seller Fee) during Financier spot acquisition before selling on fixed 0%-interest cost-plus installments to the buyer.",
         "guideCta": "How Digital Murabaha Works",
         "termsCta": "Murabaha Master Terms"
       },
@@ -1602,7 +1602,7 @@
         },
         {
           "feature": "Platform Fee",
-          "murabaha": "0% Seller Fee (Institutional License) on bank rails (off-chain Ijarah + flat per-contract Ujrah); 0.5% (50 bps) Seller-side Samsarah on marketplace/POS.",
+          "murabaha": "0% Seller Fee (100% spot payout to Seller) & 0% Buyer origination fee; flat $20/tx Financier fee (Ujrah, billed off-chain; institutional Ijarah/MSA tiers available).",
           "qardHasan": "Flat actual-cost administrative fee only (zero percentage origination fees).",
           "conventional": "0.5% (50 bps) protocol origination fee on funded principal.",
           "escrow": "0.1% timed escrow; 1% for 2-of-3 chosen-arbiter escrow."
@@ -1672,8 +1672,8 @@
           "description": "Buyers may prepay at any time, and the current receivable holder can grant a discretionary on-chain Ibra' rebate via grantIbraRebate."
         },
         {
-          "title": "Dual-Track Seller Fee Governance",
-          "description": "0% Seller Fee (Institutional License) delivers 100% of spot costPrice to sellers on bank rails (off-chain Bank Ijarah + flat Ujrah excluded from ras al-mal); open-marketplace POS listings carry 0.5% (50 bps) Seller-side Samsarah."
+          "title": "0% Seller Fee & Flat $20 Financier Ujrah",
+          "description": "0% Seller Fee delivers 100% of spot costPrice directly to Sellers with zero deductions; Financiers pay a flat $20/transaction off-chain Ujrah (or institutional Ijarah license), strictly excluded from the Buyer's ras al-mal."
         }
       ],
       "ctaMarket": "Browse 0% Installment Listings",
@@ -1681,30 +1681,30 @@
     },
     "institutional": {
       "badge": "For Islamic Banks, Credit Admin & Shariah Boards",
-      "headline": "Shariah-by-Design Institutional Infrastructure & Dual-Track Pricing",
-      "subhead": "Purpose-built for Islamic banks originating residential, auto dealer, equipment, and commercial deferred cost-plus sales—delivering 100% spot seller payout, verifiable Qabd Hukmi chronology, and native AAOIFI FAS 28 auditability with pending independent Fatwa review explicitly preserved.",
+      "headline": "Shariah-by-Design Institutional Infrastructure & Flat Financier Pricing",
+      "subhead": "Purpose-built for Islamic banks and asset financiers originating deferred cost-plus sales—delivering 100% spot seller payout (0% Seller Fee), a flat $20/transaction Financier fee, verifiable Qabd Hukmi chronology, and native AAOIFI FAS 28 auditability with pending independent Fatwa review explicitly preserved.",
       "safeExplorerLabel": "Inspect 2-of-2 Safe Multisig on BaseScan",
       "feeTracks": [
         {
-          "badge": "Track A • Institutional Bank Rail",
-          "title": "0% Seller Fee (Institutional License)",
-          "summary": "On-chain sellerCommissionBps defaults to 0 on institutional profiles, paying 100% of Spot Cost Price directly to third-party sellers with zero seller deductions or closing pull-through friction.",
+          "badge": "Zero Seller & Buyer Deductions",
+          "title": "0% Seller Fee & 0% Buyer Credit Fee",
+          "summary": "On-chain sellerCommissionBps defaults to 0 on every ShakeMurabahaVaultV2 and ShakeMurabahaCollectionV2TON deal, paying 100% of Spot Cost Price directly to third-party sellers with zero seller closing deductions.",
           "bullets": [
-            "Fixed Asset-Tiered Fees (Ijarah + Flat Ujrah): Off-chain Bank SaaS license (Ijarah) plus a flat per-executed-contract fee (Ujrah) tiered by asset class—eliminating percentage-of-principal Ujrah objections.",
-            "Contract-Execution Framing: Triggered upon recording a verified Murabaha contract lifecycle on the rail rather than outcome-based volume commissions (Ju'alah).",
-            "Cost Basis (Ras al-Mal) Exclusion: Under AAOIFI SS No. 8, institutional SaaS overhead sits strictly in bank operating expenses and is never added to the Buyer's disclosed cost price.",
-            "Zero Disguised Rebates: 100% of spot costPrice pays directly to the Seller with zero fee split or rebate back to the bank."
+            "100% Spot Cost Price to Seller: Third-party vendors and sellers receive full spot price at Stage 1 closing with no seller commission.",
+            "0% Buyer Origination or Servicing Fee: Buyers never pay origination fees, percentage financing fees, or prepayment penalties.",
+            "Same Immutable Contracts: Non-upgradeable ShakeMurabahaVaultV2 (Base) and ShakeMurabahaCollectionV2TON (TON) execute 0 bps seller payouts natively.",
+            "Optional Institutional Registry Adapter: Anchors DMV titles, real-estate deeds, or bonded warehouse receipts directly into deliveryOrderHash."
           ]
         },
         {
-          "badge": "Track B • Open Marketplace & Merchant POS",
-          "title": "0.5% Seller-Side Samsarah Brokerage",
-          "summary": "For embedded retail POS, B2B equipment, solar, or direct asset marketplaces where Shake brings buyer demand, 50 bps Seller-side Samsarah undercuts 2.5%–6% card and BNPL rates.",
+          "badge": "Transparent Off-Chain Infrastructure Billing",
+          "title": "$20 Flat Financier Fee (Ujrah) & Institutional Ijarah",
+          "summary": "Shake bills the Financier off-chain via a flat $20 USD per-executed-transaction fee (Ujrah) by default—or custom institutional Ijarah SaaS licensing and asset-class MSA tiers—without ever touching Seller or Buyer settlement flows.",
           "bullets": [
-            "Deducted strictly from the Seller's spot proceeds upon Financier acquisition—never charged to the Buyer as interest or origination cost.",
-            "Routed solely to independent third-party service vendor Shake (never rebated or shared back to the Financier).",
-            "Same deployed non-upgradeable ShakeMurabahaVaultV2 and ShakeMurabahaCollectionV2TON contracts handle both 0 bps and 50 bps rails natively.",
-            "Optional Institutional Registry Adapter anchors DMV titles, real-estate deeds, or bonded warehouse receipts into deliveryOrderHash."
+            "Flat $20 / Transaction Default (Ujrah): Predictable per-executed-contract operational fee rather than percentage-of-principal pricing or outcome-based volume commissions (Ju'alah).",
+            "Enterprise Ijarah Licenses Available: Partner banks and licensed financiers may opt into fixed monthly/annual SaaS usufruct licenses (Ijarah) and custom asset-class Ujrah tiers via MSA.",
+            "Cost Basis (Ras al-Mal) Exclusion: Under AAOIFI SS No. 8, platform Ujrah and Ijarah fees sit strictly in Financier operating expenses and are never added to the Buyer's disclosed cost price.",
+            "Zero Rebate Conflicts: Financier infrastructure billing stays strictly off-chain with zero fee split or seller-payout deduction on-chain."
           ]
         }
       ],
@@ -2035,18 +2035,6 @@
       "closeLabel": "Close definition",
       "triggerAriaHint": "Learn what Qabul means"
     },
-    "samsarah": {
-      "badge": "Marketplace Brokerage Fee",
-      "title": "Samsarah (Seller-Side Brokerage Commission)",
-      "summary": "Samsarah is a disclosed marketplace brokerage commission charged strictly to the Seller (0.5% / 50 bps on open marketplace POS listings, or 0% on the Institutional Bank Rail).",
-      "bullets": [
-        "Deducted solely from the Seller's spot proceeds on POS listings—never added to the Buyer's disclosed cost price (ras al-mal).",
-        "Zero Seller closing commission (sellerCommissionBps = 0) when institutions originate via the Institutional Bank Rail.",
-        "Settled transparently on-chain inside the Financier spot acquisition transaction."
-      ],
-      "closeLabel": "Close definition",
-      "triggerAriaHint": "Learn what Samsarah means"
-    },
     "ibra": {
       "badge": "Early Settlement Rebate",
       "title": "Ibra' (Voluntary Early-Payoff Rebate)",
@@ -2086,23 +2074,23 @@
     "ijarah": {
       "badge": "Institutional Software License",
       "title": "Ijarah (Permissible Software Lease)",
-      "summary": "Ijarah is an Islamic lease contract for usufruct (software or equipment access). Partner banks license Shake's infrastructure off-chain via Ijarah rather than taking commissions from Murabaha cost basis.",
+      "summary": "Ijarah is an Islamic lease contract for usufruct (software or equipment access). Partner institutions may license Shake's infrastructure off-chain via Ijarah alongside or in place of per-transaction Ujrah.",
       "bullets": [
         "Billed off-chain as an enterprise technology subscription/license fee to partner institutions.",
         "Never passed through on-chain or capitalized into the Buyer's Murabaha ras al-mal cost price.",
-        "Enables 0% Seller Fee Institutional Bank Rail originations without POS brokerage deductions."
+        "Pairs cleanly with 0% Seller Fee on-chain originations (100% spot payout to Sellers)."
       ],
       "closeLabel": "Close definition",
       "triggerAriaHint": "Learn what Ijarah means"
     },
     "ujrah": {
-      "badge": "Institutional Operations Fee",
-      "title": "Ujrah (Fixed Per-Contract Service Fee)",
-      "summary": "Ujrah is a fixed fee for a specific service or operational task. In Shake's Institutional Bank Rail, institutions may pay a flat per-executed-contract Ujrah by asset class off-chain.",
+      "badge": "Financier Service Fee",
+      "title": "Ujrah (Flat Per-Transaction Financier Fee)",
+      "summary": "Ujrah is a fixed fee for a specific service or operational task. On Shake Murabaha, Financiers pay a default flat $20 USD per executed transaction off-chain (or institutional asset-class MSA tiers).",
       "bullets": [
-        "Quoted strictly as a flat operational fee—never scaled as a percentage of financing principal.",
-        "Kept off-chain as bank operating expense outside the customer's Murabaha cost basis.",
-        "Supports 100% spot payout to Sellers on bank-funded transactions."
+        "Quoted strictly as a flat $20/transaction default fee—never scaled as a percentage of financing principal.",
+        "Kept off-chain as Financier operating expense outside the Buyer's disclosed Murabaha cost basis.",
+        "Delivers 100% of Spot Cost Price directly to Sellers with 0% Seller deductions."
       ],
       "closeLabel": "Close definition",
       "triggerAriaHint": "Learn what Ujrah means"
@@ -2126,7 +2114,7 @@
       "bullets": [
         "Recorded immutably on-chain and in the Layer 2 Audit Dossier alongside profitMarkup.",
         "Separating ras al-mal from markup lets Buyers verify exact financing cost upfront.",
-        "Off-chain institutional Ijarah/Ujrah costs never inflate the Buyer's disclosed ras al-mal."
+        "Off-chain Financier Ujrah ($20/tx default) and Ijarah costs never inflate the Buyer's disclosed ras al-mal."
       ],
       "closeLabel": "Close definition",
       "triggerAriaHint": "Learn what Ras al-Mal means"
