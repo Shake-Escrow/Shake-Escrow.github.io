@@ -422,7 +422,7 @@
         },
         {
           "title": "Para Financiadores",
-          "description": "Financia compraventas reales con margen fijo divulgado, tarifa plana equivalente a $20 USD en cadena al Financiador en Ujrah ($0.20 equiv en testnet, o $0 bajo licencia institucional Ijarah), rebajas voluntarias Ibra' y liquidez secundaria a la par al 0%."
+          "description": "Financia compraventas reales con margen fijo divulgado, tarifa plana equivalente a $20 USD en cadena al Financiador en Ujrah (o $0 bajo licencia institucional Ijarah), rebajas voluntarias Ibra' y liquidez secundaria a la par al 0%."
         }
       ],
       "verifiedContracts": {
@@ -970,7 +970,7 @@
       },
       {
         "question": "¿Qué tarifas cobra Shake en Murabaha Digital?",
-        "answer": "Los vendedores pagan **0% Tarifa al Vendedor** (`sellerCommissionBps = 0`), recibiendo el 100% de `costPrice` directamente en cadena en `ShakeMurabahaVaultV2` (Base) y `ShakeMurabahaCollectionV2TON` (TON), y los compradores pagan 0% de comisión de originación. Shake cobra al Financiador atómicamente en cadena durante la adquisición de la Etapa 1 una tarifa plana equivalente a **$20 USD (*Ujrah*)** (`$0.20` equiv en testnets) en la moneda de la transacción (`USDC`, `USDT`, `ETH` o `TON`)—con tarifa en cadena de `0` bajo licencias empresariales **Ijarah**—estrictamente fuera del *ras al-mal* divulgado al comprador, junto con exportaciones AAOIFI FAS 28 y un Portal Auditor Shariah de solo lectura."
+        "answer": "Los vendedores pagan **0% Tarifa al Vendedor** (`sellerCommissionBps = 0`), recibiendo el 100% de `costPrice` directamente en cadena en `ShakeMurabahaVaultV2` (Base) y `ShakeMurabahaCollectionV2TON` (TON), y los compradores pagan 0% de comisión de originación. Shake cobra al Financiador atómicamente en cadena durante la adquisición de la Etapa 1 una tarifa plana equivalente a **$20 USD (*Ujrah*)** en la moneda de la transacción (`USDC`, `USDT`, `ETH` o `TON`)—con tarifa en cadena de `0` bajo licencias empresariales **Ijarah**—estrictamente fuera del *ras al-mal* divulgado al comprador, junto con exportaciones AAOIFI FAS 28 y un Portal Auditor Shariah de solo lectura."
       },
       {
         "question": "¿En qué se diferencia Murabaha Digital de un préstamo en efectivo y por qué se bloquea Bay' al-'Inah?",
@@ -1602,7 +1602,7 @@
         },
         {
           "feature": "Tarifa de Plataforma",
-          "murabaha": "0% Tarifa al Vendedor (100% al contado al vendedor) y 0% originación al comprador; tarifa plana equivalente a $20 USD en cadena al Financiador en la Etapa 1 (Ujrah en moneda de la operación; $0.20 equiv en testnet o $0 bajo MSA institucional Ijarah).",
+          "murabaha": "0% Tarifa al Vendedor (100% al contado al vendedor) y 0% originación al comprador; tarifa plana equivalente a $20 USD en cadena al Financiador en la Etapa 1 (Ujrah en moneda de la operación, o $0 bajo MSA institucional Ijarah).",
           "qardHasan": "Solo tarifa administrativa plana de costo real (cero comisiones porcentuales de originación).",
           "conventional": "Comisión de originación del 0.5% (50 bps) sobre el capital financiado.",
           "escrow": "0.1% en escrow con plazo; 1% en escrow 2 de 3 con árbitro elegido."
@@ -1673,7 +1673,7 @@
         },
         {
           "title": "0% Tarifa al Vendedor y Ujrah Atómico Equivalente a $20",
-          "description": "0% Tarifa al Vendedor entrega el 100% del costPrice al vendedor sin deducciones; los financiadores cubren en cadena una tarifa plana equivalente a $20 USD en Ujrah ($0.20 equiv en testnet, o $0 bajo licencia institucional Ijarah) atómicamente durante la adquisición Etapa 1—excluida del ras al-mal."
+          "description": "0% Tarifa al Vendedor entrega el 100% del costPrice al vendedor sin deducciones; los financiadores cubren en cadena una tarifa plana equivalente a $20 USD en Ujrah (o $0 bajo licencia institucional Ijarah) atómicamente durante la adquisición Etapa 1—excluida del ras al-mal."
         }
       ],
       "ctaMarket": "Explorar Listados al 0%",
@@ -1699,9 +1699,9 @@
         {
           "badge": "Facturación de Infraestructura Fuera de Cadena",
           "title": "Tarifa en Cadena Equivalente a $20 (Ujrah) e Ijarah Institucional",
-          "summary": "Durante la adquisición al contado de la Etapa 1, el vault transfiere atómicamente desde el Financiador una tarifa plana equivalente a $20 USD (Ujrah; $0.20 equiv en testnets) en la moneda de la operación (USDC, USDT, ETH o TON)—o $0 en cadena para bancos bajo MSA Ijarah—entregando el 100% del costPrice directamente al vendedor.",
+          "summary": "Durante la adquisición al contado de la Etapa 1, el vault transfiere atómicamente desde el Financiador una tarifa plana equivalente a $20 USD (Ujrah) en la moneda de la operación (USDC, USDT, ETH o TON)—o $0 en cadena para bancos bajo MSA Ijarah—entregando el 100% del costPrice directamente al vendedor.",
           "bullets": [
-            "Tarifa Atómica en Moneda de la Operación (Ujrah): Monto fijo equivalente a $20 USD por transacción ($0.20 equiv en testnet) en USDC, USDT, ETH o TON, evitando tarifas porcentuales sobre el capital o comisiones por volumen (Ju'alah).",
+            "Tarifa Atómica en Moneda de la Operación (Ujrah): Monto fijo equivalente a $20 USD por transacción en USDC, USDT, ETH o TON, evitando tarifas porcentuales sobre el capital o comisiones por volumen (Ju'alah).",
             "Licencias Empresariales Ijarah Disponibles: Bancos y financiadores autorizados pueden contratar licencias SaaS fijas (Ijarah) vía MSA con exención ($0) de Ujrah en cadena en la Etapa 1.",
             "Exclusión de Base de Costo (Ras al-Mal): Conforme a AAOIFI SS No. 8, la Ujrah se contabiliza por separado (GL 5120 / 1010) y nunca se capitaliza en Inventario Murabaha (1210), costPrice, deferredSalePrice ni déficit de Hamish.",
             "100% Pago Directo al Vendedor: El contrato divide atómicamente el cierre—100% del costPrice al vendedor y la Ujrah plana a la cartera de tarifas de plataforma."
@@ -2086,7 +2086,7 @@
     "ujrah": {
       "badge": "Tarifa al Financiador",
       "title": "Ujrah (Tarifa Plana Atómica de Ejecución en Cadena)",
-      "summary": "Ujrah es una tarifa fija por un servicio u operación concreta. En Shake Murabaha, los financiadores cubren un monto plano equivalente a $20 USD por transacción ($0.20 equiv en testnet) atómicamente en cadena en la moneda del contrato durante la Etapa 1 (o $0 bajo MSA institucional Ijarah).",
+      "summary": "Ujrah es una tarifa fija por un servicio u operación concreta. En Shake Murabaha, los financiadores cubren un monto plano equivalente a $20 USD por transacción atómicamente en cadena en la moneda del contrato durante la Etapa 1 (o $0 bajo MSA institucional Ijarah).",
       "bullets": [
         "Pagada atómicamente en cadena en USDC, USDT, ETH o TON—nunca escalada como porcentaje del capital.",
         "Contabilizada por separado del Inventario Murabaha (1210), fuera de la base de costo divulgada al Comprador y del déficit de Hamish.",
@@ -2114,7 +2114,7 @@
       "bullets": [
         "Registrado de forma inmutable en cadena y en el Dossier de Auditoría junto con el profitMarkup.",
         "Separar ras al-mal y margen permite verificar el costo exacto por adelantado.",
-        "La Ujrah en cadena de Etapa 1 (equivalente a $20 USD por defecto; $0.20 equiv en testnet) y las licencias Ijarah nunca inflan el ras al-mal divulgado al Comprador."
+        "La Ujrah en cadena de Etapa 1 (equivalente a $20 USD por defecto) y las licencias Ijarah nunca inflan el ras al-mal divulgado al Comprador."
       ],
       "closeLabel": "Cerrar definición",
       "triggerAriaHint": "Aprende qué significa Ras al-Mal"

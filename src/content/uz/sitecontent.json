@@ -422,7 +422,7 @@
         },
         {
           "title": "Moliyachilar uchun",
-          "description": "Haqiqiy aktiv savdolarini belgilangan ustama, 1-bosqichda bitim valyutasida zanjirda atomik undiriladigan $20 USD ekvivalentidagi qatʼiy Ujrah (test tarmoqda $0.20 ekvivalent yoki institutsional Ijora litsenziyasida $0), ixtiyoriy Ibro chegirmasi va 0% komissiyali nominal ikkilamchi likvidlik bilan moliyalashtiring."
+          "description": "Haqiqiy aktiv savdolarini belgilangan ustama, 1-bosqichda bitim valyutasida zanjirda atomik undiriladigan $20 USD ekvivalentidagi qatʼiy Ujrah (yoki institutsional Ijora litsenziyasida $0), ixtiyoriy Ibro chegirmasi va 0% komissiyali nominal ikkilamchi likvidlik bilan moliyalashtiring."
         }
       ],
       "verifiedContracts": {
@@ -970,7 +970,7 @@
       },
       {
         "question": "Shake Raqamli Murobahada qanday to‘lov oladi?",
-        "answer": "Sotuvchilar **0% Sotuvchi To‘lovi** (`sellerCommissionBps = 0`) bilan `ShakeMurabahaVaultV2` (Base) va `ShakeMurabahaCollectionV2TON` (TON) da `costPrice` ning 100% ini to‘g‘ridan-to‘g‘ri zanjirda oladi, Xaridorlar esa 0% kredit ochish to‘lovi to‘laydi. Shake 1-bosqich sotib olish paytida Moliyachidan bitim valyutasida (`USDC`, `USDT`, `ETH` yoki `TON`) atomik tarzda **$20 USD ekvivalentidagi qatʼiy platforma ijro to‘lovini (*Ujrah*)** (test tarmoqda `$0.20` ekvivalent) undiradi — institutsional **Ijora** MSA litsenziyalari uchun zanjirda `0` bo‘lishi mumkin — va u hech qachon Xaridorning `ras al-mal` tannarxiga qo‘shilmaydi, AAOIFI FAS 28 hisoboti hamda faqat o‘qish uchun Shariat Auditor Portali bilan birga beriladi."
+        "answer": "Sotuvchilar **0% Sotuvchi To‘lovi** (`sellerCommissionBps = 0`) bilan `ShakeMurabahaVaultV2` (Base) va `ShakeMurabahaCollectionV2TON` (TON) da `costPrice` ning 100% ini to‘g‘ridan-to‘g‘ri zanjirda oladi, Xaridorlar esa 0% kredit ochish to‘lovi to‘laydi. Shake 1-bosqich sotib olish paytida Moliyachidan bitim valyutasida (`USDC`, `USDT`, `ETH` yoki `TON`) atomik tarzda **$20 USD ekvivalentidagi qatʼiy platforma ijro to‘lovini (*Ujrah*)** undiradi — institutsional **Ijora** MSA litsenziyalari uchun zanjirda `0` bo‘lishi mumkin — va u hech qachon Xaridorning `ras al-mal` tannarxiga qo‘shilmaydi, AAOIFI FAS 28 hisoboti hamda faqat o‘qish uchun Shariat Auditor Portali bilan birga beriladi."
       },
       {
         "question": "Raqamli Murobaha naqd qarzdan nimasi bilan farq qiladi (va nega Bay' al-Ina taqiqlangan)?",
@@ -1602,7 +1602,7 @@
         },
         {
           "feature": "Platforma to‘lovi",
-          "murabaha": "0% Sotuvchi To‘lovi (sotuvchiga 100% spot to‘lov) va 0% Xaridor to‘lovi; 1-bosqichda bitim valyutasida zanjirda atomik undiriladigan $20 USD ekvivalentidagi Moliyachi Ujrah to‘lovi (test tarmoqda $0.20 ekvivalent yoki institutsional Ijora MSA da $0).",
+          "murabaha": "0% Sotuvchi To‘lovi (sotuvchiga 100% spot to‘lov) va 0% Xaridor to‘lovi; 1-bosqichda bitim valyutasida zanjirda atomik undiriladigan $20 USD ekvivalentidagi Moliyachi Ujrah to‘lovi (yoki institutsional Ijora MSA da $0).",
           "qardHasan": "Faqat haqiqiy xarajatli qatʼiy maʼmuriy to‘lov (v2 kontraktlar foizli komissiyani bekor qilgan).",
           "conventional": "Moliyalashtirilgan asosiy summadan 0.5% (50 bps) protokol to‘lovi.",
           "escrow": "Muddatli eskrouda 0.1%; 2/3 hakamli eskrouda 1%."
@@ -1673,7 +1673,7 @@
         },
         {
           "title": "0% Sotuvchi To‘lovi va Atomik $20 Ekvivalentidagi Moliyachi Ujrah",
-          "description": "0% Sotuvchi To‘lovi sotuvchiga spot costPrice ning 100% ini chegirmasiz yetkazadi; Moliyachilar 1-bosqich spot sotib olishda bitim valyutasida atomik tarzda $20 USD ekvivalentidagi Ujrah ($0.20 test tarmoq ekvivalenti yoki institutsional Ijora litsenziyasida $0) to‘laydi — Xaridorning ras al-mal tannarxiga kirmaydi."
+          "description": "0% Sotuvchi To‘lovi sotuvchiga spot costPrice ning 100% ini chegirmasiz yetkazadi; Moliyachilar 1-bosqich spot sotib olishda bitim valyutasida atomik tarzda $20 USD ekvivalentidagi Ujrah (yoki institutsional Ijora litsenziyasida $0) to‘laydi — Xaridorning ras al-mal tannarxiga kirmaydi."
         }
       ],
       "ctaMarket": "0% Bo‘lib to‘lash eʼlonlarini ko‘rish",
@@ -1699,9 +1699,9 @@
         {
           "badge": "Shaffof Off-Chain Infratuzilma To‘lovi",
           "title": "Zanjirdagi $20 Ekvivalentidagi Moliyachi To‘lovi (Ujrah) va Institutsional Ijora",
-          "summary": "1-bosqich spot sotib olish chog‘ida vault Moliyachidan bitimning o‘z valyutasida (USDC, USDT, ETH yoki TON) $20 USD ekvivalentidagi qatʼiy Ujrah to‘lovini (test tarmoqlarda $0.20 USD ekvivalenti) — yoki institutsional Ijora MSA ostidagi banklar uchun zanjirda $0 — atomik tarzda ajratib oladi, costPrice ning 100% i esa to‘g‘ridan-to‘g‘ri Sotuvchiga boradi.",
+          "summary": "1-bosqich spot sotib olish chog‘ida vault Moliyachidan bitimning o‘z valyutasida (USDC, USDT, ETH yoki TON) $20 USD ekvivalentidagi qatʼiy Ujrah to‘lovini — yoki institutsional Ijora MSA ostidagi banklar uchun zanjirda $0 — atomik tarzda ajratib oladi, costPrice ning 100% i esa to‘g‘ridan-to‘g‘ri Sotuvchiga boradi.",
           "bullets": [
-            "Bitim Valyutasida Atomik Ijro To‘lovi (Ujrah): Har bir bitim uchun qatʼiy $20 USD ekvivalenti (test tarmoqlarda $0.20 ekvivalenti), USDC, USDT, ETH yoki TON da belgilanadi — asosiy summadan foiz olish yoki hajmga bog‘liq komissiya (Ju'alah) o‘rniga.",
+            "Bitim Valyutasida Atomik Ijro To‘lovi (Ujrah): Har bir bitim uchun qatʼiy $20 USD ekvivalenti, USDC, USDT, ETH yoki TON da belgilanadi — asosiy summadan foiz olish yoki hajmga bog‘liq komissiya (Ju'alah) o‘rniga.",
             "Korporativ Ijora Litsenziyalari Mavjud: Hamkor banklar va litsenziyalangan moliyachilar MSA orqali qatʼiy SaaS litsenziyasi (Ijora) ni tanlab, 1-bosqich zanjiridagi Ujrah ni $0 ga tushirishi mumkin.",
             "Tannarxdan (Ras al-Mal) Ajratish: AAOIFI SS No. 8 ga binoan Ujrah alohida yuritiladi (GL 5120 / 1010) va Murobaha Zaxirasi (1210), costPrice, deferredSalePrice yoki Hamish tanqisligiga hech qachon qo‘shilmaydi.",
             "Sotuvchiga 100% To‘g‘ridan-to‘g‘ri To‘lov: Kontrakt hisob-kitobni atomik ajratadi — spot costPrice ning 100% i Sotuvchiga, qatʼiy Ujrah esa platforma hamyoniga o‘tadi."
@@ -2086,7 +2086,7 @@
     "ujrah": {
       "badge": "Moliyachi Xizmat Haqi",
       "title": "Ujrah (Zanjirdagi Atomik Qatʼiy Ijro To‘lovi)",
-      "summary": "Ujrah — muayyan xizmat uchun belgilangan qatʼiy haq. Shake Murobaha’da moliyachilar 1-bosqich spot sotib olishda bitim valyutasida atomik tarzda har bir bitim uchun $20 USD ekvivalentidagi qatʼiy to‘lovni (test tarmoqda $0.20 ekvivalent; institutsional Ijora MSA da $0) to‘laydi.",
+      "summary": "Ujrah — muayyan xizmat uchun belgilangan qatʼiy haq. Shake Murobaha’da moliyachilar 1-bosqich spot sotib olishda bitim valyutasida atomik tarzda har bir bitim uchun $20 USD ekvivalentidagi qatʼiy to‘lovni (yoki institutsional Ijora MSA da $0) to‘laydi.",
       "bullets": [
         "Zanjirda USDC, USDT, ETH yoki TON da atomik to‘lanadi — hech qachon qarz summasidan foiz qilib olinmaydi.",
         "Murobaha Zaxirasidan (1210) alohida yuritiladi va Xaridorning ras al-mal tannarxi hamda Hamish tanqisligiga kirmaydi.",
@@ -2114,7 +2114,7 @@
       "bullets": [
         "Zanjirda va 2-qatlam Audit Dossesida profitMarkup bilan birga o‘zgarmas tarzda qayd etiladi.",
         "Ras al-mal va ustamani ajratish Xaridorga moliyalashtirish narxini oldindan tekshirish imkonini beradi.",
-        "Zanjirdagi 1-bosqich Moliyachi Ujrah ($20 USD ekvivalent; test tarmoqda $0.20 ekvivalent) va Ijora xarajatlari hech qachon Xaridorning ras al-mal narxini oshirmaydi."
+        "Zanjirdagi 1-bosqich Moliyachi Ujrah ($20 USD ekvivalent) va Ijora xarajatlari hech qachon Xaridorning ras al-mal narxini oshirmaydi."
       ],
       "closeLabel": "Taʼrifni yopish",
       "triggerAriaHint": "Ras al-Mal nimani anglatishini bilib oling"

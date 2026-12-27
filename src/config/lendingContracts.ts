@@ -34,9 +34,9 @@ export const BASE_MAINNET_CONTRACTS = {
       id: 'base-murabaha-vault-v2',
       name: 'ShakeMurabahaVaultV2',
       roleKey: 'murabahaVault',
-      address: '0x6F0a7dcC4d5a6Fb36dcb523C8Ac0277280C48FE3',
-      explorerUrl: 'https://basescan.org/address/0x6F0a7dcC4d5a6Fb36dcb523C8Ac0277280C48FE3',
-      sourcifyUrl: 'https://sourcify.dev/#/lookup/0x6F0a7dcC4d5a6Fb36dcb523C8Ac0277280C48FE3',
+      address: '0xb3bA74588d8B36D3f0fB6DbdaB516c39ef6e7F23',
+      explorerUrl: 'https://basescan.org/address/0xb3bA74588d8B36D3f0fB6DbdaB516c39ef6e7F23',
+      sourcifyUrl: 'https://sourcify.dev/#/lookup/0xb3bA74588d8B36D3f0fB6DbdaB516c39ef6e7F23',
     },
     {
       id: 'base-dvp-exchange-v2',
@@ -131,8 +131,8 @@ export const TON_MAINNET_CONTRACTS = {
       id: 'ton-murabaha-vault-v2',
       name: 'ShakeMurabahaCollectionV2TON',
       roleKey: 'murabahaVault',
-      address: 'EQAZc8j4WKxmrMsYMH383nxX4sC7OU4Ct_nJn7zVxxZa4DFk',
-      explorerUrl: 'https://tonviewer.com/EQAZc8j4WKxmrMsYMH383nxX4sC7OU4Ct_nJn7zVxxZa4DFk',
+      address: 'EQDBkTGqDJrjgCOA8ckOLBtHxw5icyjPXSX8cBepzrzpNFXQ',
+      explorerUrl: 'https://tonviewer.com/EQDBkTGqDJrjgCOA8ckOLBtHxw5icyjPXSX8cBepzrzpNFXQ',
     },
     {
       id: 'ton-dvp-exchange-v2',

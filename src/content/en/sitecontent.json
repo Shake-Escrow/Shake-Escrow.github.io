@@ -422,7 +422,7 @@
         },
         {
           "title": "For Financiers",
-          "description": "Finance real-world asset trades with fixed disclosed markup, a flat $20 USD equiv on-chain Financier Ujrah ($0.20 testnet equiv, or $0 under an institutional Ijarah license), voluntary Ibra' rebates, and 0%-fee par-only secondary liquidity."
+          "description": "Finance real-world asset trades with fixed disclosed markup, a flat $20 USD equiv on-chain Financier Ujrah (or $0 under an institutional Ijarah license), voluntary Ibra' rebates, and 0%-fee par-only secondary liquidity."
         }
       ],
       "verifiedContracts": {
@@ -970,7 +970,7 @@
       },
       {
         "question": "What fees does Shake charge on Digital Murabaha?",
-        "answer": "Sellers pay a **0% Seller Fee** (`sellerCommissionBps = 0`), receiving 100% of `costPrice` directly on-chain on `ShakeMurabahaVaultV2` (Base) and `ShakeMurabahaCollectionV2TON` (TON), and Buyers pay 0% credit origination fees. Shake collects a flat **$20 USD equivalent platform execution fee (*Ujrah*)** (`$0.20` equiv on testnets) atomically on-chain in the deal currency (`USDC`, `USDT`, `ETH`, or `TON`) from the Financier during Stage 1 acquisition—with optional `0` on-chain fee under enterprise **Ijarah** MSA licenses—kept strictly outside the Buyer's disclosed *ras al-mal* cost basis alongside AAOIFI FAS 28 double-entry GL feeds and a Read-Only Shariah Auditor Portal."
+        "answer": "Sellers pay a **0% Seller Fee** (`sellerCommissionBps = 0`), receiving 100% of `costPrice` directly on-chain on `ShakeMurabahaVaultV2` (Base) and `ShakeMurabahaCollectionV2TON` (TON), and Buyers pay 0% credit origination fees. Shake collects a flat **$20 USD equivalent platform execution fee (*Ujrah*)** atomically on-chain in the deal currency (`USDC`, `USDT`, `ETH`, or `TON`) from the Financier during Stage 1 acquisition—with optional `0` on-chain fee under enterprise **Ijarah** MSA licenses—kept strictly outside the Buyer's disclosed *ras al-mal* cost basis alongside AAOIFI FAS 28 double-entry GL feeds and a Read-Only Shariah Auditor Portal."
       },
       {
         "question": "How does Digital Murabaha differ from a cash loan (and why is Bay' al-'Inah blocked)?",
@@ -1602,7 +1602,7 @@
         },
         {
           "feature": "Platform Fee",
-          "murabaha": "0% Seller Fee (100% spot payout to Seller) & 0% Buyer origination fee; flat $20 USD equiv Financier fee (Ujrah, collected atomically on-chain in deal currency at Stage 1 acquisition; $0.20 testnet equiv or $0 under an institutional Ijarah MSA).",
+          "murabaha": "0% Seller Fee (100% spot payout to Seller) & 0% Buyer origination fee; flat $20 USD equiv Financier fee (Ujrah, collected atomically on-chain in deal currency at Stage 1 acquisition, or $0 under an institutional Ijarah MSA).",
           "qardHasan": "Flat actual-cost administrative fee only (zero percentage origination fees).",
           "conventional": "0.5% (50 bps) protocol origination fee on funded principal.",
           "escrow": "0.1% timed escrow; 1% for 2-of-3 chosen-arbiter escrow."
@@ -1673,7 +1673,7 @@
         },
         {
           "title": "0% Seller Fee & Atomic $20 Equiv Financier Ujrah",
-          "description": "0% Seller Fee delivers 100% of spot costPrice directly to Sellers with zero deductions; Financiers fund a flat $20 USD equiv on-chain Ujrah ($0.20 testnet equiv, or $0 under an institutional Ijarah license) atomically during Stage 1 spot acquisition—never added to the Buyer's ras al-mal."
+          "description": "0% Seller Fee delivers 100% of spot costPrice directly to Sellers with zero deductions; Financiers fund a flat $20 USD equiv on-chain Ujrah (or $0 under an institutional Ijarah license) atomically during Stage 1 spot acquisition—never added to the Buyer's ras al-mal."
         }
       ],
       "ctaMarket": "Browse 0% Installment Listings",
@@ -1699,9 +1699,9 @@
         {
           "badge": "Transparent Off-Chain Infrastructure Billing",
           "title": "$20 Equiv On-Chain Financier Fee (Ujrah) & Institutional Ijarah",
-          "summary": "During Stage 1 spot acquisition, the vault atomically routes a flat $20 USD equivalent platform execution fee (Ujrah; $0.20 USD equiv on testnets) in the deal's own currency (USDC, USDT, ETH, or TON) from the Financier—or $0 on-chain for banks under an institutional Ijarah MSA—while 100% of costPrice pays straight to the Seller.",
+          "summary": "During Stage 1 spot acquisition, the vault atomically routes a flat $20 USD equivalent platform execution fee (Ujrah) in the deal's own currency (USDC, USDT, ETH, or TON) from the Financier—or $0 on-chain for banks under an institutional Ijarah MSA—while 100% of costPrice pays straight to the Seller.",
           "bullets": [
-            "Atomic Deal-Currency Execution Fee (Ujrah): Flat $20 USD equiv per transaction ($0.20 equiv on testnets), denominated in the transaction currency (USDC, USDT, ETH, or TON), avoiding percentage-of-principal pricing or outcome-based volume commissions (Ju'alah).",
+            "Atomic Deal-Currency Execution Fee (Ujrah): Flat $20 USD equiv per transaction, denominated in the transaction currency (USDC, USDT, ETH, or TON), avoiding percentage-of-principal pricing or outcome-based volume commissions (Ju'alah).",
             "Enterprise Ijarah Licenses Available: Partner banks and licensed financiers may opt into fixed SaaS usufruct licenses (Ijarah) via MSA with a $0 on-chain Stage 1 Ujrah override.",
             "Cost Basis (Ras al-Mal) Exclusion: Under AAOIFI SS No. 8, platform Ujrah is booked separately (GL 5120 / 1010) and is never capitalized into Murabaha Inventory (1210), costPrice, deferredSalePrice, or Hamish walkaway shortfall.",
             "100% Direct Seller Payout: The vault splits settlement atomically on-chain—100% of spot costPrice flows to the Seller and the flat Ujrah flows to the platform fee wallet."
@@ -2086,7 +2086,7 @@
     "ujrah": {
       "badge": "Financier Service Fee",
       "title": "Ujrah (Atomic Flat Platform Execution Fee)",
-      "summary": "Ujrah is a fixed fee for a specific service or operational task. On Shake Murabaha, Financiers pay a default flat $20 USD equivalent per deal ($0.20 testnet equiv) atomically on-chain in the transaction currency during Stage 1 spot acquisition (or $0 under an institutional Ijarah MSA).",
+      "summary": "Ujrah is a fixed fee for a specific service or operational task. On Shake Murabaha, Financiers pay a default flat $20 USD equivalent per deal atomically on-chain in the transaction currency during Stage 1 spot acquisition (or $0 under an institutional Ijarah MSA).",
       "bullets": [
         "Paid atomically on-chain in USDC, USDT, ETH, or TON (never scaled as a percentage of financing principal).",
         "Kept separate from Murabaha Inventory (1210) outside the Buyer's disclosed Murabaha cost basis and Hamish shortfall.",
@@ -2114,7 +2114,7 @@
       "bullets": [
         "Recorded immutably on-chain and in the Layer 2 Audit Dossier alongside profitMarkup.",
         "Separating ras al-mal from markup lets Buyers verify exact financing cost upfront.",
-        "On-chain Stage 1 Financier Ujrah ($20 USD equiv default, $0.20 testnet equiv) and institutional Ijarah costs never inflate the Buyer's disclosed ras al-mal."
+        "On-chain Stage 1 Financier Ujrah ($20 USD equiv default) and institutional Ijarah costs never inflate the Buyer's disclosed ras al-mal."
       ],
       "closeLabel": "Close definition",
       "triggerAriaHint": "Learn what Ras al-Mal means"
