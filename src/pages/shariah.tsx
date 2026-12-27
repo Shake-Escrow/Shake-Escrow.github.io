@@ -39,7 +39,7 @@ const SHARIAH_JSON_LD: Record<string, unknown> = {
   name: 'Shake DeFi Shariah Finance — Digital Murabaha & Qard Hasan + Rahn',
   url: 'https://shakedefi.com/shariah',
   description:
-    'AAOIFI-aligned 0% Riba financing on Base and TON: staged Digital Murabaha (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee + $20 flat Financier Ujrah, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
+    'AAOIFI-aligned 0% Riba financing on Base and TON: staged Digital Murabaha (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee + $20 USD equiv on-chain Financier Ujrah, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
 };
 
 const Shariah: React.FC = () => {
