@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   ExternalLink,
   FileJson,
+  FlaskConical,
   Landmark,
   MapPin,
   Scale,
@@ -30,8 +31,6 @@ import { useContent } from '../hooks/useContent';
 type MarketTab = 'murabaha' | 'debt-notes' | 'p2p';
 
 const MARKET_TAB_ORDER: MarketTab[] = ['murabaha', 'debt-notes', 'p2p'];
-const DEBT_NOTES_BOARD_URL_BASE = 'https://app.shakedefi.com/support/nftLoan?tab=board';
-const MARKET_WEB_APP_URL_BASE = 'https://app.shakedefi.com/market';
 const TELEGRAM_MINI_APP_URL = 'https://t.me/ShakeDefiBot/app';
 const UNIFIED_LOAN_BOARD_JSON_URL = 'https://api.shake-defi.com/api/nft/shake-loan-board-v1.json';
 
@@ -43,7 +42,11 @@ const Marketplace: React.FC = () => {
 
   const rawTab = searchParams.get('tab');
   const activeTab: MarketTab =
-    rawTab === 'murabaha' ? 'murabaha' : rawTab === 'p2p' ? 'p2p' : 'debt-notes';
+    rawTab === 'qard-hasan' || rawTab === 'debt-notes'
+      ? 'debt-notes'
+      : rawTab === 'p2p'
+        ? 'p2p'
+        : 'murabaha';
 
   const murabahaTabRef = useRef<HTMLButtonElement>(null);
   const debtNotesTabRef = useRef<HTMLButtonElement>(null);
@@ -52,13 +55,14 @@ const Marketplace: React.FC = () => {
   const debtNotesPanelRef = useRef<HTMLDivElement>(null);
   const p2pPanelRef = useRef<HTMLDivElement>(null);
 
-  const webAppBoardUrl = `${DEBT_NOTES_BOARD_URL_BASE}&lang=${encodeURIComponent(locale)}`;
-  const webAppMarketUrl = `${MARKET_WEB_APP_URL_BASE}?lang=${encodeURIComponent(locale)}`;
   const webAppRootUrl = `https://app.shakedefi.com/?lang=${encodeURIComponent(locale)}`;
 
   const selectTab = useCallback(
     (next: MarketTab, options?: { scrollPageTop?: boolean }) => {
-      setSearchParams(next === 'debt-notes' ? {} : { tab: next }, { replace: true });
+      setSearchParams(
+        next === 'murabaha' ? {} : { tab: next === 'debt-notes' ? 'qard-hasan' : next },
+        { replace: true },
+      );
       const targetTabEl =
         next === 'murabaha'
           ? murabahaTabRef.current
@@ -141,10 +145,10 @@ const Marketplace: React.FC = () => {
   return (
     <div className="pt-20 md:pt-24 bg-white">
       <SEO
-        title={content.seo?.title || 'Shake Markets | Tradable NFT Debt Notes on TON & Base & P2P Escrow'}
+        title={content.seo?.title || 'Shake Markets | 0% Murabaha Installments, Qard Hasan & P2P Escrow'}
         description={
           content.seo?.description ||
-          'Browse tradable NFT-backed debt notes on TON & Base to earn fixed monthly yield in TON, USDT, USDC & ETH, or trade P2P goods and services with smart-contract escrow.'
+          'Browse 0% interest Digital Murabaha installment listings, 0% Qard Hasan + Rahn & par-only receivables on TON & Base, or P2P goods and services with smart-contract escrow.'
         }
         canonical="/marketplace"
       />
@@ -251,7 +255,7 @@ const Marketplace: React.FC = () => {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
-              <a href={webAppMarketUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href={webAppRootUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                   <span className="inline-flex items-center justify-center gap-2">
                     <GoBrowser size={18} aria-hidden="true" />
@@ -267,6 +271,14 @@ const Marketplace: React.FC = () => {
                   </span>
                 </Button>
               </a>
+              <Link to="/how-it-works?tab=sandbox" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <FlaskConical size={16} aria-hidden="true" />
+                    <span>{murabaha.hero.sandboxCta}</span>
+                  </span>
+                </Button>
+              </Link>
               <Link to="/shariah" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                   <span className="inline-flex items-center justify-center gap-2">
@@ -433,7 +445,7 @@ const Marketplace: React.FC = () => {
               {murabaha.cta.description}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-              <a href={webAppMarketUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href={webAppRootUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                   <span className="inline-flex items-center gap-2">
                     <GoBrowser aria-hidden="true" />
@@ -497,7 +509,7 @@ const Marketplace: React.FC = () => {
 
             {/* Primary Web & Telegram CTAs (stacked on mobile portrait) */}
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-              <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href={webAppRootUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                   <span className="inline-flex items-center justify-center gap-2">
                     <GoBrowser size={18} aria-hidden="true" />
@@ -726,7 +738,7 @@ const Marketplace: React.FC = () => {
               {debtNotes.trust.description}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-              <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href={webAppRootUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                   <span className="inline-flex items-center gap-2">
                     <GoBrowser aria-hidden="true" />

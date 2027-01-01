@@ -1,15 +1,11 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  AlertTriangle,
-  ArrowLeftRight,
   ArrowRight,
   CheckCircle2,
-  Landmark,
-  Lock,
+  FlaskConical,
   Scale,
   ShieldCheck,
-  Smartphone,
 } from 'lucide-react';
 import { FaTelegramPlane } from 'react-icons/fa';
 import { GoBrowser } from 'react-icons/go';
@@ -17,14 +13,15 @@ import Section from '../components/common/section';
 import Button from '../components/common/button';
 import SEO from '../components/common/seo';
 import { GlossaryText } from '../components/common/glossary-text';
+import TestnetSandboxSpotlight from '../components/sections/testnet-sandbox-spotlight';
 import { useLocale } from '../context/LocaleContext';
 import { useContent } from '../hooks/useContent';
 import EscrowOptions from '../components/common/escrow-options';
 
-type HowItWorksTab = 'debt-notes' | 'shariah' | 'escrow';
+type HowItWorksTab = 'shariah' | 'sandbox' | 'escrow';
 
-const HOW_TAB_ORDER: HowItWorksTab[] = ['debt-notes', 'shariah', 'escrow'];
-const DEBT_NOTES_BOARD_URL_BASE = 'https://app.shakedefi.com/support/nftLoan?tab=board';
+const HOW_TAB_ORDER: HowItWorksTab[] = ['shariah', 'sandbox', 'escrow'];
+const WEB_APP_URL_BASE = 'https://app.shakedefi.com/';
 const TELEGRAM_MINI_APP_URL = 'https://t.me/ShakeDefiBot/app';
 
 const HowItWorks: React.FC = () => {
@@ -35,26 +32,27 @@ const HowItWorks: React.FC = () => {
 
   const rawTab = searchParams.get('tab');
   const activeTab: HowItWorksTab =
-    rawTab === 'shariah' ? 'shariah' : rawTab === 'escrow' ? 'escrow' : 'debt-notes';
+    rawTab === 'sandbox' ? 'sandbox' : rawTab === 'escrow' ? 'escrow' : 'shariah';
 
-  const debtNotesTabRef = useRef<HTMLButtonElement>(null);
   const shariahTabRef = useRef<HTMLButtonElement>(null);
+  const sandboxTabRef = useRef<HTMLButtonElement>(null);
   const escrowTabRef = useRef<HTMLButtonElement>(null);
-  const debtNotesPanelRef = useRef<HTMLDivElement>(null);
   const shariahPanelRef = useRef<HTMLDivElement>(null);
+  const sandboxPanelRef = useRef<HTMLDivElement>(null);
   const escrowPanelRef = useRef<HTMLDivElement>(null);
 
-  const webAppBoardUrl = `${DEBT_NOTES_BOARD_URL_BASE}&lang=${encodeURIComponent(locale)}`;
+  const langParam = encodeURIComponent(locale);
+  const webAppUrl = `${WEB_APP_URL_BASE}?lang=${langParam}`;
 
   const selectTab = useCallback(
     (next: HowItWorksTab, options?: { scrollPageTop?: boolean }) => {
-      setSearchParams(next === 'debt-notes' ? {} : { tab: next }, { replace: true });
+      setSearchParams(next === 'shariah' ? {} : { tab: next }, { replace: true });
       const targetTabEl =
-        next === 'shariah'
-          ? shariahTabRef.current
+        next === 'sandbox'
+          ? sandboxTabRef.current
           : next === 'escrow'
             ? escrowTabRef.current
-            : debtNotesTabRef.current;
+            : shariahTabRef.current;
       targetTabEl?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (options?.scrollPageTop && typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -67,8 +65,8 @@ const HowItWorks: React.FC = () => {
   // synchronize the exact attribute value so Chromium Find-in-Page can reveal hidden panels.
   useLayoutEffect(() => {
     const panels: Array<{ el: HTMLDivElement | null; active: boolean }> = [
-      { el: debtNotesPanelRef.current, active: activeTab === 'debt-notes' },
       { el: shariahPanelRef.current, active: activeTab === 'shariah' },
+      { el: sandboxPanelRef.current, active: activeTab === 'sandbox' },
       { el: escrowPanelRef.current, active: activeTab === 'escrow' },
     ];
     for (const { el, active } of panels) {
@@ -83,19 +81,19 @@ const HowItWorks: React.FC = () => {
 
   // Synchronize tab selection when browser Find-in-Page opens a hidden panel via `beforematch`.
   useEffect(() => {
-    const dnPanel = debtNotesPanelRef.current;
     const shPanel = shariahPanelRef.current;
+    const sbPanel = sandboxPanelRef.current;
     const escPanel = escrowPanelRef.current;
-    const onDebtNotesMatch = () => selectTab('debt-notes');
     const onShariahMatch = () => selectTab('shariah');
+    const onSandboxMatch = () => selectTab('sandbox');
     const onEscrowMatch = () => selectTab('escrow');
 
-    dnPanel?.addEventListener('beforematch', onDebtNotesMatch);
     shPanel?.addEventListener('beforematch', onShariahMatch);
+    sbPanel?.addEventListener('beforematch', onSandboxMatch);
     escPanel?.addEventListener('beforematch', onEscrowMatch);
     return () => {
-      dnPanel?.removeEventListener('beforematch', onDebtNotesMatch);
       shPanel?.removeEventListener('beforematch', onShariahMatch);
+      sbPanel?.removeEventListener('beforematch', onSandboxMatch);
       escPanel?.removeEventListener('beforematch', onEscrowMatch);
     };
   }, [selectTab]);
@@ -117,30 +115,25 @@ const HowItWorks: React.FC = () => {
         target = HOW_TAB_ORDER[(idx - 1 + HOW_TAB_ORDER.length) % HOW_TAB_ORDER.length];
       }
       const ref =
-        target === 'shariah'
-          ? shariahTabRef.current
+        target === 'sandbox'
+          ? sandboxTabRef.current
           : target === 'escrow'
             ? escrowTabRef.current
-            : debtNotesTabRef.current;
+            : shariahTabRef.current;
       ref?.focus();
     }
   };
 
-  const protectionIcons = [Lock, ShieldCheck, Scale, ArrowLeftRight];
-  const roleImages = [
-    '/images/borrower-verified-assets.jpg',
-    '/images/lender-tradable-debt-note.jpg',
-  ];
-  const debtNotes = content.debtNotes;
+  const sandboxGuide = content.sandbox;
   const shariahGuide = content.shariah;
 
   return (
     <div className="pt-20 md:pt-24 bg-white">
       <SEO
-        title={content.seo?.title || 'How It Works | Tradable NFT Debt Notes & Smart-Contract Escrow'}
+        title={content.seo?.title || 'How It Works | 0% Shariah Financing, Testnet Sandboxes & Escrow'}
         description={
           content.seo?.description ||
-          'Learn how tradable NFT-backed debt notes work on TON & Base: earn monthly yield with verified collateral and sell before maturity, borrow with no margin calls, or use P2P escrow.'
+          'Learn how Shake DeFi works on TON & Base: 0%-Riba Digital Murabaha & Qard Hasan + Rahn, interactive Financier & Seller Testnet Sandboxes, and non-custodial Smart-Contract Escrow.'
         }
         canonical="/how-it-works"
       />
@@ -153,7 +146,7 @@ const HowItWorks: React.FC = () => {
           </h1>
           <p className="mt-3 mx-auto max-w-2xl font-body text-sm sm:text-base md:text-lg text-secondary leading-relaxed">
             <GlossaryText text={content.pageHeader?.subtitle ||
-              'Two ways to use Shake DeFi: tradable NFT-backed Debt Notes and smart-contract payment escrow.'} />
+              'Three core workflows on Shake DeFi: 0% Shariah Financing (Murabaha & Qard Hasan + Rahn), Interactive Testnet Sandboxes, and Smart Escrow.'} />
           </p>
 
           <div
@@ -161,25 +154,6 @@ const HowItWorks: React.FC = () => {
             aria-label={content.pageHeader?.tablistLabel || 'Shake product guides'}
             className="page-tablist mt-6 flex flex-nowrap items-stretch justify-start sm:justify-center overflow-x-auto border-b border-gray-200 max-w-3xl mx-auto"
           >
-            <button
-              ref={debtNotesTabRef}
-              id="tab-debt-notes"
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'debt-notes'}
-              tabIndex={activeTab === 'debt-notes' ? 0 : -1}
-              onClick={() => selectTab('debt-notes')}
-              onKeyDown={(e) => handleTabKeyDown(e, 'debt-notes')}
-              className={`page-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-3 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
-                activeTab === 'debt-notes'
-                  ? 'text-secondary-dark'
-                  : 'text-secondary hover:text-secondary-dark'
-              }`}
-            >
-              <Landmark size={16} aria-hidden="true" />
-              <span>{content.tabs?.debtNotes || 'Tradable Debt Notes'}</span>
-            </button>
-
             <button
               ref={shariahTabRef}
               id="tab-shariah"
@@ -196,7 +170,26 @@ const HowItWorks: React.FC = () => {
               }`}
             >
               <Scale size={16} aria-hidden="true" />
-              <span>{content.tabs?.shariah || 'Shariah Financing'}</span>
+              <span>{content.tabs?.shariah || '0% Shariah Financing'}</span>
+            </button>
+
+            <button
+              ref={sandboxTabRef}
+              id="tab-sandbox"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'sandbox'}
+              tabIndex={activeTab === 'sandbox' ? 0 : -1}
+              onClick={() => selectTab('sandbox')}
+              onKeyDown={(e) => handleTabKeyDown(e, 'sandbox')}
+              className={`page-tab flex-none sm:flex-1 shrink-0 min-h-[44px] px-3 sm:px-5 py-3 font-body text-sm sm:text-base font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-colors ${
+                activeTab === 'sandbox'
+                  ? 'text-secondary-dark'
+                  : 'text-secondary hover:text-secondary-dark'
+              }`}
+            >
+              <FlaskConical size={16} aria-hidden="true" />
+              <span>{content.tabs?.sandbox || 'Testnet Sandboxes'}</span>
             </button>
 
             <button
@@ -222,125 +215,68 @@ const HowItWorks: React.FC = () => {
       </Section>
 
       {/* ========================================================= */}
-      {/* TAB 1 (DEFAULT): TRADABLE DEBT NOTES                      */}
+      {/* TAB 2: TESTNET SANDBOXES (FINANCIER & SELLER)             */}
       {/* ========================================================= */}
       <div
-        ref={debtNotesPanelRef}
-        id="panel-debt-notes"
+        ref={sandboxPanelRef}
+        id="panel-sandbox"
         role="tabpanel"
-        aria-labelledby="tab-debt-notes"
-        {...(activeTab !== 'debt-notes' ? ({ hidden: 'until-found' } as Record<string, unknown>) : {})}
+        aria-labelledby="tab-sandbox"
+        {...(activeTab !== 'sandbox' ? ({ hidden: 'until-found' } as Record<string, unknown>) : {})}
       >
-        {/* Debt Notes Hero & Critical Callouts */}
         <Section bgColor="bg-white" className="pt-8 pb-10 md:pt-12 md:pb-14">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-accent/25 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-secondary-dark mb-5">
-              <Landmark size={16} className="text-secondary-dark" aria-hidden="true" />
-              <span>{debtNotes.hero.badge}</span>
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 border border-emerald-200 px-4 py-1.5 font-body text-xs sm:text-sm font-semibold text-emerald-950 mb-5">
+              <FlaskConical size={16} className="text-emerald-800" aria-hidden="true" />
+              <span>{sandboxGuide.hero.badge}</span>
             </div>
 
             <h2 className="font-display text-2xl sm:text-4xl md:text-5xl text-secondary-dark leading-tight tracking-tight">
-              {debtNotes.hero.headline}
+              {sandboxGuide.hero.headline}
             </h2>
 
             <p className="mt-5 mx-auto max-w-3xl font-body text-base sm:text-lg text-secondary leading-relaxed">
-              <GlossaryText text={debtNotes.hero.description} />
+              <GlossaryText text={sandboxGuide.hero.description} />
             </p>
 
-            {/* Primary CTAs (stacked on mobile portrait) */}
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
-              <Link to="/marketplace" className="w-full sm:w-auto">
+              <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
-                  {debtNotes.hero.browseMarketsCta}
+                  {sandboxGuide.hero.financierCta}
                 </Button>
-              </Link>
-              <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              </a>
+              <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <GoBrowser size={18} aria-hidden="true" />
-                    <span>{debtNotes.hero.webAppCta}</span>
-                  </span>
+                  {sandboxGuide.hero.sellerCta}
                 </Button>
               </a>
               <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                   <span className="inline-flex items-center justify-center gap-2">
                     <FaTelegramPlane size={18} aria-hidden="true" />
-                    <span>{debtNotes.hero.telegramAppCta}</span>
+                    <span>{sandboxGuide.hero.telegramAppCta}</span>
                   </span>
                 </Button>
               </a>
             </div>
           </div>
-
-          {/* Portrait-friendly stacked callouts: Debt Note != Item Sale & Web/Telegram Only */}
-          <div className="mt-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            <article className="rounded-3xl border-2 border-amber-300/80 bg-amber-50/70 p-6 sm:p-7 text-left shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-200/70 px-3 py-1 font-body text-xs font-semibold text-secondary-dark">
-                <AlertTriangle size={14} className="text-amber-800" aria-hidden="true" />
-                <span>{debtNotes.distinction.badge}</span>
-              </div>
-              <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark leading-snug">
-                {debtNotes.distinction.title}
-              </h3>
-              <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                <GlossaryText text={debtNotes.distinction.body} />
-              </p>
-              <button
-                type="button"
-                onClick={() => selectTab('escrow', { scrollPageTop: true })}
-                className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"
-              >
-                <span>{debtNotes.distinction.switchToEscrowCta}</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </button>
-            </article>
-
-            <article className="rounded-3xl border border-gray-200 bg-primary-light/60 p-6 sm:p-7 text-left shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-body text-xs font-semibold text-secondary-dark border border-gray-200">
-                  <Smartphone size={14} className="text-secondary-dark" aria-hidden="true" />
-                  <span>{debtNotes.availability.badge}</span>
-                </div>
-                <h3 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark leading-snug">
-                  {debtNotes.availability.title}
-                </h3>
-                <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                  <GlossaryText text={debtNotes.availability.description} />
-                </p>
-              </div>
-              <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold font-body text-secondary-dark">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
-                  <GoBrowser size={14} aria-hidden="true" />
-                  <span>Web App</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
-                  <FaTelegramPlane size={13} aria-hidden="true" />
-                  <span>Telegram Mini App</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
-                  <img src="/images/farcaster-logo.svg" alt="" className="h-3.5 w-3.5 object-contain" aria-hidden="true" />
-                  <span>Farcaster</span>
-                </span>
-              </div>
-            </article>
-          </div>
         </Section>
 
-        {/* 4-Step Tradable Debt Note Walkthrough */}
+        <TestnetSandboxSpotlight showLearnMore={false} bgColor="bg-[#f7f9fb]" />
+
         <Section bgColor="bg-primary-light" className="py-12 md:py-20">
           <div className="max-w-5xl mx-auto">
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
-                {debtNotes.stepsHeading}
+                {sandboxGuide.howItWorksHeading}
               </h2>
               <p className="mt-3 font-body text-base sm:text-lg text-secondary">
-                {debtNotes.stepsDescription}
+                {sandboxGuide.howItWorksDescription}
               </p>
             </div>
 
             <ol className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {debtNotes.steps.map((step: { title: string; description: string }, index: number) => (
+              {sandboxGuide.howItWorksSteps.map((step: { title: string; description: string }, index: number) => (
                 <li
                   key={step.title}
                   className="rounded-3xl border border-gray-200/90 bg-white p-6 sm:p-7 shadow-xs text-left"
@@ -358,154 +294,31 @@ const HowItWorks: React.FC = () => {
           </div>
         </Section>
 
-        {/* Visual Role Walkthrough: Borrowers vs. Lenders & Note Holders */}
-        <Section bgColor="bg-white" className="py-12 md:py-20">
-          <div className="max-w-5xl mx-auto">
-            <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-secondary-dark">
-                {debtNotes.rolesHeading}
-              </h2>
-              <p className="mt-3 font-body text-base sm:text-lg text-secondary">
-                {debtNotes.rolesDescription}
-              </p>
-            </div>
-
-            <div className="mt-10 space-y-6">
-              {debtNotes.roles.map(
-                (
-                  role: {
-                    label: string;
-                    title: string;
-                    description: string;
-                    imageAlt: string;
-                    ctaLabel: string;
-                  },
-                  idx: number,
-                ) => (
-                  <article
-                    key={role.label}
-                    className="grid grid-cols-1 md:grid-cols-2 rounded-3xl border border-gray-200 overflow-hidden bg-white shadow-xs"
-                  >
-                    <div
-                      className={`bg-primary-light/70 p-6 sm:p-8 md:p-10 flex flex-col justify-center text-left ${
-                        idx % 2 === 1 ? 'md:order-2' : ''
-                      }`}
-                    >
-                      <span className="font-body text-xs sm:text-sm font-bold uppercase tracking-widest text-secondary-dark">
-                        {role.label}
-                      </span>
-                      <h3 className="mt-3 font-display text-2xl sm:text-3xl text-secondary-dark leading-tight">
-                        {role.title}
-                      </h3>
-                      <p className="mt-4 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                        {role.description}
-                      </p>
-                      <div className="mt-6">
-                        <Link to={idx === 0 ? '/nft' : '/marketplace'} className="inline-block w-full sm:w-auto">
-                          <Button size="md" variant={idx === 0 ? 'outline' : 'primary'} fullWidth className="sm:w-auto min-h-[44px]">
-                            {role.ctaLabel}
-                          </Button>
-                        </Link>
-                      </div>
-                    </div>
-                    <div
-                      className={`bg-white flex items-center justify-center p-4 sm:p-6 ${
-                        idx % 2 === 1 ? 'md:order-1' : ''
-                      }`}
-                    >
-                      <img
-                        src={roleImages[idx] || roleImages[0]}
-                        alt={role.imageAlt}
-                        loading="lazy"
-                        className="w-full h-auto max-h-[360px] object-contain rounded-2xl"
-                      />
-                    </div>
-                  </article>
-                ),
-              )}
-            </div>
-          </div>
-        </Section>
-
-        {/* Built-In On-Chain Safeguards */}
-        <Section bgColor="bg-primary-light" className="py-12 md:py-16">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-display text-2xl sm:text-3xl text-secondary-dark text-center">
-              {debtNotes.protectionsHeading}
-            </h2>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {debtNotes.protections.map((item: { title: string; description: string }, idx: number) => {
-                const Icon = protectionIcons[idx] || ShieldCheck;
-                return (
-                  <article
-                    key={item.title}
-                    className="rounded-3xl bg-white p-6 sm:p-7 border border-gray-200/80 shadow-xs text-left"
-                  >
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/25 text-secondary-dark mb-4">
-                      <Icon size={22} aria-hidden="true" />
-                    </div>
-                    <h3 className="font-display text-lg sm:text-xl text-secondary-dark"><GlossaryText text={item.title} /></h3>
-                    <p className="mt-2.5 font-body text-sm sm:text-base text-secondary leading-relaxed">
-                      <GlossaryText text={item.description} />
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-
-            <div className="mt-8 text-center">
-              <Link to="/#verified-contracts" className="inline-block">
-                <Button variant="outline" size="md">
-                  {debtNotes.verifiedContractsCta}
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </Section>
-
-        {/* Debt Notes Dark Closing CTA */}
         <Section bgColor="bg-secondary-dark" className="py-14 md:py-20 text-white">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/10 mb-4">
-              <Landmark className="text-accent" size={30} aria-hidden="true" />
+              <FlaskConical className="text-accent" size={30} aria-hidden="true" />
             </div>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-white">
-              {debtNotes.cta.header}
+              {sandboxGuide.cta.header}
             </h2>
             <p className="mt-4 font-body text-base sm:text-lg text-gray-200 leading-relaxed">
-              {debtNotes.cta.subhead}
+              {sandboxGuide.cta.subhead}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
-              <Link to="/marketplace" className="w-full sm:w-auto">
+              <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
-                  {debtNotes.cta.browseMarketsButton}
-                </Button>
-              </Link>
-              <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  fullWidth
-                  className="sm:w-auto min-h-[48px] border-white text-white hover:text-secondary-dark hover:bg-white"
-                >
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <GoBrowser aria-hidden="true" />
-                    <span>{debtNotes.cta.webAppButton}</span>
-                  </span>
+                  {sandboxGuide.cta.financierButton}
                 </Button>
               </a>
-              <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="lg"
                   fullWidth
                   className="sm:w-auto min-h-[48px] border-white text-white hover:text-secondary-dark hover:bg-white"
                 >
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <FaTelegramPlane aria-hidden="true" />
-                    <span>{debtNotes.cta.telegramButton}</span>
-                  </span>
+                  {sandboxGuide.cta.sellerButton}
                 </Button>
               </a>
             </div>
@@ -514,7 +327,7 @@ const HowItWorks: React.FC = () => {
       </div>
 
       {/* ========================================================= */}
-      {/* TAB 2: SHARIAH FINANCING (MURABAHA & QARD HASAN + RAHN)   */}
+      {/* TAB 1 (DEFAULT): SHARIAH FINANCING (MURABAHA & QARD + RAHN) */}
       {/* ========================================================= */}
       <div
         ref={shariahPanelRef}
@@ -622,7 +435,7 @@ const HowItWorks: React.FC = () => {
                   {shariahGuide.hero.fullGuideCta}
                 </Button>
               </Link>
-              <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="lg"
@@ -631,7 +444,7 @@ const HowItWorks: React.FC = () => {
                 >
                   <span className="inline-flex items-center justify-center gap-2">
                     <GoBrowser aria-hidden="true" />
-                    <span>{debtNotes.cta.webAppButton}</span>
+                    <span>{sandboxGuide.hero.webAppCta}</span>
                   </span>
                 </Button>
               </a>
@@ -644,7 +457,7 @@ const HowItWorks: React.FC = () => {
                 >
                   <span className="inline-flex items-center justify-center gap-2">
                     <FaTelegramPlane aria-hidden="true" />
-                    <span>{debtNotes.cta.telegramButton}</span>
+                    <span>{sandboxGuide.hero.telegramAppCta}</span>
                   </span>
                 </Button>
               </a>
@@ -679,10 +492,10 @@ const HowItWorks: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => selectTab('debt-notes', { scrollPageTop: true })}
+                  onClick={() => selectTab('sandbox', { scrollPageTop: true })}
                   className="inline-flex items-center gap-1.5 font-semibold text-secondary-dark underline underline-offset-4 hover:opacity-80 min-h-[44px]"
                 >
-                  <span>{content.escrowTabNote.switchToDebtNotesCta}</span>
+                  <span>{content.escrowTabNote.switchToSandboxCta}</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Info, Landmark, Scale } from 'lucide-react';
+import { ArrowRight, FlaskConical, Info, Scale } from 'lucide-react';
 import QRCode from '../common/qrcode';
 import Button from '../common/button';
 import { GlossaryText } from '../common/glossary-text';
@@ -70,7 +70,7 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
               <GlossaryText text={siteContent.home.hero.subhead} />
             </p>
 
-            {/* Equal-billing track cards: Conventional Debt Notes vs. Shariah Finance */}
+            {/* Two above-the-fold track cards: 0% Shariah Financing vs. Free Testnet Sandboxes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto lg:mx-0 text-left">
               {siteContent.home.hero.tracks.map(
                 (
@@ -83,8 +83,16 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
                   },
                   idx: number,
                 ) => {
-                  const isShariah = idx === 1;
-                  const TrackIcon = isShariah ? Scale : Landmark;
+                  const isShariah = idx === 0;
+                  const TrackIcon = isShariah ? Scale : FlaskConical;
+                  const handleTrackClick = () => {
+                    if (track.path.startsWith('/#') && typeof document !== 'undefined') {
+                      const target = document.getElementById(track.path.slice(2));
+                      if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }
+                  };
                   return (
                     <article
                       key={track.path}
@@ -104,7 +112,7 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
                           <span>{track.badge}</span>
                         </div>
                         <h2 className="mt-1.5 font-display text-base sm:text-lg text-secondary-dark leading-snug">
-                          <Link to={track.path} className="hover:underline underline-offset-4">
+                          <Link to={track.path} onClick={handleTrackClick} className="hover:underline underline-offset-4">
                             {track.title}
                           </Link>
                         </h2>
@@ -114,6 +122,7 @@ const Hero: React.FC<HeroProps> = ({ platform: controlledPlatform, onPlatformCha
                       </div>
                       <Link
                         to={track.path}
+                        onClick={handleTrackClick}
                         className="mt-3 inline-flex items-center gap-1 font-body text-xs font-bold text-secondary-dark hover:underline underline-offset-4 self-start"
                       >
                         <span>{track.ctaLabel}</span>

@@ -6,6 +6,7 @@ import HowToUse from '../components/sections/howtouse';
 import BusinessCustomerCards from '../components/sections/businesscustomercards';
 import ProtocolTrust from '../components/sections/protocol-trust';
 import MarketplaceSpotlight from '../components/sections/marketplace-spotlight';
+import TestnetSandboxSpotlight from '../components/sections/testnet-sandbox-spotlight';
 
 type Platform = 'ios' | 'android' | 'telegram' | 'farcaster' | 'browser';
 
@@ -31,7 +32,7 @@ const HOME_JSON_LD: Record<string, unknown>[] = [
     operatingSystem: 'Web, Telegram, Farcaster',
     url: 'https://shakedefi.com',
     description:
-      'Non-custodial platform on TON & Base for tradable NFT-backed debt notes, AAOIFI-aligned 0%-Riba Shariah financing (Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs, and smart-contract escrow.',
+      'Non-custodial platform on Base Mainnet & TON Mainnet for 0%-Riba Shariah-by-Design financing (Digital Murabaha & Qard Hasan + Rahn), Ownership NFTs, and smart-contract escrow—with optional Financier & Seller practice sandboxes.',
   },
 ];
 
@@ -39,8 +40,8 @@ const Home: React.FC<HomeProps> = ({ platform, onPlatformChange }) => {
   return (
     <>
       <SEO
-        title="Shake DeFi: Tradable Debt Notes & Shariah Financing on TON & Base"
-        description="Use conventional NFT-backed debt notes with fixed monthly yield, or toggle Shariah Mode for Digital Murabaha 0% installments and Qard Hasan + Rahn on TON & Base—plus smart-contract escrow."
+        title="Shake DeFi: 0%-Riba Shariah Financing, Ownership NFTs & Escrow on Base & TON Mainnet"
+        description="0%-Riba Digital Murabaha and Qard Hasan + Rahn live on Base Mainnet & TON Mainnet, plus Ownership NFTs, smart-contract escrow, and optional Financier & Seller practice sandboxes."
         canonical="/"
         jsonLd={HOME_JSON_LD}
       />
@@ -50,6 +51,7 @@ const Home: React.FC<HomeProps> = ({ platform, onPlatformChange }) => {
       <MarketplaceSpotlight />
       <Features />
       <HowToUse />
+      <TestnetSandboxSpotlight id="testnet-sandbox" />
     </>
   );
 };

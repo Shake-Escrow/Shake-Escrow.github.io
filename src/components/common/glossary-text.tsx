@@ -15,6 +15,7 @@ export type GlossaryTermKey =
   | 'postQuantum'
   | 'gharamah'
   | 'aaoifi'
+  | 'fas28Gl'
   | 'qardHasan'
   | 'murabaha'
   | 'wad'
@@ -81,6 +82,11 @@ const TERM_DEFINITIONS: Array<{ key: GlossaryTermKey; pattern: string }> = [
   {
     key: 'aaoifi',
     pattern: 'AAOIFI',
+  },
+  {
+    key: 'fas28Gl',
+    pattern:
+      'FAS\\s+28(?:\\s+(?:double-entry\\s+GL|GL|ikki\\s+yoqlama\\s+buxgalteriyasi|[Bb]uxgalteriyasi|buxgalteriya\\s+yozuvlarida|hisoboti|hisoblarida))?',
   },
   {
     key: 'qardHasan',

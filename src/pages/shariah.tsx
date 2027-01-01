@@ -6,8 +6,8 @@ import {
   CheckCircle2,
   ExternalLink,
   FileCheck2,
+  FlaskConical,
   HeartHandshake,
-  Info,
   Landmark,
   Lock,
   Scale,
@@ -22,6 +22,7 @@ import CopyAddressButton from '../components/common/copy-address-button';
 import Section from '../components/common/section';
 import SEO from '../components/common/seo';
 import { GlossaryText } from '../components/common/glossary-text';
+import TestnetSandboxSpotlight from '../components/sections/testnet-sandbox-spotlight';
 import {
   BASE_MAINNET_CONTRACTS,
   SHARIAH_CHARITY_WALLETS,
@@ -39,7 +40,7 @@ const SHARIAH_JSON_LD: Record<string, unknown> = {
   name: 'Shake DeFi Shariah Finance — Digital Murabaha & Qard Hasan + Rahn',
   url: 'https://shakedefi.com/shariah',
   description:
-    'AAOIFI-aligned 0% Riba financing on Base and TON: staged Digital Murabaha (Wa\'d to Qabd Hukmi & Daman to Ijab/Qabul & Rahn), 0% Seller Fee + $20 USD equiv on-chain Financier Ujrah, AAOIFI FAS 28 GL exports, Qard Hasan + Rahn, Bay al-Dayn par-only transfers, and 4-Exhibit ML-DSA-87 audit dossiers.',
+    'AAOIFI-aligned Shariah-by-Design 0% Riba financing on Base Mainnet and TON Mainnet: 14 system-enforced controls, staged Digital Murabaha, Qard Hasan + Rahn, custom PDF execution certificates, AAOIFI FAS 28 GL exports, Bay al-Dayn par-only transfers, 4-Exhibit ML-DSA-87 audit dossiers, and optional Financier & Seller practice sandboxes.',
 };
 
 const Shariah: React.FC = () => {
@@ -48,7 +49,8 @@ const Shariah: React.FC = () => {
   const content = siteContent.shariah;
   const trust = siteContent.home.protocolTrust;
 
-  const webAppBoardUrl = `https://app.shakedefi.com/support/nftLoan?tab=board&lang=${encodeURIComponent(locale)}`;
+  const langParam = encodeURIComponent(locale);
+  const webAppUrl = `https://app.shakedefi.com/?lang=${langParam}`;
 
   const baseMurabaha = BASE_MAINNET_CONTRACTS.primary[1];
   const baseQard = BASE_MAINNET_CONTRACTS.primary[0];
@@ -67,7 +69,7 @@ const Shariah: React.FC = () => {
       />
 
       {/* ========================================================= */}
-      {/* HERO & HONEST AAOIFI ARCHITECTURE DISCLOSURE              */}
+      {/* HERO & SHARIAH-BY-DESIGN CONTROLS + SANDBOX ACCESS        */}
       {/* ========================================================= */}
       <Section bgColor="bg-gradient-to-b from-[#f7f9fb] via-white to-white" className="pt-8 pb-12 md:pt-14 md:pb-16">
         <div className="max-w-5xl mx-auto text-center">
@@ -93,7 +95,7 @@ const Shariah: React.FC = () => {
                 </span>
               </Button>
             </Link>
-            <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+            <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button variant="outline" size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                 <span className="inline-flex items-center justify-center gap-2">
                   <GoBrowser size={18} aria-hidden="true" />
@@ -112,18 +114,18 @@ const Shariah: React.FC = () => {
           </div>
         </div>
 
-        {/* Two stacked transparency cards: Honest Review Status & Web/Telegram Availability */}
+        {/* Two stacked architectural cards: 14 System-Enforced Controls & Platform/Sandbox Access */}
         <div className="mt-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          <article className="rounded-3xl border-2 border-amber-300/80 bg-amber-50/70 p-6 sm:p-7 text-left shadow-xs">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-200/70 px-3 py-1 font-body text-xs font-semibold text-secondary-dark">
-              <Info size={14} className="text-amber-900" aria-hidden="true" />
-              <span>{content.hero.honestyBadge}</span>
+          <article className="rounded-3xl border-2 border-emerald-300/80 bg-emerald-50/70 p-6 sm:p-7 text-left shadow-xs">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-200/70 px-3 py-1 font-body text-xs font-semibold text-emerald-950">
+              <ShieldCheck size={14} className="text-emerald-800" aria-hidden="true" />
+              <span>{content.hero.controlsBadge}</span>
             </div>
             <h2 className="mt-4 font-display text-lg sm:text-xl text-secondary-dark leading-snug">
-              {content.hero.honestyTitle}
+              {content.hero.controlsTitle}
             </h2>
             <p className="mt-3 font-body text-sm sm:text-base text-secondary leading-relaxed">
-              <GlossaryText text={content.hero.honestyBody} />
+              <GlossaryText text={content.hero.controlsBody} />
             </p>
           </article>
 
@@ -140,19 +142,43 @@ const Shariah: React.FC = () => {
                 <GlossaryText text={content.hero.availabilityBody} />
               </p>
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold font-body text-secondary-dark">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
-                <GoBrowser size={14} aria-hidden="true" />
-                <span>Web App</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
-                <FaTelegramPlane size={13} aria-hidden="true" />
-                <span>Telegram Mini App</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
-                <img src="/images/farcaster-logo.svg" alt="" className="h-3.5 w-3.5 object-contain" aria-hidden="true" />
-                <span>Farcaster</span>
-              </span>
+            <div className="mt-5 space-y-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold font-body text-secondary-dark">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <GoBrowser size={14} aria-hidden="true" />
+                  <span>Web App</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <FaTelegramPlane size={13} aria-hidden="true" />
+                  <span>Telegram Mini App</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 border border-gray-200">
+                  <img src="/images/farcaster-logo.svg" alt="" className="h-3.5 w-3.5 object-contain" aria-hidden="true" />
+                  <span>Farcaster</span>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-gray-200/80">
+                <a
+                  href={webAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-secondary-dark px-3.5 py-1.5 font-body text-xs font-semibold text-accent hover:opacity-90 transition-opacity"
+                >
+                  <FlaskConical size={13} aria-hidden="true" />
+                  <span>{content.hero.financierSandboxCta}</span>
+                  <ExternalLink size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href={webAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-body text-xs font-semibold text-secondary-dark border border-emerald-400 hover:bg-emerald-50 transition-colors"
+                >
+                  <FlaskConical size={13} className="text-emerald-700" aria-hidden="true" />
+                  <span>{content.hero.sellerSandboxCta}</span>
+                  <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -197,9 +223,6 @@ const Shariah: React.FC = () => {
                     {content.comparison.headers.qardHasan}
                   </th>
                   <th scope="col" className="px-5 py-4 font-display text-xs uppercase tracking-wider">
-                    {content.comparison.headers.conventional}
-                  </th>
-                  <th scope="col" className="px-5 py-4 font-display text-xs uppercase tracking-wider">
                     {content.comparison.headers.escrow}
                   </th>
                 </tr>
@@ -210,7 +233,6 @@ const Shariah: React.FC = () => {
                     feature: string;
                     murabaha: string;
                     qardHasan: string;
-                    conventional: string;
                     escrow: string;
                   }) => (
                     <tr key={row.feature} className="hover:bg-[#f7f9fb]/70 transition-colors">
@@ -231,12 +253,6 @@ const Shariah: React.FC = () => {
                         className="px-5 py-4 text-secondary-dark bg-emerald-50/20"
                       >
                         <GlossaryText text={row.qardHasan} exclude={['murabaha', 'qardHasan']} />
-                      </td>
-                      <td
-                        data-label={content.comparison.headers.conventional}
-                        className="px-5 py-4 text-secondary"
-                      >
-                        <GlossaryText text={row.conventional} exclude={['murabaha', 'qardHasan']} />
                       </td>
                       <td
                         data-label={content.comparison.headers.escrow}
@@ -415,7 +431,9 @@ const Shariah: React.FC = () => {
                   key={pillar.title}
                   className="rounded-3xl border border-gray-200 bg-white p-6 shadow-xs text-left"
                 >
-                  <h3 className="font-display text-lg text-secondary-dark">{pillar.title}</h3>
+                  <h3 className="font-display text-lg text-secondary-dark">
+                    <GlossaryText text={pillar.title} />
+                  </h3>
                   <p className="mt-2 font-body text-sm text-secondary leading-relaxed">
                     <GlossaryText text={pillar.description} />
                   </p>
@@ -477,7 +495,7 @@ const Shariah: React.FC = () => {
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-            <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+            <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button size="md" fullWidth className="sm:w-auto min-h-[44px]">
                 <span className="inline-flex items-center gap-2">
                   <GoBrowser size={16} aria-hidden="true" />
@@ -756,6 +774,11 @@ const Shariah: React.FC = () => {
       </Section>
 
       {/* ========================================================= */}
+      {/* REAL-WORLD FLOWS & OPTIONAL PRACTICE SANDBOXES            */}
+      {/* ========================================================= */}
+      <TestnetSandboxSpotlight id="testnet-sandbox" bgColor="bg-[#f7f9fb]" />
+
+      {/* ========================================================= */}
       {/* CLOSING DARK CTA                                          */}
       {/* ========================================================= */}
       <Section bgColor="bg-secondary-dark" className="py-14 md:py-20 text-white">
@@ -770,7 +793,7 @@ const Shariah: React.FC = () => {
             <GlossaryText text={content.cta.description} />
           </p>
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
-            <a href={webAppBoardUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+            <a href={webAppUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button size="lg" fullWidth className="sm:w-auto min-h-[48px]">
                 <span className="inline-flex items-center gap-2">
                   <GoBrowser aria-hidden="true" />

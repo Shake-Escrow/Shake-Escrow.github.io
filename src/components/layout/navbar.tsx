@@ -42,6 +42,16 @@ function isTargetActive(
     const targetParams = new URLSearchParams(rawQueryOrHash);
     const currentParams = new URLSearchParams(currentLocation.search);
     if (currentLocation.pathname !== normalizedTargetPath) return false;
+    if (normalizedTargetPath === '/marketplace') {
+      const targetTab = targetParams.get('tab');
+      const currentTab = currentParams.get('tab');
+      if (targetTab === 'murabaha') {
+        return !currentTab || currentTab === 'murabaha';
+      }
+      if (targetTab === 'qard-hasan') {
+        return currentTab === 'qard-hasan' || currentTab === 'debt-notes';
+      }
+    }
     for (const [k, v] of targetParams.entries()) {
       if (currentParams.get(k) !== v) return false;
     }
@@ -50,7 +60,7 @@ function isTargetActive(
 
   if (normalizedTargetPath === '/marketplace') {
     const tab = new URLSearchParams(currentLocation.search).get('tab');
-    return currentLocation.pathname === '/marketplace' && (!tab || tab === 'debt-notes');
+    return currentLocation.pathname === '/marketplace' && (!tab || tab === 'murabaha');
   }
 
   return currentLocation.pathname === normalizedTargetPath;

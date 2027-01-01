@@ -122,8 +122,8 @@ const FAQ: React.FC = () => {
   return (
     <div className="pt-24">
       <SEO
-        title="FAQ: Shariah Finance, NFT Debt Notes & Escrow | Shake DeFi"
-        description="Find answers about Shake DeFi Shariah Mode (Digital Murabaha, Qard Hasan + Rahn, Gharamah charity routing, Bay al-Dayn par-only exchange), tradable NFT debt notes, Ownership NFTs, and smart-contract escrow."
+        title="FAQ: Shariah Finance, Testnet Sandboxes, NFTs & Escrow | Shake DeFi"
+        description="Find answers about Shake DeFi 0%-Riba Shariah Financing (Digital Murabaha, Qard Hasan + Rahn, Gharamah charity routing, Bay al-Dayn par-only exchange), Financier & Seller Testnet Sandboxes, custom PDF certificates, Ownership NFTs, and smart-contract escrow."
         canonical="/faq"
       />
       <Section className="pb-0" bgColor="bg-white">

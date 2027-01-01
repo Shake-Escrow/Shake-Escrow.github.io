@@ -1,54 +1,48 @@
-# Shake DeFi
+# Shake DeFi (shakedefi.com)
 
-> Shake DeFi is a non-custodial DeFi platform on TON and Ethereum Base featuring three core tracks:
-> 1. **Tradable NFT-Backed Debt Notes (TON & Base)**: Conventional collateralized crypto loans backed by verified physical-asset or digital-image Ownership NFTs. Lenders and note buyers earn fixed monthly principal and interest payments in TON, USDT, USDC, or ETH, and can trade active notes atomically on secondary markets before maturity. Borrowers keep physical possession of pledged items with fixed 1–60 month amortization, zero price oracles, and zero margin calls. Available on Web App, Telegram Mini App, and Farcaster only.
-> 2. **Shariah-Aligned Financing — Digital Murabaha & Qard Hasan + Rahn (AAOIFI-Aligned Architecture, Independent Shariah Review Pending)**:
->    - **Digital Murabaha**: 3-party cost-plus deferred sale (`costPrice + fixedProfitMarkup = deferredSalePrice`) where the Financier pays a third-party Seller directly on-chain (prohibiting *Bay' al-'Inah*), Ownership NFT collateral stays locked as *Rahn*, optional early-settlement *Ibra'* rebates are supported, and a 0.5% seller-side marketplace commission applies.
->    - **Qard Hasan + Rahn**: 0% interest financing against an already-owned Ownership NFT on v2 vaults using a flat administrative cost recovery fee (no percentage origination fee).
->    - **On-Chain Shariah Safeguards**: Late deterrents (*Gharamah*) route 100% on-chain to allowlisted segregated charity wallets (disbursed monthly to Autism Speaks Inc., EIN 20-2329938; business wallet blocked on-chain); secondary transfers of Murabaha and Qard Hasan notes are locked to exact remaining balance at par (*Bay' al-Dayn* guard) with 0% exchange fee; Layer 2 deterministic PDFs include SHA-512 + FIPS 204 ML-DSA-87 post-quantum `.attestation.json` verification bundles.
-> 3. **Smart-Contract Escrow & Ownership NFTs**: Non-custodial payment escrow (0.1%–1% fee) for P2P goods, services, and e-commerce, plus direct Ownership NFT minting and wallet-to-wallet NFT sales (0.1% fee).
+> Non-custodial 0%-Riba Shariah-by-Design financing (Digital Murabaha & Qard Hasan + Rahn), Provenance-Verified Ownership NFTs, and P2P Smart-Contract Escrow live on Base Mainnet & TON Mainnet—plus optional interactive Financier & Seller practice sandboxes.
 
-## Key Pages
-- [Home](https://shakedefi.com/): Overview of Shake DeFi's conventional tradable debt notes, Shariah-aligned 0%-Riba financing, Ownership NFTs, and non-custodial smart-contract architecture.
-- [Shariah Finance](https://shakedefi.com/shariah): Detailed guide to Digital Murabaha, Qard Hasan + Rahn, comparison table, charity-only *Gharamah* wallets, *Bay' al-Dayn* par-only exchange, 3-layer legal archives, and ML-DSA-87 post-quantum PDF attestations.
-- [Shake Markets](https://shakedefi.com/marketplace): Three market views: 0% Installments (Murabaha), Financing & Debt Notes (including the public unauthenticated Market Snapshot JSON with `financing_mode` and `is_interest_free` fields), and P2P Marketplace with smart-contract escrow.
-- [How It Works](https://shakedefi.com/how-it-works): Step-by-step guides to Tradable Debt Notes, Shariah Financing (Digital Murabaha & Qard Hasan + Rahn), and Smart-Contract Escrow.
-- [Assets (Physical & Digital NFTs)](https://shakedefi.com/nft): How to mint Ownership NFTs for real-world physical assets and digital images on Base (ERC-721) and TON, dual-layer privacy verification, 0.1% direct sales, 0% Murabaha installment sales, and *Rahn* collateral pledging.
-- [Secure Payments](https://shakedefi.com/secure-payments): Non-custodial smart-contract payment escrow for real-world commerce, vehicles, wholesale commodities, and services.
-- [Get Paid](https://shakedefi.com/get-paid): Merchant-focused information about accepting crypto payments, fees (0.1%–1%), escrow periods, withdrawals, and payment flexibility.
-- [Send Payments](https://shakedefi.com/send-payments): Buyer-focused information about paying through escrow, transaction documentation, reputation, privacy, and dispute protection.
-- [FAQ](https://shakedefi.com/faq): Common questions about Shariah Mode (Digital Murabaha, Qard Hasan + Rahn, *Gharamah*, *Bay' al-Dayn*, *Ibra'*), debt notes, Ownership NFTs, escrow, supported wallets and chains (TON & Base), and fees.
-- [E-Commerce Registration](https://shakedefi.com/e-commerce): Merchants can set up an account to use Shake's API to accept cryptocurrency in their own e-commerce storefront.
+## Overview
+- Web App: https://app.shakedefi.com
+- Telegram Mini App: https://t.me/ShakeDefiBot/app
+- Farcaster Mini App: https://shakedefi.com/farcaster
+- Marketing & Documentation: https://shakedefi.com/
+- Production Networks: Base Mainnet (8453) & TON Mainnet (-239); Optional practice sandboxes on testnet
+- Supported Tokens: TON, USDT, USDC, ETH
 
-## Verified Mainnet Smart Contracts & Safeguards
-- **Base Mainnet (Chain ID 8453, Sourcify-verified)**:
-  - `ShakeCollateralLoans` v2 (Collateral Loan Vault, Debt Notes & Qard Hasan + Rahn): `0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d`
-  - `ShakeMurabahaVault` (Non-upgradeable Digital Murabaha Vault & Receivable Notes): `0x793415c0a2B774021bF2Fce342C9866312a786D0`
-  - `DebtNoteDirectExchangeV2` (Atomic DvP & *Bay' al-Dayn* Par-Only Secondary Exchange): `0xf0AEA3BE7E4AC8047Bf38be8edA6B48592cf81a0`
-  - `ShakeAssetNFT` (Ownership NFT Collateral Collection): `0x5C9F118ED020aD94c54CBE8D5E52Ce2909968C48`
-  - Supporting Sourcify-verified libraries: `LoanEnforcementLib (v2)` (`0xA08ea8217241Cd57e6cF941108cfA294D631546c`), `NoteMetadataRenderer (v2)` (`0x5Ff0f84598716fF23e3044a9191c2da4eC055544`), `MurabahaNoteRenderer` (`0xB392d380Fa9B8BcEA5be2CF1b62eF13c8dC28045`), `LoanEnforcementLib (v1/Murabaha)` (`0xf13562FBd706A4B77bEA15312f376E02c8782B52`)
-  - Legacy Base V1 (Sourcify-verified): `ShakeCollateralLoans (v1)` (`0x979D154d041A67ebcC833928359Cf9D08D741F61`), `DebtNoteDirectExchange (v1)` (`0x2b92D813249Cad2916cbbE0DCaB3A5fa5f05C17E`)
-  - Segregated Shariah Charity Disbursement Wallet (ETH & USDC allowlisted): `0x7d6A2D9Aed98B6c206b3D5F4B131C8905eDC21e3`
-- **TON Mainnet (Network ID -239, On-chain getters & code hashes verified)**:
-  - `ShakeLoanCollectionTON` v2 (Collateral Loans & Qard Hasan + Rahn): `EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc`
-  - `ShakeMurabahaCollectionTON` (Digital Murabaha Vault & Receivable Notes): `EQCFVF8HUZYWG-BMEsLh_dcT-3KrtRiucW4TtC-D9okQ2Y4I`
-  - `DebtNoteDirectExchangeTON` (Atomic DvP & *Bay' al-Dayn* Par-Only Secondary Exchange): `EQANy5b2h2KA9VWf1gfcxWR5fLrUtVG_ANkb9sCLIuoRzrmc`
-  - Ownership NFT Collateral Collection: `EQAc6BN3CEa2AtKIe98fbn1cC9vKzhCvvsP9KuDyqt4W_cDt`
-  - Legacy TON V1: `EQDu_n5BDkymI4fon5T_UwjfR_7i-XFDbPVZ_imo6-YpXhQs`, `EQBc1erMNJ87IKz6wdtUH4Ev9erxn4Jf4QTghYm_opdDBVPH`
-  - Segregated Shariah Charity Disbursement Wallet: `UQDowSZrpX6Etv8-0GiADAT1JkgIuMNin6Oeu_sJNjJ1T9SE`
-- **UCC Article 9 & Article 12 Enforcement & Cure**: Structured around UCC Article 12 electronic-record control and Article 9 security-interest rules, with recorded default notices, ≥21-day cure windows, up to 2 automatic cures per 365 days, 48-hour timelocked capped expenses, borrower redemption up to finalization, and 5-day disposition / 20-day retention objection windows.
-- **Atomic DvP & Bay' al-Dayn Par-Only Protection**: Secondary fills execute atomically note-for-payment while verifying live `outstandingPrincipal`, `currentInstallment`, and `minFullPayoff` on-chain so intervening paydowns revert stale fills; Murabaha and Qard Hasan notes are enforced at exact par with 0% exchange fee.
+## Core Products (Base Mainnet & TON Mainnet)
+1. **0%-Riba Digital Murabaha** (`/shariah`, `/marketplace?tab=murabaha`) — Staged 3-party trade financing live on Base Mainnet and TON Mainnet against Ownership NFTs: provenance-verified seller listing -> non-binding Wa'd (optional refundable Hamish Jiddiyyah) -> Financier spot acquisition from a distinct third-party seller with constructive possession (`Qabd Hukmi`) & ownership risk (`Daman`) -> post-acquisition Ijab/Qabul, deterministic 4-Exhibit ML-DSA-87 PDF Dossier, and disposition-only Rahn (retention / *pactum commissorium* barred). Supports standard 2-tx, Institutional 3-Tx + manual Qabd, Hamish walkaway shortfall settlement, Daman release refunds, charity-only Gharamah, default enforcement, and Bay' al-Dayn par transfers.
+   - **Fee Policy**: 0% Seller Fee; flat \$20 USD equivalent platform execution fee (*Ujrah*) per deal during Financier acquisition.
+   - **Supplemental Financier PDFs**: Up to 5 PDFs per offer (max 20 MB / 99 pages), reviewed via scroll-through Wallet Approval (hash-bound into wallet signatures and deal commitments) or Drawn Page-by-Page Signature + Photo, each receiving an appended Cryptographic Execution Certificate page and full `.zip` Audit Bundle export.
+   - **AAOIFI-Aligned Institutional Controls**: Provenance & anti-double-financing locks, 100% segregated charity Gharamah routing (business wallets blocked on-chain), voluntary on-chain Ibra' rebates, AAOIFI FAS 28 GL exports, and Read-Only Shariah Auditor Portal. Note: Engineering architecture enforces AAOIFI-aligned rules in code and contracts; Shake DeFi does not claim an issued third-party Fatwa without publishing it.
+2. **Qard Hasan + Rahn & Par-Only Receivables** (`/marketplace?tab=qard-hasan`) — True 0.00% APR financing live on Base Mainnet and TON Mainnet against an already-owned Ownership NFT with flat actual-cost administrative recovery fee, >= 15-day grace + >= 21-day cure period before foreclosure, and Bay' al-Dayn par-only secondary transfers (`0%` exchange fee, exact remaining principal in the same currency).
+3. **Ownership NFTs** (`/nft`) — Mint verified asset NFTs with seller provenance hashes; choose 0.1% Direct Ownership Sale or 0%-Riba Digital Murabaha on both Base Mainnet and TON Mainnet.
+4. **Smart-Contract Escrow** (`/how-it-works?tab=escrow`, `/secure-payments`) — Non-custodial 0–180 day Timed Escrow (0.1% baseline fee) and 2-of-3 Arbiter Quorum Escrow (1% fee; arbiter earns 0.5%).
+5. **Optional Interactive Practice Sandboxes** (`/#testnet-sandbox`, `/how-it-works?tab=sandbox`) — Secondary testnet mode inside the Shake Web App (`https://app.shakedefi.com`, 1-tap from Home or Help after sign-in) and Telegram Mini App (`https://t.me/ShakeDefiBot/app`) so Financiers and Sellers can test-drive the mainnet Murabaha and Direct NFT Sale flows risk-free with automated counterparties and built-in free testnet tokens:
+   - **Financier Sandbox**: Rehearse all 7 real-world Murabaha lifecycle & exception scenarios with automated Simulated Seller & Buyer, auto-signed custom Financier PDFs, and explorer-linked tx logs.
+   - **Seller Sandbox**: Rehearse all 4 Murabaha Seller flows (0% Seller Fee) + 2 Direct Ownership NFT Sale flows (0.1% sale fee) with automated Simulated Buyer & Financier and a persistent 4-step guided checklist.
 
-## Immutable Legal Archives & Reference Documents
-- [Murabaha Master Terms v1](https://shakedefi.com/legal/nft-murabaha/shake-nft-murabaha-v1/en/): Published immutable Layer 1 legal terms for Digital Murabaha.
-- [Qard Hasan + Rahn Terms v1](https://shakedefi.com/legal/nft-qard-hasan/shake-nft-qard-hasan-v1/en/): Published immutable Layer 1 legal terms for Qard Hasan + Rahn.
-- [Collateral Loan Terms v1](https://shakedefi.com/legal/nft-collateral-loan/shake-nft-collateral-loan-v1/en/): Published immutable legal terms for conventional collateral loans.
-- [Physical Asset Ownership Terms v1](https://shakedefi.com/legal/nft-ownership/shake-nft-ownership-v1/en/): Ownership NFT legal deed template.
-- [Digital Image License Terms v1](https://shakedefi.com/legal/nft-ownership/shake-nft-digital-image-v1/en/): Digital image license terms.
-- [White Paper](https://shakedefi.com/assets/shake_defi_whitepaper_v2-3.pdf): Technical and product background for Shake DeFi.
-- [Privacy Policy](https://shakedefi.com/privacy-policy): Data handling, privacy, and user information practices.
-- [Terms of Service](https://shakedefi.com/terms-of-service): Terms governing use of Shake DeFi services.
-- [End User License Agreement](https://shakedefi.com/end-user-license-agreement): App license terms for end users.
+## Key Website Pages
+- Home & Verified Contracts: https://shakedefi.com/
+- Shariah-by-Design Architecture & 14 Controls: https://shakedefi.com/shariah
+- Marketplace & Testnet Sandbox Guide: https://shakedefi.com/marketplace
+- How Shake Works (0% Shariah Financing, Practice Sandboxes & Escrow): https://shakedefi.com/how-it-works
+- Asset Verification NFTs: https://shakedefi.com/nft
+- Smart-Contract Payment Security: https://shakedefi.com/secure-payments
+- FAQ: https://shakedefi.com/faq
 
-## Contact
-- [Contact Email](mailto:matt@shakedefi.com): matt@shakedefi.com
+## Verified Mainnet Contracts (Non-Upgradeable)
+- Base Collateral Loans (Qard Hasan + Rahn): `0x2Aa542FE28176B091bCF9B630e5570dd5F6d711d`
+- Base Murabaha Vault: `0xb3bA74588d8B36D3f0fB6DbdaB516c39ef6e7F23`
+- Base Par-Only Note Exchange: `0xf8152b1bb73EE29A8C7573F630735BDefcf53AD9`
+- Base Shake Asset NFT: `0x5C9F118ED020aD94c54CBE8D5E52Ce2909968C48`
+- Base 2-of-2 Governance Safe Multisig: `0xF99Ca5421f525680ad8B6D8394C0258a6C2A8eDc`
+- Base Charity Wallet: `0x7d6A2D9Aed98B6c206b3D5F4B131C8905eDC21e3`
+- TON Loan Collection: `EQDcX-zKrzyEf4qdIfakKeusEKkH4ZdmOxVH_pB5IhGURqqc`
+- TON Murabaha Collection: `EQDBkTGqDJrjgCOA8ckOLBtHxw5icyjPXSX8cBepzrzpNFXQ`
+- TON Par-Only Note Exchange: `EQANy5b2h2KA9VWf1gfcxWR5fLrUtVG_ANkb9sCLIuoRzrmc`
+- TON Asset NFT Collection: `EQAc6BN3CEa2AtKIe98fbn1cC9vKzhCvvsP9KuDyqt4W_cDt`
+- TON Charity Wallet: `UQDowSZrpX6Etv8-0GiADAT1JkgIuMNin6Oeu_sJNjJ1T9SE`
+
+## Machine-Readable Legal Terms
+- Layer 1 Agreement Architecture: https://shakedefi.com/legal/shake-nft-murabaha-v2/legal-architecture.json
